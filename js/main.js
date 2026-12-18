@@ -1,10 +1,10 @@
-/* Animaciones suaves de la web. Todo es opcional: sin JS la página se ve completa. */
+/* Comportamiento opcional de la web. Sin JS la página se ve completa. */
 (function () {
   'use strict';
-  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1) Aparición al hacer scroll (.rev) y dibujo de las constelaciones (.dibuja / .punto)
-  var objetivos = document.querySelectorAll('.rev, .dibuja, .punto');
+  // 1) Aparición al hacer scroll (.rev y filas del sumario)
+  var objetivos = document.querySelectorAll('.rev, .sumario li');
   if (!('IntersectionObserver' in window) || reducido) {
     objetivos.forEach(function (el) { el.classList.add('visto'); });
   } else {
@@ -13,10 +13,46 @@
         if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
       });
     }, { threshold: 0.15 });
-    objetivos.forEach(function (el) { obs.observe(el); });
+    objetivos.forEach(function (el, i) { el.style.setProperty('--d', ((i % 5) * 0.08) + 's'); obs.observe(el); });
   }
 
-  // 2) Las estrellas del fondo se desplazan un poco con el ratón (profundidad)
+  // 2) Píldora: una pastilla se desliza hasta la página que vas a abrir
+  var pildora = document.querySelector('.pildora');
+  if (pildora) {
+    var sel = document.createElement('span');
+    sel.className = 'sel'; sel.setAttribute('aria-hidden', 'true');
+    pildora.prepend(sel);
+    var enlaces = pildora.querySelectorAll('a');
+    var mostrar = function (a) {
+      sel.style.setProperty('--a', getComputedStyle(a).getPropertyValue('--a'));
+      sel.style.width = a.offsetWidth + 'px';
+      sel.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      sel.style.opacity = 1;
+    };
+    var ocultar = function () { sel.style.opacity = 0; };
+    enlaces.forEach(function (a) {
+      a.addEventListener('pointerenter', function () { mostrar(a); });
+      a.addEventListener('focus', function () { mostrar(a); });
+    });
+    pildora.addEventListener('pointerleave', ocultar);
+    pildora.addEventListener('focusout', function (e) { if (!pildora.contains(e.relatedTarget)) ocultar(); });
+  }
+
+  // 3) Menú de móvil (pantalla completa)
+  var boton = document.querySelector('.menu-boton');
+  if (boton) {
+    var cerrar = function () { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Menú'; boton.focus(); };
+    boton.addEventListener('click', function () {
+      var abierto = document.body.classList.toggle('menu-abierto');
+      boton.setAttribute('aria-expanded', abierto);
+      boton.textContent = abierto ? 'Cerrar' : 'Menú';
+      if (abierto) pildora.querySelector('a').focus();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+    pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(); });
+  }
+
+  // 4) Estrellas: parallax suave con el ratón
   if (!reducido && window.matchMedia('(pointer: fine)').matches) {
     var raiz = document.body, x = 0, y = 0, pendiente = false;
     window.addEventListener('pointermove', function (e) {
@@ -31,10 +67,5 @@
         });
       }
     }, { passive: true });
-  }
-
-  // 3) Las órbitas (SVG animado) se paran si el usuario prefiere menos movimiento
-  if (reducido) {
-    document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
 })();
