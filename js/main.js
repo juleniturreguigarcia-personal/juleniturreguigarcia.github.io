@@ -3,6 +3,18 @@
   'use strict';
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 0) Vídeos en bucle (cortos y sin sonido): siempre se reproducen, con un botón para pausarlos
+  document.querySelectorAll('video.bucle').forEach(function (v) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pausa'; b.setAttribute('aria-label', 'Pausar vídeo');
+    b.addEventListener('click', function () {
+      if (v.paused) { v.play(); b.setAttribute('aria-label', 'Pausar vídeo'); b.classList.remove('en-pausa'); }
+      else { v.pause(); b.setAttribute('aria-label', 'Reproducir vídeo'); b.classList.add('en-pausa'); }
+    });
+    v.parentNode.appendChild(b);
+    var p = v.play(); if (p && p.catch) p.catch(function () { b.setAttribute('aria-label', 'Reproducir vídeo'); b.classList.add('en-pausa'); });
+  });
+
   // 1) Aparición al hacer scroll (.rev y filas del sumario)
   var objetivos = document.querySelectorAll('.rev, .sumario li');
   if (!('IntersectionObserver' in window) || reducido) {

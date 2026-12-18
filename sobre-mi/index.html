@@ -30,7 +30,7 @@
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
   <link rel="preload" href="../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=508bd850" />
+  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=998e50a1" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -39,7 +39,7 @@
 
   <header class="cabecera">
     <div class="contenedor">
-      <a class="logo" translate="no" href="../index.html">Julen <i>Iturregui</i></a>
+      <a class="logo" translate="no" href="../index.html">Julen<img class="logo-ico" src="../images/favicon.svg?v=4a86c883" alt="" width="36" height="36" /><i>Iturregui</i></a>
       <nav class="pildora" id="menu" aria-label="Principal">
         <a href="../index.html">Inicio</a>
         <a class="tl" href="../tiempo-libre/index.html">Tiempo libre</a>
@@ -55,43 +55,49 @@
     <section class="contenedor">
       <div class="rejilla cab-pag">
         <div class="texto rev">
-          <span class="etiqueta">I · Sobre mí</span>
           <h1>Resolutivo, organizado y <em>cercano.</em></h1>
           <p class="lead">Soy Julen, de Bilbao. Disfruto resolviendo problemas, coordinando equipos y cuidando los detalles, tanto en un proyecto web como en una actividad de tiempo libre.</p>
           <p class="lead">Me caracterizan la comunicación clara y la facilidad para adaptarme a entornos cambiantes. Busco equipos donde aprender, aportar y crecer.</p>
         </div>
         <figure class="lado hero-foto suave rev" style="--d:.15s">
+          <span class="anillo" aria-hidden="true"></span>
           <img src="../images/CaraJulen2026.png?v=b077e46c" width="700" height="766" alt="Julen Iturregui García" />
         </figure>
       </div>
     </section>
 
-    <section class="contenedor seccion">
-      <div class="bloque-cab rev"><h2 class="etiqueta">II · Cómo trabajo</h2></div>
+    <section class="contenedor seccion" aria-label="Cómo trabajo">
       <div class="tres">
-        <div class="rev"><span class="num">01</span><h3>Resolutivo</h3><p>Ante un imprevisto, calma y soluciones. Me gusta entender el problema antes de actuar.</p></div>
-        <div class="rev" style="--d:.1s"><span class="num">02</span><h3>Organizado</h3><p>Planifico, reparto y dejo todo preparado: desde la logística de un campamento hasta el orden de un repositorio.</p></div>
-        <div class="rev" style="--d:.2s"><span class="num">03</span><h3>Trabajo en equipo</h3><p>Escucho, coordino y adapto las tareas a cada persona del grupo.</p></div>
+        <div class="rev"><h3>Resolutivo</h3><p>Ante un imprevisto, calma y soluciones. Me gusta entender el problema antes de actuar.</p></div>
+        <div class="rev" style="--d:.1s"><h3>Organizado</h3><p>Planifico, reparto y dejo todo preparado: desde la logística de un campamento hasta el orden de un repositorio.</p></div>
+        <div class="rev" style="--d:.2s"><h3>Trabajo en equipo</h3><p>Escucho, coordino y adapto las tareas a cada persona del grupo.</p></div>
       </div>
     </section>
 
-    <section class="contenedor seccion">
-      <div class="bloque-cab rev"><h2 class="etiqueta">III · Datos</h2></div>
+    <section class="contenedor seccion" aria-label="Datos">
       <ul class="datos">
-        <li><b>Ubicación</b><div>Bilbao, España</div></li>
-        <li><b>Idiomas</b><div>Español (nativo) · Euskera (bilingüe, B2 HABE) · English (B2 EOI)</div></li>
-        <li><b>Carné</b><div>Conducir tipo B</div></li>
-        <li><b>Estudios</b><div>Técnico Superior en DAW, Zabalburu Ikastetxea (titulación 2028)</div></li>
+        <li><b><i class="ico ico-ubicacion" aria-hidden="true"></i>Ubicación</b><div>Bilbao, España</div></li>
+        <li><b><i class="ico ico-idioma" aria-hidden="true"></i>Idiomas</b><div>Español (nativo) · Euskera (bilingüe, B2 HABE) · English (B2 EOI)</div></li>
+        <li><b><i class="ico ico-carne" aria-hidden="true"></i>Carné</b><div>Conducir tipo B</div></li>
+        <li><b><i class="ico ico-estudios" aria-hidden="true"></i>Estudios</b><div>Técnico Superior en DAW, Zabalburu Ikastetxea (titulación 2028)</div></li>
       </ul>
       <!-- POR RELLENAR: aficiones o "fuera del trabajo" si Julen quiere añadirlas -->
     </section>
   </main>
 
   <footer class="contenedor pie">
-    <span>© Julen Iturregui · 2026</span>
-    <span><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a> · Bilbao</span>
+    <div class="pie-firma" aria-hidden="true"><i class="ico ico-destello"></i></div>
+    <div class="pie-linea">
+      <span>© 2026 Julen Iturregui · Bilbao</span>
+      <p class="pie-lema"><span class="a">Monte</span> y <em class="c">teclado.</em></p>
+      <span class="pie-iconos">
+        <a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web" aria-label="Correo"><i class="ico ico-correo" aria-hidden="true"></i></a>
+        <a href="https://www.linkedin.com/in/julen-iturregui-garc%C3%ADa-4a8b10436/" rel="me" aria-label="LinkedIn"><i class="ico ico-linkedin" aria-hidden="true"></i></a>
+        <a href="https://github.com/juleniturreguigarcia-personal" rel="me" aria-label="GitHub"><i class="ico ico-github" aria-hidden="true"></i></a>
+      </span>
+    </div>
   </footer>
 
-  <script src="../js/main.js?v=798015e8" defer></script>
+  <script src="../js/main.js?v=960d2d67" defer></script>
 </body>
 </html>
