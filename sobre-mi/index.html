@@ -28,65 +28,70 @@
 
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=c3e228af" />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=3c5cef87" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body class="pg-neutro">
-  
-  <header class="envoltorio menu">
-    <a class="logo" href="../index.html">Julen Iturregui</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="../index.html">Inicio</a></li>
-        <li><a href="../tiempo-libre/index.html">Tiempo libre</a></li>
-        <li><a href="../desarrollo/index.html">Desarrollo</a></li>
-        <li><a href="../sobre-mi/index.html" aria-current="page">Sobre mí</a></li>
-        <li><a href="../contacto/index.html">Contacto</a></li>
-      </ul>
-    </nav>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" translate="no" href="../index.html">Julen <i>Iturregui</i></a>
+      <nav class="pildora" id="menu" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a class="tl" href="../tiempo-libre/index.html">Tiempo libre</a>
+        <a class="dv" href="../desarrollo/index.html">Desarrollo</a>
+        <a href="../sobre-mi/index.html" aria-current="page">Sobre mí</a>
+        <a href="../contacto/index.html">Contacto</a>
+      </nav>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+    </div>
   </header>
 
-  <main>
-    <section class="envoltorio">
-      <div class="rejilla-2" style="align-items:start">
-        <div class="rev">
-          <span class="etiqueta">Sobre mí</span>
+  <main id="contenido">
+    <section class="contenedor">
+      <div class="rejilla cab-pag">
+        <div class="texto rev">
+          <span class="etiqueta">I · Sobre mí</span>
           <h1>Resolutivo, organizado y <em>cercano.</em></h1>
-          <p class="entrada" style="margin-top:20px">Soy Julen, de Bilbao. Disfruto resolviendo problemas, coordinando equipos y cuidando los detalles, tanto en un proyecto web como en una actividad de tiempo libre.</p>
-          <p class="entrada">Me caracterizan la comunicación clara y la facilidad para adaptarme a entornos cambiantes. Busco equipos donde aprender, aportar y crecer.</p>
+          <p class="lead">Soy Julen, de Bilbao. Disfruto resolviendo problemas, coordinando equipos y cuidando los detalles, tanto en un proyecto web como en una actividad de tiempo libre.</p>
+          <p class="lead">Me caracterizan la comunicación clara y la facilidad para adaptarme a entornos cambiantes. Busco equipos donde aprender, aportar y crecer.</p>
         </div>
-        <!-- FOTO PROPIA: sustituir por <img class="foto-marco" src → ../images/fotos/sobre-mi.jpg ...> (o dejar CaraJulen2026.jpg) -->
-        <div class="hueco alto corte-g rev" style="--d:.15s">[ foto tuya<br>images/fotos/sobre-mi.jpg ]</div>
+        <figure class="lado hero-foto suave rev" style="--d:.15s">
+          <img src="../images/CaraJulen2026.png?v=9fe65e06" width="700" height="766" alt="Julen Iturregui García" />
+        </figure>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta">Cómo trabajo</span>
-      <div class="rejilla-3">
-        <div class="corch rev"><span class="n">01</span><h3>Resolutivo</h3><p>Ante un imprevisto, calma y soluciones. Me gusta entender el problema antes de actuar.</p></div>
-        <div class="corch rev" style="--d:.1s"><span class="n">02</span><h3>Organizado</h3><p>Planifico, reparto y dejo todo preparado: desde la logística de un campamento hasta el orden de un repositorio.</p></div>
-        <div class="corch rev" style="--d:.2s"><span class="n">03</span><h3>Trabajo en equipo</h3><p>Escucho, coordino y adapto las tareas a cada persona del grupo.</p></div>
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><h2 class="etiqueta">II · Cómo trabajo</h2></div>
+      <div class="tres">
+        <div class="rev"><span class="num">01</span><h3>Resolutivo</h3><p>Ante un imprevisto, calma y soluciones. Me gusta entender el problema antes de actuar.</p></div>
+        <div class="rev" style="--d:.1s"><span class="num">02</span><h3>Organizado</h3><p>Planifico, reparto y dejo todo preparado: desde la logística de un campamento hasta el orden de un repositorio.</p></div>
+        <div class="rev" style="--d:.2s"><span class="num">03</span><h3>Trabajo en equipo</h3><p>Escucho, coordino y adapto las tareas a cada persona del grupo.</p></div>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta">Datos</span>
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><h2 class="etiqueta">III · Datos</h2></div>
       <ul class="datos">
         <li><b>Ubicación</b><div>Bilbao, España</div></li>
         <li><b>Idiomas</b><div>Español (nativo) · Euskera (bilingüe, B2 HABE) · English (B2 EOI)</div></li>
         <li><b>Carné</b><div>Conducir tipo B</div></li>
         <li><b>Estudios</b><div>Técnico Superior en DAW, Zabalburu Ikastetxea (titulación 2028)</div></li>
       </ul>
-      <!-- POR RELLENAR: aficiones / "fuera del trabajo" si Julen quiere añadirlas -->
+      <!-- POR RELLENAR: aficiones o "fuera del trabajo" si Julen quiere añadirlas -->
     </section>
   </main>
 
-  <footer class="envoltorio pie">
+  <footer class="contenedor pie">
     <span>© Julen Iturregui · 2026</span>
     <span><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a> · Bilbao</span>
   </footer>
 
-  <script src="../js/main.js?v=5ac00884" defer></script>
+  <script src="../js/main.js?v=798015e8" defer></script>
 </body>
 </html>

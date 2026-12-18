@@ -28,94 +28,99 @@
 
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=c3e228af" />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=3c5cef87" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body class="pg-dv">
-  <div class="atmosfera" aria-hidden="true"></div>
-  <header class="envoltorio menu">
-    <a class="logo" href="../index.html">Julen Iturregui</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="../index.html">Inicio</a></li>
-        <li><a href="../tiempo-libre/index.html">Tiempo libre</a></li>
-        <li><a href="../desarrollo/index.html" aria-current="page">Desarrollo</a></li>
-        <li><a href="../sobre-mi/index.html">Sobre mí</a></li>
-        <li><a href="../contacto/index.html">Contacto</a></li>
-      </ul>
-    </nav>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" translate="no" href="../index.html">Julen <i>Iturregui</i></a>
+      <nav class="pildora" id="menu" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a class="tl" href="../tiempo-libre/index.html">Tiempo libre</a>
+        <a class="dv" href="../desarrollo/index.html" aria-current="page">Desarrollo</a>
+        <a href="../sobre-mi/index.html">Sobre mí</a>
+        <a href="../contacto/index.html">Contacto</a>
+      </nav>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+    </div>
   </header>
 
-  <main>
-    <section class="envoltorio">
-      <div class="rejilla-2">
-        <div class="rev">
-          <span class="etiqueta ac">Técnico Superior en DAW · titulación 2028</span>
-          <h1>Construyo webs cuidando cada detalle<span class="cursor" aria-hidden="true"></span></h1>
-          <p class="entrada" style="margin-top:20px">Estudio Desarrollo de Aplicaciones Web en Zabalburu (Bilbao) y trabajo con HTML, CSS, JavaScript, Java y SQL. Prácticas en mayo de 2027 y Erasmus en 2028.</p>
+  <main id="contenido">
+    <section class="contenedor">
+      <div class="rejilla cab-pag">
+        <div class="texto rev">
+          <span class="etiqueta">I · Técnico Superior en DAW · titulación 2028</span>
+          <h1>Construyo webs cuidando cada <em>detalle.</em></h1>
+          <p class="lead">Estudio Desarrollo de Aplicaciones Web en Zabalburu (Bilbao) y trabajo con HTML, CSS, JavaScript, Java y SQL. Prácticas en mayo de 2027 y Erasmus en 2028.</p>
           <div class="botones">
             <a class="boton" href="https://github.com/juleniturreguigarcia-personal" rel="me">GitHub</a>
             <a class="boton borde" href="https://www.linkedin.com/in/julen-iturregui-garc%C3%ADa-4a8b10436/" rel="me">LinkedIn</a>
             <a class="boton borde" href="#" aria-disabled="true" tabindex="-1">CV desarrollo · próximamente</a>
           </div>
         </div>
-        <div class="codigo corte rev" style="--d:.15s" aria-hidden="true">
-          <span class="c">// julen.config</span><br>
-          <span class="k">const</span> perfil = {<br>
-          &nbsp;&nbsp;stack: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>, <span class="s">"Java"</span>, <span class="s">"SQL"</span>],<br>
-          &nbsp;&nbsp;herramientas: [<span class="s">"Git"</span>],<br>
-          &nbsp;&nbsp;idiomas: [<span class="s">"es"</span>, <span class="s">"eu"</span>, <span class="s">"en"</span>],<br>
-          &nbsp;&nbsp;titulacion: <span class="k">2028</span><br>
-          };
+        <div class="lado ventana codigo rev" style="--d:.15s" aria-hidden="true">
+          <div class="barra"><i></i><i></i><i></i></div>
+<pre><span class="c">// julen.config</span>
+<span class="k">const</span> perfil = {
+  stack: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>, <span class="s">"Java"</span>, <span class="s">"SQL"</span>],
+  herramientas: [<span class="s">"Git"</span>],
+  idiomas: [<span class="s">"es"</span>, <span class="s">"eu"</span>, <span class="s">"en"</span>],
+  titulacion: <span class="k">2028</span>
+};</pre>
         </div>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta ac">Camino</span>
-      <div class="camino rev">
-        <div class="hoy"><b>2026</b>Empiezo DAW en Zabalburu</div>
-        <div><b>MAYO 2027</b>Prácticas (FCT) en una empresa local · 1 mes</div>
-        <div><b>2028</b>Erasmus · 3 meses en una empresa del extranjero</div>
-        <div><b>2028</b>Título de Técnico Superior en DAW</div>
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><span class="etiqueta">II · Camino</span><h2>2026 → 2028</h2></div>
+      <ol class="sumario largo">
+        <li><span class="anio">2026</span><div><h3>Empiezo DAW en Zabalburu</h3><p>Primer curso del grado, en Bilbao.</p></div></li>
+        <li><span class="anio">Mayo 2027</span><div><h3>Prácticas (FCT)</h3><p>Un mes en una empresa local.</p></div></li>
+        <li><span class="anio">2028</span><div><h3>Erasmus</h3><p>Tres meses en una empresa del extranjero.</p></div></li>
+        <li><span class="anio">2028</span><div><h3>Título de Técnico Superior en DAW</h3><p>Fin del grado.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><h2 class="etiqueta">III · Tecnologías</h2></div>
+      <div class="tres">
+        <div class="rev"><span class="num">FRONT-END</span><h3 class="mono">HTML · CSS · JS</h3><p>Maquetación semántica, accesible y adaptable, con animaciones sutiles y sin depender de plantillas.</p></div>
+        <div class="rev" style="--d:.1s"><span class="num">BACK-END Y DATOS</span><h3 class="mono">Java · SQL</h3><p>Programación orientada a objetos y bases de datos relacionales.</p></div>
+        <div class="rev" style="--d:.2s"><span class="num">HERRAMIENTAS</span><h3 class="mono">Git · GitHub</h3><p>Control de versiones y trabajo ordenado en repositorios.</p></div>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta ac">Tecnologías</span>
-      <div class="rejilla-3">
-        <div class="corch rev"><span class="n">FRONT-END</span><h3>HTML · CSS · JS</h3><p>Maquetación semántica, accesible y adaptable, con animaciones sutiles y sin depender de plantillas.</p></div>
-        <div class="corch rev" style="--d:.1s"><span class="n">BACK-END Y DATOS</span><h3>Java · SQL</h3><p>Programación orientada a objetos y bases de datos relacionales.</p></div>
-        <div class="corch rev" style="--d:.2s"><span class="n">HERRAMIENTAS</span><h3>Git · GitHub</h3><p>Control de versiones y trabajo ordenado en repositorios.</p></div>
-      </div>
-    </section>
-
-    <section class="envoltorio">
-      <span class="etiqueta ac">Proyectos</span>
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><h2 class="etiqueta">IV · Proyectos</h2></div>
+      <!-- PROYECTOS: duplicar una ventana con título, descripción, stack y enlace al repositorio -->
       <div class="proys">
-        <div class="proy rev"><div class="dentro"><h3>esta-web</h3><p>Mi web personal: diseño propio, sin plantillas ni frameworks. Multipágina y preparada para varios idiomas.</p><div class="stack">HTML · CSS · JS · Git</div></div></div>
-        <!-- PROYECTOS: duplicar este bloque con título, descripción, stack y enlace al repositorio -->
-        <div class="proy libre rev" style="--d:.1s"><div class="dentro"><h3>próximamente</h3><p>Hueco para un proyecto real, con enlace a GitHub y captura.</p></div></div>
-        <div class="proy libre rev" style="--d:.2s"><div class="dentro"><h3>proyecto final</h3><p>Proyecto de ciclo de DAW (2028).</p></div></div>
+        <div class="proy ventana rev"><div class="barra"><i></i><i></i><i></i></div><div class="dentro"><h3>esta-web</h3><p>Mi web personal: diseño propio, sin plantillas ni frameworks. Multipágina y preparada para varios idiomas.</p><div class="stack">HTML · CSS · JS · Git</div></div></div>
+        <div class="proy libre ventana rev" style="--d:.1s"><div class="barra"><i></i><i></i><i></i></div><div class="dentro"><h3>próximamente</h3><p>Hueco para un proyecto real, con enlace a GitHub y captura.</p></div></div>
+        <div class="proy libre ventana rev" style="--d:.2s"><div class="barra"><i></i><i></i><i></i></div><div class="dentro"><h3>proyecto final</h3><p>Proyecto de ciclo de DAW (2028).</p></div></div>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta ac">Formación</span>
+    <section class="contenedor seccion">
+      <div class="bloque-cab rev"><h2 class="etiqueta">V · Formación</h2></div>
       <div class="titulos">
         <div>Técnico Superior en Desarrollo de Aplicaciones Web · Zabalburu <span>2028</span></div>
         <div>Bachillerato Técnico · Escolapios Bilbao <span>2018–2020</span></div>
       </div>
-      <p class="entrada" style="margin-top:26px">Vengo del tiempo libre: sé coordinar equipos, resolver imprevistos con calma y explicar las cosas con claridad. Lo llevo a cada proyecto técnico.</p>
+      <p class="lead" style="margin-top:2rem;max-width:60ch">Vengo del tiempo libre: sé coordinar equipos, resolver imprevistos con calma y explicar las cosas con claridad. Lo llevo a cada proyecto técnico.</p>
     </section>
   </main>
 
-  <footer class="envoltorio pie">
+  <footer class="contenedor pie">
     <span>© Julen Iturregui · 2026</span>
     <span><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a> · Bilbao</span>
   </footer>
 
-  <script src="../js/main.js?v=5ac00884" defer></script>
+  <script src="../js/main.js?v=798015e8" defer></script>
 </body>
 </html>

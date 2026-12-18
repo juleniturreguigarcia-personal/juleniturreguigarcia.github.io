@@ -28,7 +28,9 @@
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
-  <link rel="stylesheet" type="text/css" href="css/estilo.css?v=c3e228af" />
+  <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" type="text/css" href="css/estilo.css?v=3c5cef87" />
   <script>document.documentElement.classList.add('js');</script>
   <!-- Datos estructurados del perfil (schema.org) -->
   <script type="application/ld+json">
@@ -48,76 +50,69 @@
 </head>
 
 <body class="pg-portada">
-  
-  <header class="envoltorio menu">
-    <a class="logo" href="index.html">Julen Iturregui</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
-        <li><a href="tiempo-libre/index.html">Tiempo libre</a></li>
-        <li><a href="desarrollo/index.html">Desarrollo</a></li>
-        <li><a href="sobre-mi/index.html">Sobre mí</a></li>
-        <li><a href="contacto/index.html">Contacto</a></li>
-      </ul>
-    </nav>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" translate="no" href="index.html">Julen <i>Iturregui</i></a>
+      <nav class="pildora" id="menu" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a class="tl" href="tiempo-libre/index.html">Tiempo libre</a>
+        <a class="dv" href="desarrollo/index.html">Desarrollo</a>
+        <a href="sobre-mi/index.html">Sobre mí</a>
+        <a href="contacto/index.html">Contacto</a>
+      </nav>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+    </div>
   </header>
 
-  <main>
-    <section class="envoltorio">
-      <div class="hero">
-        <div class="rev">
-          <span class="etiqueta">Bilbao · monitor y desarrollador web</span>
-          <h1>Dos formas de cuidar <em>a las personas</em> y <span class="mono">los detalles.</span></h1>
+  <main id="contenido">
+    <section class="contenedor">
+      <div class="rejilla hero">
+        <div class="hero-texto rev">
+          <span class="etiqueta">I · Julen Iturregui — Bilbao</span>
+          <h1><span class="a">Monte</span> y <span class="c">teclado.</span></h1>
+          <p class="lead">Monitor y director de tiempo libre. Estudiante de DAW, titulación 2028.</p>
           <p>Llevo desde 2020 dirigiendo grupos en el tiempo libre y ahora estudio para construir la web. Elige por dónde quieres conocerme.</p>
         </div>
-        <div class="orbitas rev" style="--d:.15s">
-          <svg viewBox="0 0 340 340" aria-hidden="true">
-            <ellipse cx="170" cy="170" rx="150" ry="62" fill="none" stroke="rgba(240,166,74,.55)" stroke-width="1" transform="rotate(-18 170 170)"/>
-            <circle cx="170" cy="170" r="128" fill="none" stroke="rgba(63,212,224,.45)" stroke-width="1" stroke-dasharray="3 5"/>
-            <path id="orb-a" d="M20 170 a150 62 0 1 0 300 0 a150 62 0 1 0 -300 0" fill="none" transform="rotate(-18 170 170)"/>
-            <path id="orb-c" d="M42 170 a128 128 0 1 0 256 0 a128 128 0 1 0 -256 0" fill="none"/>
-            <g><circle r="9" fill="#f0a64a"/><circle r="16" fill="none" stroke="rgba(240,166,74,.4)"/><text x="16" y="26" fill="#f0a64a">TIEMPO LIBRE</text>
-              <animateMotion dur="26s" repeatCount="indefinite"><mpath href="#orb-a"/></animateMotion></g>
-            <g><rect x="-7" y="-7" width="14" height="14" fill="#3fd4e0" transform="rotate(45)"/><text x="14" y="-12" fill="#3fd4e0">DESARROLLO</text>
-              <animateMotion dur="34s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#orb-c"/></animateMotion></g>
-          </svg>
-          <img class="foto" src="images/CaraJulen2026.jpg?v=81f7544d" width="350" height="350" alt="Foto de Julen Iturregui García" fetchpriority="high" />
-        </div>
-      </div>
-
-      <div class="puertas">
-        <a class="puerta a corte rev" href="tiempo-libre/index.html">
-          <span class="etiqueta">Órbita 01</span><h2>Tiempo libre</h2>
-          <p>Monitor y director. Colonias, campamentos, monte y diversidad funcional.</p><span class="fl" aria-hidden="true">→</span>
-        </a>
-        <a class="puerta c corte rev" href="desarrollo/index.html" style="--d:.12s">
-          <span class="etiqueta">Órbita 02</span><h2>Desarrollo web</h2>
-          <p>Técnico Superior en DAW · titulación 2028. Prácticas en 2027 y Erasmus en 2028.</p><span class="fl" aria-hidden="true">→</span>
-        </a>
+        <figure class="hero-foto rev" style="--d:.15s">
+          <img src="images/CaraJulen2026.png?v=9fe65e06" width="700" height="766" alt="Foto de Julen Iturregui García" fetchpriority="high" />
+          <figcaption>Fig. 1 — Julen, 2026</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="envoltorio">
-      <span class="etiqueta">Trayectoria · una constelación</span>
-      <div class="constel-scroll">
-        <svg class="constel rev" viewBox="0 0 940 160" role="img" aria-label="Trayectoria: 2020 monitor voluntario, 2024 director de tiempo libre, 2026 HASZTEN y comienzo de DAW, mayo 2027 prácticas, 2028 Erasmus y título.">
-          <polyline class="hilo dibuja" pathLength="1" points="30,100 220,50 400,90 580,40 760,95 910,60"/>
-          <circle class="punto ca" cx="30" cy="100" r="5"/><text class="t2 punto" x="30" y="128" style="fill:#f0a64a">2020</text><text class="t2 punto" x="30" y="143">monitor voluntario</text>
-          <circle class="punto ca" cx="220" cy="50" r="4"/><text class="t2 punto" x="220" y="26" style="fill:#f0a64a">2024</text><text class="t2 punto" x="220" y="14">director de tiempo libre</text>
-          <circle class="punto ca" cx="400" cy="90" r="5"/><text class="t2 punto" x="400" y="118" style="fill:#f0a64a">2026</text><text class="t2 punto" x="400" y="133">HASZTEN · empieza DAW</text>
-          <rect class="punto cc" x="575" y="35" width="10" height="10" transform="rotate(45 580 40)"/><text class="t2 punto" x="580" y="24" text-anchor="middle" style="fill:#3fd4e0">may 2027</text><text class="t2 punto" x="580" y="68" text-anchor="middle">prácticas FCT</text>
-          <rect class="punto cc" x="755" y="90" width="10" height="10" transform="rotate(45 760 95)"/><text class="t2 punto" x="760" y="124" text-anchor="middle" style="fill:#3fd4e0">2028</text><text class="t2 punto" x="760" y="139" text-anchor="middle">Erasmus + título</text>
-          <circle class="punto" cx="910" cy="60" r="6" fill="none" stroke="#fff"/><text class="t2 punto" x="910" y="90" text-anchor="end" style="fill:#fff">tú estás aquí</text>
-        </svg>
+    <section class="dos-caras" aria-label="Elige una faceta">
+      <a class="cara tl rev" href="tiempo-libre/index.html">
+        <span class="etiqueta">II · Tiempo libre</span><h2>Monitor <em>y director</em></h2>
+        <p>Colonias, campamentos, monte y diversidad funcional.</p><span class="flecha" aria-hidden="true">→</span>
+      </a>
+      <a class="cara dv rev" href="desarrollo/index.html" style="--d:.12s">
+        <span class="etiqueta">III · Desarrollo</span><h2>Desarrollo <em>web</em></h2>
+        <p>Técnico Superior en DAW · titulación 2028. Prácticas en 2027 y Erasmus en 2028.</p><span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="contenedor seccion">
+      <div class="sumario-cab rev">
+        <span class="etiqueta">IV · Sumario</span>
+        <h2>Trayectoria</h2>
       </div>
+      <ol class="sumario">
+        <li class="tl"><span class="anio">2020</span><div><h3>Monitor voluntario</h3><p>Empiezo a dirigir grupos en el tiempo libre.</p></div></li>
+        <li class="tl"><span class="anio">2024</span><div><h3>Director de tiempo libre</h3><p>Título de Director y colonias de Itaka como monitor contratado.</p></div></li>
+        <li class="tl"><span class="anio">2026</span><div><h3>HASZTEN · empiezo DAW</h3><p>Monitor en multideporte con diversidad funcional y primer curso del grado.</p></div></li>
+        <li class="dv"><span class="anio">Mayo 2027</span><div><h3>Prácticas (FCT)</h3><p>Un mes en una empresa local.</p></div></li>
+        <li class="dv"><span class="anio">2028</span><div><h3>Erasmus y titulación</h3><p>Tres meses en una empresa del extranjero y fin del grado.</p></div></li>
+      </ol>
     </section>
   </main>
 
-  <footer class="envoltorio pie">
+  <footer class="contenedor pie">
     <span>© Julen Iturregui · 2026</span>
     <span><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a> · Bilbao</span>
   </footer>
 
-  <script src="js/main.js?v=5ac00884" defer></script>
+  <script src="js/main.js?v=798015e8" defer></script>
 </body>
 </html>

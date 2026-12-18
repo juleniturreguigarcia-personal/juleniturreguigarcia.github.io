@@ -28,34 +28,40 @@
 
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=c3e228af" />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=3c5cef87" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body class="pg-neutro">
-  
-  <header class="envoltorio menu">
-    <a class="logo" href="../index.html">Julen Iturregui</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="../index.html">Inicio</a></li>
-        <li><a href="../tiempo-libre/index.html">Tiempo libre</a></li>
-        <li><a href="../desarrollo/index.html">Desarrollo</a></li>
-        <li><a href="../sobre-mi/index.html">Sobre mí</a></li>
-        <li><a href="../contacto/index.html" aria-current="page">Contacto</a></li>
-      </ul>
-    </nav>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" translate="no" href="../index.html">Julen <i>Iturregui</i></a>
+      <nav class="pildora" id="menu" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a class="tl" href="../tiempo-libre/index.html">Tiempo libre</a>
+        <a class="dv" href="../desarrollo/index.html">Desarrollo</a>
+        <a href="../sobre-mi/index.html">Sobre mí</a>
+        <a href="../contacto/index.html" aria-current="page">Contacto</a>
+      </nav>
+      <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+    </div>
   </header>
 
-  <main>
-    <section class="envoltorio">
-      <span class="etiqueta">Contacto</span>
-      <h1 class="rev">Hablamos.</h1>
-      <p class="entrada" style="margin-top:20px">Si buscas un monitor para tu grupo o un desarrollador junior para tu equipo, escríbeme y nos conocemos.</p>
-      <div class="botones"><a class="boton" href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">Envíame un mensaje</a></div>
+  <main id="contenido">
+    <section class="contenedor">
+      <div class="cab-pag">
+        <span class="etiqueta rev">I · Contacto</span>
+        <h1 class="rev">Hablamos<em>.</em></h1>
+        <p class="lead rev">Si buscas un monitor para tu grupo o un desarrollador junior para tu equipo, escríbeme y nos conocemos.</p>
+        <div class="botones rev"><a class="boton" href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">Envíame un mensaje</a></div>
+      </div>
     </section>
 
-    <section class="envoltorio">
+    <section class="contenedor seccion">
       <ul class="datos">
         <li class="rev"><b>Correo</b><div><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a></div></li>
         <li class="rev"><b>Ubicación</b><div>Bilbao, España</div></li>
@@ -67,11 +73,11 @@
     </section>
   </main>
 
-  <footer class="envoltorio pie">
+  <footer class="contenedor pie">
     <span>© Julen Iturregui · 2026</span>
     <span><a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web">juleniturreguigarcia@gmail.com</a> · Bilbao</span>
   </footer>
 
-  <script src="../js/main.js?v=5ac00884" defer></script>
+  <script src="../js/main.js?v=798015e8" defer></script>
 </body>
 </html>
