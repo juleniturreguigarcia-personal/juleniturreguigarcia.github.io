@@ -1,0 +1,5 @@
+# Web personal de Julen (GitHub Pages)
+
+Antes de trabajar, lee **`docs/cerebro.md`**: contiene el contexto, la situación real de Julen (no exagerar), el sistema visual, las reglas técnicas (hook pre-commit y versionado de assets, teléfono fuera del repo), las decisiones tomadas, lo pendiente y el registro de cambios. Al terminar cada tarea actualiza sus secciones 7, 9 y 10. Para retomar en otro ordenador ver `docs/PROMPT-RETOMAR.md`.
+
+Resumen: web estática multipágina (HTML/CSS/JS vanilla, sin build), estética de cielo estrellado en blanco y negro con acento ámbar (tiempo libre) y cian (desarrollo), formas sin esquinas redondeadas. Dos facetas: monitor/director de tiempo libre y desarrollador web DAW (titulación 2028, aún no titulado). Fase actual: diseño visual y secciones. Responde en español. No hagas commit ni push sin que Julen lo pida.
