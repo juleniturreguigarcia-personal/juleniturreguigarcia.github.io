@@ -53,7 +53,7 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - **Teléfono fuera del repo:** vive en `cv/privado/telefono.txt` (ignorado por git). Los HTML de `cv/` no lo contienen; `cv/generar.ps1` lo inyecta solo en los PDF "con teléfono" de `cv/privado/`. Los PDF de `docs/` no llevan teléfono. **Excepción heredada:** `docs/CV_daw_es.pdf` y `docs/CV_daw_en.pdf` (CV antiguos, ya publicados) SÍ llevan teléfono y datos desfasados; ya no se enlazan desde la web; decidir si borrarlos.
 - Si cambia título/descripción, actualizar también OG, Twitter y JSON-LD (portada). Accesibilidad mínima: foco visible, `alt`, contraste, `prefers-reduced-motion`.
 - Commits en español, estilo del historial, con `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. `.superpowers/` está en `.gitignore`.
-- Para previsualizar: `python -m http.server 8123` desde la raíz y abrir http://127.0.0.1:8123/ (o abrir los `index.html` directamente; las rutas relativas funcionan, las fuentes también).
+- Para previsualizar: `python -m http.server 8123` desde la raíz y abrir http://127.0.0.1:8123/ o abrir `index.html` directamente (los enlaces internos apuntan a `.../index.html` a propósito: así funcionan también sin servidor, con `file://`; una carpeta sola como `tiempo-libre/` NO se abre sin servidor).
 
 ## 7. Decisiones tomadas (resumen cronológico)
 - Asumir titulación DAW → matizado: se muestra "titulación 2028".
