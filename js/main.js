@@ -53,15 +53,16 @@
   // 3) Menú de móvil (pantalla completa)
   var boton = document.querySelector('.menu-boton');
   if (boton) {
-    var cerrar = function () { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Menú'; boton.focus(); };
-    boton.addEventListener('click', function () {
+    // El foco solo se mueve con teclado: al tocar, dejaba un marco naranja alrededor
+    var cerrar = function (teclado) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Menú'; if (teclado) boton.focus(); };
+    boton.addEventListener('click', function (e) {
       var abierto = document.body.classList.toggle('menu-abierto');
       boton.setAttribute('aria-expanded', abierto);
       boton.textContent = abierto ? 'Cerrar' : 'Menú';
-      if (abierto) pildora.querySelector('a').focus();
+      if (abierto && e.detail === 0) pildora.querySelector('a').focus(); // detail 0 = Intro o espacio
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
-    pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
+    pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(e.detail === 0); });
   }
 
   // 4) Estrellas: parallax suave con el ratón
