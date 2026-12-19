@@ -106,12 +106,13 @@ em { font-style: italic; }
   .cabecera .contenedor { grid-template-columns: 1fr auto; }
   .js .menu-boton { display: inline-flex; justify-self: end; border: 1px solid var(--linea); border-radius: 999px; background: rgba(4,5,10,.78);
     color: var(--texto); padding: .65rem 1.2rem; font: 500 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-  .js .pildora { position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: center; gap: .4rem; padding: 6rem var(--lateral) 3rem;
-    border: 0; border-radius: 0; background: rgba(4, 5, 10, .97); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  /* justify-self/min-width: anulan los de escritorio, que encogían la pantalla completa */
+  .js .pildora { position: fixed; inset: 0; z-index: 60; justify-self: stretch; min-width: 0; flex-direction: column; justify-content: safe center; gap: .4rem; padding: 6rem var(--lateral) 3rem;
+    border: 0; border-radius: 0; background: var(--fondo); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
   .js .menu-abierto .pildora { visibility: visible; opacity: 1; overscroll-behavior: contain; overflow-y: auto; }
   body.menu-abierto { overflow: hidden; }
   .js .menu-abierto .menu-boton { position: relative; z-index: 70; }
-  .js .pildora a { font: 400 clamp(2.4rem, 11vw, 3.6rem)/1.1 var(--serif); letter-spacing: -.02em; text-transform: none; padding: .35rem 0; color: var(--texto); border-radius: 0; }
+  .js .pildora a { flex: none; font: 400 clamp(2.4rem, 11vw, 3.6rem)/1.1 var(--serif); letter-spacing: -.02em; text-transform: none; padding: .35rem 0; color: var(--texto); border-radius: 0; }
   .js .pildora a:hover, .js .pildora a:focus-visible, .js .pildora a[aria-current="page"] { color: var(--a); background: none; }
   .js .pildora .sel { display: none; }
   html:not(.js) .pildora { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 1.4rem; margin-top: .6rem; }
@@ -310,6 +311,14 @@ em { font-style: italic; }
 @media (min-width: 43.75em) { .fotos3 { gap: 1.6rem; } }
 .fotos-mixta { display: grid; gap: 1.6rem; align-items: center; }
 @media (min-width: 43.75em) { .fotos-mixta { grid-template-columns: 1.1fr 1fr 1fr; } .fotos-mixta .bloque-cab { margin: 0; } }
+.fotos-par { display: contents; }
+/* Móvil: cada bloque de fotos es una fila que se desliza con el dedo; la siguiente asoma */
+@media (max-width: 43.74em) {
+  .fotos3, .fotos-par { display: flex; align-items: flex-start; gap: 1.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--lateral)); padding: .7rem var(--lateral); }
+  .fotos3 > .arco, .fotos-par > .arco { flex: 0 0 85%; scroll-snap-align: center; }
+  .js .fotos3 > .rev, .js .fotos-par > .rev { opacity: 1; transform: none; }
+}
 :root { --destello: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l6.5 21.5L60 32l-21.5 6.5L32 60l-6.5-21.5L4 32l21.5-6.5z' fill='%23FFFFFF'/%3E%3C/svg%3E"); }
 /* Botón de pausa de los vídeos en bucle */
 .arco .pausa { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(241,237,228,.45); background: rgba(4,5,10,.6); cursor: pointer; padding: 0; backdrop-filter: blur(6px); }
