@@ -38,7 +38,8 @@ body {
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
-a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(240, 166, 74, .25); }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a:active, button:active { opacity: .7; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 main { scroll-margin-top: 6rem; }
@@ -82,7 +83,8 @@ em { font-style: italic; }
 .cabecera .pildora { justify-self: end; min-width: 50vw; }
 .pildora a { flex: 1 1 auto; text-align: center; }
 .cabecera > .contenedor > * { pointer-events: auto; }
-.logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 400 clamp(1.65rem, 1.2vw + 1rem, 2rem)/1 var(--serif); letter-spacing: -.01em; justify-self: start; }
+.logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 400 clamp(1.65rem, 1.2vw + 1rem, 2rem)/1 var(--serif); letter-spacing: -.01em; justify-self: start; white-space: nowrap; }
+@media (max-width: 22.5em) { .logo { font-size: 1.35rem; } }
 .logo-ico { width: 1.4em; height: 1.4em; }
 .logo i { color: var(--ac); }
 .pildora { position: relative; display: flex; gap: 0; padding: 7px; border: 1px solid var(--linea); border-radius: 999px;
@@ -99,6 +101,7 @@ em { font-style: italic; }
 .pildora .sel { position: absolute; z-index: 0; top: 7px; bottom: 7px; box-shadow: 0 6px 20px -6px var(--a, var(--texto)); left: 0; width: 0; border-radius: 999px; background: var(--a, var(--texto));
   opacity: 0; transition: transform .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), opacity .2s, background .2s; pointer-events: none; }
 .menu-boton { display: none; }
+.pildora .ico { display: none; }
 .menu-boton:hover { background: var(--texto); color: var(--fondo); }
 
 /* Móvil / tablet: el menú es una pantalla completa */
@@ -107,13 +110,18 @@ em { font-style: italic; }
   .js .menu-boton { display: inline-flex; justify-self: end; border: 1px solid var(--linea); border-radius: 999px; background: rgba(4,5,10,.78);
     color: var(--texto); padding: .65rem 1.2rem; font: 500 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
   /* justify-self/min-width: anulan los de escritorio, que encogían la pantalla completa */
-  .js .pildora { position: fixed; inset: 0; z-index: 60; justify-self: stretch; min-width: 0; flex-direction: column; justify-content: safe center; gap: .4rem; padding: 6rem var(--lateral) 3rem;
+  .js .pildora { position: fixed; inset: 0; z-index: 60; justify-self: stretch; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; gap: .75rem; padding: 6rem var(--lateral) 3rem;
     border: 0; border-radius: 0; background: var(--fondo); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
   .js .menu-abierto .pildora { visibility: visible; opacity: 1; overscroll-behavior: contain; overflow-y: auto; }
   body.menu-abierto { overflow: hidden; }
   .js .menu-abierto .menu-boton { position: relative; z-index: 70; }
-  .js .pildora a { flex: none; font: 400 clamp(2.4rem, 11vw, 3.6rem)/1.1 var(--serif); letter-spacing: -.02em; text-transform: none; padding: .35rem 0; color: var(--texto); border-radius: 0; }
-  .js .pildora a:hover, .js .pildora a:focus-visible, .js .pildora a[aria-current="page"] { color: var(--a); background: none; }
+  /* Mosaico: casillas redondeadas con icono; Inicio ocupa la fila entera */
+  .js .pildora a { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.3rem .5rem; border: 1px solid var(--linea); border-radius: 24px;
+    font: 400 1.3rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; white-space: normal; color: var(--a); }
+  .js .pildora a:first-of-type { grid-column: 1 / -1; }
+  .js .pildora .ico { display: block; width: 1.9rem; height: 1.9rem; }
+  .js .pildora a:hover, .js .pildora a:focus-visible { color: var(--a); background: none; }
+  .js .pildora a[aria-current="page"] { border-color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
   .js .pildora .sel { display: none; }
   html:not(.js) .pildora { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 1.4rem; margin-top: .6rem; }
 }
@@ -137,7 +145,6 @@ em { font-style: italic; }
   .hero-foto { order: -1; max-width: 32rem; width: 100%; margin-inline: auto; }
   .hero-texto, .hero-foto { grid-column: auto; }
   .hero-texto { padding-top: 2rem; }
-  .hero-foto .anillo, .hero-foto::after { left: 4%; right: 4%; }
 }
 
 /* Dos puertas */
