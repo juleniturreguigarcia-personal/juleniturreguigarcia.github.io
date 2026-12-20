@@ -1,0 +1,11 @@
+# GitHub Pages: estos ficheros siguen en el repositorio, pero no se publican en la web.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - cv
+  - scripts
+  - docs/cerebro.md
+  - docs/PROMPT-RETOMAR.md
+  - docs/superpowers
+  - docs/capturas
+  - taste

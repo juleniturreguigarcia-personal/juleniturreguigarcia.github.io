@@ -21,12 +21,12 @@ $ErrorActionPreference = 'Stop'
 # Carpeta raíz del repositorio
 $raiz = Split-Path -Parent $PSScriptRoot
 
-$paginas = Get-ChildItem -LiteralPath $raiz -Recurse -Filter 'index.html' -File |
+$paginas = Get-ChildItem -LiteralPath $raiz -Recurse -Include 'index.html','404.html' -File |
   Where-Object { $_.FullName -notmatch '[\\/](\.git|\.superpowers|cv|node_modules)[\\/]' }
 
 # Coincide con href="..." y src="..." que apunten a css/, js/, docs/ o images/
 # (con o sin ../ delante), tenga o no ya un ?v=...
-$patron = '(?<attr>href|src)="(?<pre>(?:\.\./)*)(?<ruta>(?:css|js|docs|images)/[^"?]+)(?:\?v=[^"]*)?"'
+$patron = '(?<attr>href|src|poster)="(?<pre>/|(?:\.\./)*)(?<ruta>(?:css|js|docs|images)/[^"?]+)(?:\?v=[^"]*)?"'
 
 $utf8SinBom = New-Object System.Text.UTF8Encoding($false)
 $total = 0

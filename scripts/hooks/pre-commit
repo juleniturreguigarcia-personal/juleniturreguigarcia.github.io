@@ -14,13 +14,13 @@ fi
 
 # Los hashes se calculan sobre los archivos del disco, asi que deben coincidir
 # con lo que se va a commitear. Si hay cambios sin preparar, avisamos.
-if ! git diff --quiet -- '*index.html' css js fonts docs images; then
+if ! git diff --quiet -- '*index.html' 404.html css js fonts docs images; then
   echo "Hay cambios sin preparar en los index.html, css/, js/, fonts/, docs/ o images/."
   echo "Ejecuta 'git add -A' y vuelve a commitear."
   exit 1
 fi
 
-if [ -n "$(git ls-files --others --exclude-standard -- '*index.html' css js fonts docs images)" ]; then
+if [ -n "$(git ls-files --others --exclude-standard -- '*index.html' 404.html css js fonts docs images)" ]; then
   echo "Hay archivos nuevos sin preparar en las paginas, css/, js/, fonts/, docs/ o images/."
   echo "Ejecuta 'git add -A' y vuelve a commitear."
   exit 1
@@ -37,4 +37,4 @@ else
 fi
 
 # Incluir los index.html versionados en el commit
-git ls-files '*index.html' | xargs git add
+git ls-files '*index.html' 404.html | xargs git add

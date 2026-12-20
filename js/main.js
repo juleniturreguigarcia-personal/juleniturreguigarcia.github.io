@@ -3,16 +3,22 @@
   'use strict';
   var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 0) Vídeos en bucle (cortos y sin sonido): siempre se reproducen, con un botón para pausarlos
+  // 0) Vídeos en bucle (cortos y sin sonido): se cargan y arrancan al verse, con un botón para pausarlos
   document.querySelectorAll('video.bucle').forEach(function (v) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'pausa'; b.setAttribute('aria-label', 'Pausar vídeo');
+    var b = document.createElement('button'), pausado = false;
+    b.type = 'button'; b.className = 'pausa';
+    var pintar = function (parado) { b.setAttribute('aria-label', parado ? 'Reproducir vídeo' : 'Pausar vídeo'); b.classList.toggle('en-pausa', parado); };
+    var arrancar = function () { var p = v.play(); pintar(false); if (p && p.catch) p.catch(function () { pintar(v.paused); }); };
     b.addEventListener('click', function () {
-      if (v.paused) { v.play(); b.setAttribute('aria-label', 'Pausar vídeo'); b.classList.remove('en-pausa'); }
-      else { v.pause(); b.setAttribute('aria-label', 'Reproducir vídeo'); b.classList.add('en-pausa'); }
+      pausado = !v.paused;
+      if (pausado) { v.pause(); pintar(true); } else arrancar();
     });
+    pintar(false);
     v.parentNode.appendChild(b);
-    var p = v.play(); if (p && p.catch) p.catch(function () { b.setAttribute('aria-label', 'Reproducir vídeo'); b.classList.add('en-pausa'); });
+    if (!('IntersectionObserver' in window)) { arrancar(); return; }
+    new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) v.pause(); else if (!pausado) arrancar();
+    }).observe(v);
   });
 
   // 1) Aparición al hacer scroll (.rev y filas del sumario)

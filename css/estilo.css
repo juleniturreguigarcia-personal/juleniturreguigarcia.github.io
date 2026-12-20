@@ -334,3 +334,5 @@ em { font-style: italic; }
 .arco .pausa:hover { background: var(--texto); }
 .arco .pausa:hover::before { border-color: var(--fondo); }
 .arco .pausa.en-pausa:hover::before { border-left-color: var(--fondo); border-block-color: transparent; }
+
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
