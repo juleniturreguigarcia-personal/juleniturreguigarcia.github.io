@@ -23,7 +23,7 @@
   function destino(puerta, vista) {
     var z = Math.max(1.15, Math.min(1.7, vista.h * (vista.w > vista.h ? 0.48 : 0.56) / (2.26 * puerta.radio), vista.w * 0.94 / (2.26 * puerta.radio)));
     // por encima del centro, para que el panel quepa debajo (en apaisado hay menos alto: más arriba)
-    return { x: puerta.x - vista.w / 2, y: puerta.y - vista.h / 2 + vista.h * (vista.w > vista.h ? 0.21 : 0.14) / z, z: z };
+    return { x: puerta.x - vista.w / 2, y: puerta.y - vista.h / 2 + vista.h * (vista.w > vista.h ? 0.255 : 0.14) / z, z: z };
   }
 
   /* Cuánto lleva el vuelo, de 0 a 1; sin animación ya ha llegado (si no, el bucle parado lo dejaría a medias) */

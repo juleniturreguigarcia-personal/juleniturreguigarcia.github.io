@@ -43,6 +43,16 @@
 .puerta[data-puerta="yo"] .disco { width: 2rem; display: grid; place-items: center; }
 .puerta[data-puerta="yo"] .disco::before { content: "✦"; font-size: 1.4rem; }
 .puerta[data-puerta="yo"] b { font-size: 1.45rem; white-space: nowrap; }
+/* Al pasar el ratón: el halo de cada faceta baña el dibujo y las letras */
+.puerta[data-puerta="tl"], .puerta[data-puerta="dv"] { position: relative; }
+.puerta[data-puerta="tl"]::before, .puerta[data-puerta="dv"]::before { content: ""; position: absolute; inset: -12% -14% -14%; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(closest-side, color-mix(in srgb, currentColor 30%, transparent), color-mix(in srgb, currentColor 13%, transparent) 60%, transparent); }
+.puerta[data-puerta="tl"]:is(:hover, :focus-visible)::before, .puerta[data-puerta="dv"]:is(:hover, :focus-visible)::before { opacity: 1; }
+.puerta b { transition: text-shadow .5s; }
+/* La cara lleva a «Sobre mí»: se enciende el nombre del enlace, nunca la cara */
+.puerta:is(:hover, :focus-visible) b, .escena:has(.foto:hover) .puerta[data-puerta="yo"] b { text-shadow: 0 0 14px currentColor, 0 0 32px currentColor; }
+.puerta[data-puerta="yo"] { transition: filter .5s; }
+.puerta[data-puerta="yo"]:is(:hover, :focus-visible), .escena:has(.foto:hover) .puerta[data-puerta="yo"] { filter: drop-shadow(0 0 10px rgba(241, 237, 228, .7)); }
 /* Con JS, los dibujos los pinta el canvas */
 .con-atlas .disco img, .con-atlas .puerta[data-puerta="yo"] .disco::before { visibility: hidden; }
 
@@ -69,17 +79,17 @@
 .lejos { overflow: hidden; cursor: pointer; } /* el cursor también hace que Safari avise del toque en el cielo */
 .lejos .panel { cursor: auto; }
 
-.panel { position: fixed; z-index: 30; left: 50%; bottom: 15svh; width: min(92vw, 35rem); transform: translateX(-50%); text-align: center; display: grid; gap: .6rem; justify-items: center; }
+.panel { position: fixed; z-index: 30; left: 50%; bottom: 18svh; width: min(92vw, 40rem); transform: translateX(-50%); text-align: center; display: grid; gap: .6rem; justify-items: center; }
 .panel[hidden] { display: none; }
 .panel:focus { outline: none; }
-.panel h2 { font-size: clamp(2rem, 6vw, 3.2rem); color: var(--ac); }
+.panel h2 { font-size: clamp(2.4rem, 7vw, 4rem); color: var(--ac); }
 .panel[data-de="tl"] { --ac: var(--ambar); }
 .panel[data-de="dv"] { --ac: var(--cian); }
-.panel p { color: var(--suave); max-width: 38ch; }
+.panel p { color: var(--suave); max-width: 36ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 .panel .botones { justify-content: center; margin-top: 1.2rem; }
-.panel .boton { --talon: 4.2rem; min-height: 4.2rem; padding-right: 3rem; font-size: 1.05rem; }
+.panel .boton { --talon: 5rem; min-height: 5rem; padding-right: 3.6rem; font-size: 1.25rem; }
 
-@media (orientation: landscape) and (min-height: 43.8em) { .panel { top: 52svh; bottom: auto; } }
+@media (orientation: landscape) and (min-height: 43.8em) { .panel { top: 49svh; bottom: auto; } }
 /* Pantallas bajas: el panel queda sobre la constelación, necesita fondo */
 @media (max-height: 43.75em) {
   .panel { bottom: 3.5rem; padding: .9rem 1rem; border-radius: 18px; background: rgba(4,5,10,.86); }
@@ -87,16 +97,16 @@
 /* Móvil apaisado pequeño: panel compacto para que no se meta bajo la cabecera */
 @media (max-height: 25em) {
   .panel { gap: .25rem; padding-block: .5rem; }
-  .panel h2 { font-size: 1.6rem; }
-  .panel p { font-size: .8rem; line-height: 1.4; max-width: 48ch; }
+  .panel h2 { font-size: 1.75rem; }
+  .panel p { font-size: .88rem; line-height: 1.4; max-width: 48ch; }
   .panel .botones { margin-top: .25rem; gap: .5rem; }
-  .panel .boton { --talon: 3.4rem; padding-block: .55rem; min-height: 0; font-size: .85rem; }
+  .panel .boton { --talon: 3.6rem; padding-block: .6rem; min-height: 0; font-size: .95rem; }
 }
 /* Móvil muy pequeño: panel más compacto para que no tape el dibujo */
 @media (max-width: 22.5em) and (max-height: 40em) {
   .panel { bottom: 3rem; gap: .35rem; padding-block: .6rem; }
-  .panel h2 { font-size: 1.6rem; }
-  .panel p { font-size: .8rem; line-height: 1.4; }
+  .panel h2 { font-size: 1.9rem; }
+  .panel p { font-size: .9rem; line-height: 1.4; }
   .panel .botones { margin-top: .35rem; }
-  .panel .boton { min-height: 2.9rem; padding-block: .5rem; }
+  .panel .boton { min-height: 3.4rem; padding-block: .5rem; font-size: 1.05rem; }
 }

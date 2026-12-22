@@ -161,3 +161,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · El botón de animación ya no flota: va dentro del menú (icono pequeño en ordenador, texto en móvil). La portada, que no tiene menú, no lo lleva y aplica la elección guardada.
 - 2026-12-22 · La ruta de estrellas tiene una línea que se rellena al bajar (js/ruta.js). El botón de animación vuelve a la portada, como círculo pequeño abajo a la derecha (cambia lo anterior).
 - 2026-12-22 · «Entrar» mete la cámara dentro del portátil o del monte con ráfaga de estrellas (js/portada.js dentro(), js/cielo.js rafaga()) y la página llega desde la misma ráfaga. Sin animación, enlace normal.
+- 2026-12-22 · Portada: halo de faceta al pasar el ratón (la cara y «Sobre mí» iluminan solo «Sobre mí»); panel del acercamiento con letra y botón más grandes y título más arriba.
