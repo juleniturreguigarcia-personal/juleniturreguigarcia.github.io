@@ -180,7 +180,7 @@
     var x = 48, y = 52;
     for (var k = Math.max(0, n - LINEAS.length); k <= n; k++) {
       var i = k % LINEAS.length, l = LINEAS[i], ancho = k < n ? l[2] : resto, alto = 52 + (k - sube) * 7;
-      g.fillStyle = i % 2 ? '#3fd4e0' : '#f1ede4'; g.fillRect(l[0], alto, ancho, 2);
+      g.fillStyle = i % 2 ? '#66b5be' : '#f1ede4'; g.fillRect(l[0], alto, ancho, 2);
       x = l[0] + ancho + 1; y = alto;
     }
     if (ms && ms % 700 < 400) { g.globalAlpha = alfa; g.fillStyle = '#fff8ea'; g.fillRect(x, y - 1.5, 2, 5); }

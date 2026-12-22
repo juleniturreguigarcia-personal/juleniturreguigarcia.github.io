@@ -202,3 +202,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Euskera: frases corregidas con Julen y CV en euskera primero en `eu/`. Commit local, sin subir.
 - 2026-12-22 · Euskera aprobado. Logo: «Iturregui» centrado ópticamente con las minúsculas (top -.09em, casi en la misma línea base que «JULEN»). Commit local, sin subir.
 - 2026-12-22 · Botones «entrada»: resguardo más oscuro (opción A), colores por tema en «Sobre mí» (Tiempo libre se deja con un CV naranja y otro beige) y correo en una línea en móvil. Commit local, sin subir.
+- 2026-12-22 · Cian suavizado: de #3fd4e0 a #66b5be (opción B, elegida por Julen). Sustituye al valor de §4. Commit local, sin subir.
