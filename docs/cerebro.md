@@ -82,6 +82,7 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · `julen.config` va dentro del portátil de la portada (boceto A). Portada: orden de idiomas con ES en el centro y subrayado del activo en blanco. Tras cada prompt, terminar con el enlace de la web de prueba (ver `CLAUDE.md`).
 - 2026-12-22: las estrellas de idioma van dentro de la barra de menú, antes de «Inicio» (a su izquierda en ordenador, encima en móvil); en móvil, la imagen de la cabecera sale antes que los botones.
 - 2026-12-22: menú móvil en «hoja» desde abajo (boceto B), resaltado degradado de lado a lado; botón de animación con borde marcado y texto en ordenador ancho (≥1200 px).
+- 2026-12-22: la web crece con la pantalla (desde 1440 px de ancho) y las rayas separadoras van de lado a lado. El botón de animación, solo icono (Julen descartó el texto al lado).
 
 ## 8. Sistema de CV
 - Fuente: `cv/tiempo-libre.html` (ES), `cv/tiempo-libre.eu.html` (euskera, traducción de Claude **pendiente de revisar por Julen**, sobre todo nombres de títulos), `cv/desarrollo.html` (ES), `cv/desarrollo.en.html`; estilos `cv/cv.css`; assets en `cv/assets/` (cabeceras y fotos recortadas extraídas de sus PDF), `cv/fuentes/` (Poppins), `cv/qr-web.svg`.
@@ -170,3 +171,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · «Volver» bajo «Entrar» con flecha curva; idiomas dentro del menú (barra más ancha); en móvil, portátil/foto antes que los botones; ruta de estrellas del móvil alineada (estrellas dibujadas, misma separación que en ordenador). El ancho de «CV desarrollo» sigue en la lista.
 - 2026-12-22 · Estrellas de idioma antes de «Inicio»; botones y «¿Hablamos…?» y «Tecnologías» centrados en móvil; botones apilados con el mismo ancho.
 - 2026-12-22 · Menú móvil en hoja (se cierra tocando fuera o deslizando abajo); botón de animación más visible y con texto en ordenador.
+- 2026-12-22 · Escala según la pantalla (`html font-size`), portada con monte y portátil más grandes, rayas de lado a lado y pie a todo el ancho; quitado el texto del botón de animación. Preguntado qué más agrandar.

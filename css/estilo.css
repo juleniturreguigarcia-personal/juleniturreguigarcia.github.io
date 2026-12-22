@@ -25,7 +25,7 @@
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --lateral: clamp(1.25rem, 4vw, 3.5rem);
-  --ancho: 1320px;
+  --ancho: 82.5rem;
 }
 .pg-tl { --ac: var(--ambar); }
 .pg-dv { --ac: var(--cian); }
@@ -497,9 +497,6 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
 @keyframes asomar { from { opacity: 0; } }
 @keyframes titila { 50% { opacity: .4; } }
 
-/* Ordenador ancho: el botón de animación lleva también el texto */
-@media (min-width: 75em) { .pildora .boton-anim { gap: .5rem; width: auto; padding-inline: .8rem; font: 500 .75rem/1 var(--sans); letter-spacing: .04em; white-space: nowrap; } }
-
 /* ---------- Botones: si se apilan, mismo ancho y alineados ---------- */
 @media (min-width: 64em) {
   .cab-pag > .botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); max-width: 31rem; }
@@ -514,3 +511,19 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
   .cta, #tecnologias .bloque-cab { text-align: center; justify-items: center; }
   .cta h2 { margin-inline: auto; }
 }
+
+/* ---------- La página crece con la pantalla (a partir de 1440 px de ancho, todo lo medido en rem) ---------- */
+html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .006), 150%); }
+.tecno { width: calc(var(--t) + 1.5rem); }
+.tecnos { --t: clamp(5.5rem, 6.5vw, 9rem); gap: calc(var(--t) * .3); }
+.tecno span { width: var(--t); }
+.tecno img { width: calc(var(--t) * .47); height: calc(var(--t) * .47); }
+.tecno + .tecno::before { top: calc(var(--t) / 2); width: calc(var(--t) * .16); }
+.pasos li { font-size: clamp(.9rem, 1.1vw, 1.5rem); }
+
+/* ---------- Rayas separadoras de lado a lado; el texto sigue dentro de su columna ---------- */
+.cta, .cualidad, .datos { border-image: linear-gradient(var(--linea) 0 0) 1 0 0 / 1px 0 0 / 0 100vw; }
+.datos li, .tres > div { border-image: linear-gradient(var(--linea) 0 0) 0 0 1 / 0 0 1px / 0 100vw; }
+.tres { border-image: linear-gradient(var(--linea) 0 0) 1 0 / 1px 0 / 0 100vw; }
+@media (min-width: 64em) { .tres > div { border-image: none; } }
+.pie { max-width: none; }
