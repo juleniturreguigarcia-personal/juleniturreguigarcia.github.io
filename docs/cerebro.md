@@ -202,3 +202,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Auditoría de la web publicada y del código (sin cambios de código). Lista priorizada en §9; esperando que Julen elija.
 - 2026-12-22 · Entrada desde la portada: zoom sin tirones y la página aparece antes. Commit local, sin subir.
 - 2026-12-22 · Euskera: frases corregidas con Julen y CV en euskera primero en `eu/`. Commit local, sin subir.
+- 2026-12-22 · Euskera aprobado. Logo: «Iturregui» centrado ópticamente con las minúsculas (top -.09em, casi en la misma línea base que «JULEN»). Commit local, sin subir.

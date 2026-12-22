@@ -502,6 +502,8 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 .logo { --n: clamp(1.6rem, 3vw, 3.4rem); font-size: calc(var(--n) * .7); line-height: 1; text-transform: uppercase; letter-spacing: .5em; gap: .43em; }
 .logo-ico { width: 1em; height: 1em; margin-left: -.5em; }
 .logo i { font-size: 1.4286em; text-transform: none; letter-spacing: -.02em; }
+/* Centrado óptico: el símbolo se alinea con las minúsculas, algo por debajo de su mitad por las letras altas (I, t) */
+.logo i, .quien h1 i { position: relative; top: -.09em; }
 @media (max-width: 63.99em) { .logo { --n: min(6.6vw, 2.4rem); } }
 
 /* ---------- Desarrollo: proyectos en un monitor con pestañas, con constelación encima ---------- */
