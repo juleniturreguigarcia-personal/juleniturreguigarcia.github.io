@@ -30,3 +30,16 @@ test('tiempo libre: tres cualidades con fotos y sin trayectoria', () => {
   assert.doesNotMatch(html, /sumario|Trayectoria|2028/);
   comprobarMedios(html);
 });
+
+test('desarrollo: secciones en orden, logos con nombre, Recyclon e IA', () => {
+  const html = leer('desarrollo/index.html');
+  comprobarRuta('desarrollo/index.html');
+  assert.deepStrictEqual(ids(html), ['inicio', 'cualidades', 'tecnologias', 'ia', 'proyectos', 'contacto']);
+  const logos = [...html.matchAll(/<li class="tecno"><span><img src="\.\.\/images\/tec\/[^"]+"[^>]*><\/span><b>([^<]+)<\/b><\/li>/g)].map(m => m[1]);
+  assert.deepStrictEqual(logos, ['HTML', 'CSS', 'JavaScript', 'Java', 'SQL', 'Git', 'GitHub']);
+  assert.match(html, /Recyclon S\.L\.S\./);
+  assert.match(html, /Claude Code/);
+  assert.doesNotMatch(html, /2028|Erasmus|Prácticas|sumario/);
+  assert.strictEqual(html.match(/próximamente/gi).length, 1);
+  comprobarMedios(html);
+});

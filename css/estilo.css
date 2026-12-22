@@ -349,3 +349,27 @@ html.sin-animacion .sumario li::before { transform: none; }
 .insignias li::before { content: "✦"; color: var(--ac); font-size: 1.4rem; }
 .insignias b { font-weight: 500; line-height: 1.35; }
 .insignias span { font: 400 .85rem/1 var(--mono); color: var(--ac); }
+
+/* ---------- Tecnologías: cada logo, una estrella del atlas ---------- */
+.tecnos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; }
+.tecno { position: relative; display: grid; justify-items: center; gap: .9rem; width: 7rem; }
+.tecno span { display: grid; place-items: center; width: 5.5rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--cian) 45%, transparent); outline: 1px dashed var(--linea); outline-offset: 5px; background: var(--fondo); }
+.tecno img { width: 2.6rem; height: 2.6rem; object-fit: contain; transition: filter .3s; }
+.tecno img[src*="github"] { filter: invert(1); }
+.tecno b { font: 400 .85rem/1.2 var(--mono); }
+.tecno + .tecno::before { content: ""; position: absolute; top: 2.75rem; right: 100%; width: .9rem; height: 1px; margin-right: -.1rem; background: var(--linea); }
+@media (hover: hover) {
+  .tecno img { filter: grayscale(1) brightness(1.5); }
+  .tecno img[src*="github"] { filter: grayscale(1) invert(.8); }
+  .tecno:hover img { filter: none; }
+  .tecno:hover img[src*="github"] { filter: invert(1); }
+}
+
+/* ---------- Cómo uso la IA ---------- */
+.pasos { display: flex; flex-wrap: wrap; gap: .8rem 2.2rem; margin-bottom: 1.8rem; counter-reset: paso; }
+.pasos li { position: relative; padding: .8rem 1.2rem; border: 1px solid var(--linea); border-radius: 999px; font: 400 .9rem/1.2 var(--mono); }
+.pasos li + li::before { content: "→"; position: absolute; right: 100%; margin-right: .6rem; color: var(--ac); }
+@media (max-width: 43.74em) { .pasos { flex-direction: column; align-items: flex-start; gap: 1.8rem; } .pasos li + li::before { content: "↓"; right: auto; left: 1.4rem; top: -1.6rem; } }
+.proy p + p { margin-top: .6rem; }
+@media (min-width: 56.25em) { .proys.dos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 43.74em) { .tecno + .tecno::before { display: none; } }

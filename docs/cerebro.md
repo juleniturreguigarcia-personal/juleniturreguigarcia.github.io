@@ -134,3 +134,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 (rediseño v2, construcción 2): fuera «Monte y teclado» del pie de todas las páginas.
 - 2026-12-22 (rediseño v2, construcción 3): portada nueva (cara, nombre, constelaciones con vuelo y paneles; `js/portada.js`, `css/portada.css`, `images/atlas/`). Probada en 320, 375, 768, 812 apaisado, 1280 y 1920. Grabados provisionales.
 - 2026-12-22 (rediseño v2, construcción 4): Tiempo libre con ruta de estrellas (`js/ruta.js`), tres cualidades con fotos, títulos como insignias; sin trayectoria.
+- 2026-12-22 (rediseño v2, construcción 5): Desarrollo nuevo (cualidades, logos en `images/tec/`, IA, proyectos Recyclon y esta web); sin fechas.
