@@ -63,6 +63,8 @@
       a.addEventListener('pointerenter', function () { mostrar(a); });
       a.addEventListener('focus', function () { mostrar(a); });
     });
+    // las estrellas de idioma y el botón de animación también están dentro: ahí la pastilla se apaga
+    ['pointerover', 'focusin'].forEach(function (ev) { pildora.addEventListener(ev, function (e) { if (!e.target.closest('.pildora > a')) ocultar(); }); });
     pildora.addEventListener('pointerleave', ocultar);
     pildora.addEventListener('focusout', function (e) { if (!pildora.contains(e.relatedTarget)) ocultar(); });
   }

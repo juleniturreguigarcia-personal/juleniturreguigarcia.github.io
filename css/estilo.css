@@ -83,7 +83,7 @@ em { font-style: italic; }
   background: linear-gradient(var(--fondo) 55%, transparent); }
 /* Cabecera a todo el ancho: logo pegado a la izquierda y menú a la derecha, con un pequeño margen */
 .cabecera .contenedor { display: grid; grid-template-columns: auto 1fr; align-items: center; max-width: none; padding-inline: clamp(.9rem, 2vw, 1.75rem); }
-.cabecera .pildora { justify-self: end; min-width: 50vw; }
+.cabecera .pildora { justify-self: end; min-width: 56vw; }
 .pildora > a { flex: 1 1 auto; text-align: center; }
 .cabecera > .contenedor > * { pointer-events: auto; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 400 clamp(1.65rem, 1.2vw + 1rem, 2rem)/1 var(--serif); letter-spacing: -.01em; justify-self: start; white-space: nowrap; }
@@ -460,7 +460,7 @@ body:not(.pg-portada) .pildora .idiomas { gap: .1rem; }
 body:not(.pg-portada) .pildora .idiomas > * { width: 2rem; height: 2rem; }
 body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7rem; }
 /* Ordenador estrecho: enlaces más juntos para que quepan las estrellas */
-@media (min-width: 64em) and (max-width: 80em) { .cabecera .pildora > a { padding-inline: .7rem; font-size: .75rem; } }
+@media (min-width: 64em) and (max-width: 72em) { .cabecera .pildora > a { padding-inline: .7rem; font-size: .75rem; } }
 @media (max-width: 63.99em) {
   .js .pildora .idiomas { grid-column: 1 / -1; justify-content: center; margin: .5rem 0 0; }
   body:not(.pg-portada) .pildora .idiomas { gap: 1rem; }
