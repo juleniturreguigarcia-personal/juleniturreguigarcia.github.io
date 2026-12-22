@@ -52,15 +52,15 @@ ol, ul { list-style: none; }
 /* ---------- Cielo (lo pinta js/cielo.js; sin JS queda el fondo liso) ---------- */
 .cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* Poner o quitar la animación: círculo pequeño dentro del menú (en la portada, en la esquina) */
-.boton-anim { flex: none; display: flex; justify-content: center; align-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--linea); border-radius: 999px; background: none; color: var(--suave); font-size: 0; cursor: pointer; }
+.boton-anim { flex: none; display: flex; justify-content: center; align-items: center; width: 2rem; height: 2rem; padding: 0; border: 1.5px solid rgba(241,237,228,.65); border-radius: 999px; background: none; color: var(--texto); font-size: 0; cursor: pointer; }
 .boton-anim::before { content: ""; width: .55rem; height: .7rem; border-inline: 3px solid; box-sizing: border-box; }
 html.sin-animacion .boton-anim::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.boton-anim:hover, .boton-anim:focus-visible { color: var(--texto); border-color: var(--texto); }
+.boton-anim:hover, .boton-anim:focus-visible { color: var(--fondo); background: var(--texto); border-color: var(--texto); }
 .pildora .boton-anim { position: relative; z-index: 1; align-self: center; margin-inline: .5rem .35rem; }
 body > .boton-anim { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; background: rgba(4, 5, 10, .78); }
 @media (max-width: 26em) { body > .boton-anim { right: .3rem; bottom: .3rem; width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 63.99em) {
-  .js .pildora .boton-anim { grid-column: 1 / -1; justify-self: center; display: flex; gap: .6rem; width: auto; height: auto; margin: .5rem 0 0; padding: .7rem 1.1rem; font: 500 .75rem/1 var(--sans); letter-spacing: .06em; }
+  .js .pildora .boton-anim { flex: none; display: flex; gap: .6rem; width: auto; height: auto; margin: .5rem 0 0; padding: .7rem 1.1rem; font: 500 .75rem/1 var(--sans); letter-spacing: .06em; }
 }
 
 /* ---------- Estructura ---------- */
@@ -112,19 +112,23 @@ em { font-style: italic; }
   .cabecera .contenedor { grid-template-columns: 1fr auto; }
   .js .menu-boton { display: inline-flex; justify-self: end; border: 1px solid var(--linea); border-radius: 999px; background: rgba(4,5,10,.78);
     color: var(--texto); padding: .65rem 1.2rem; font: 500 .75rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-  /* justify-self/min-width: anulan los de escritorio, que encogían la pantalla completa */
-  .js .pildora { position: fixed; inset: 0; z-index: 60; justify-self: stretch; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; gap: .75rem; padding: 6rem var(--lateral) 3rem;
-    border: 0; border-radius: 0; background: var(--fondo); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
-  .js .menu-abierto .pildora { visibility: visible; opacity: 1; overscroll-behavior: contain; overflow-y: auto; }
+  /* Hoja que sube desde abajo; arriba se sigue viendo la página, velada. justify-self/min-width anulan los de escritorio */
+  .js .pildora { position: fixed; inset: auto 0 0; z-index: 60; justify-self: stretch; min-width: 0; max-height: calc(100dvh - 4.5rem); display: flex; flex-direction: column; gap: 0; padding: 2.4rem 0 1.4rem;
+    border: 0; border-top: 1px solid var(--linea); border-radius: 28px 28px 0 0; background: rgba(6,8,15,.94); box-shadow: 0 -12px 40px rgba(0,0,0,.6); backdrop-filter: none; -webkit-backdrop-filter: none;
+    visibility: hidden; transform: translateY(100%); transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s; }
+  .js .pildora::before { content: ""; position: absolute; top: .8rem; left: calc(50% - 1.4rem); width: 2.8rem; height: 4px; border-radius: 9px; background: var(--linea); }
+  .js .menu-abierto .pildora { visibility: visible; transform: none; overscroll-behavior: contain; overflow-y: auto; }
+  .js .menu-abierto .cabecera::before { content: ""; position: fixed; inset: 0; background: rgba(4,5,10,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); pointer-events: auto; }
   body.menu-abierto { overflow: hidden; }
   .js .menu-abierto .menu-boton { position: relative; z-index: 70; }
-  /* Mosaico: casillas redondeadas con icono; Inicio ocupa la fila entera */
-  .js .pildora > a { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.3rem .5rem; border: 1px solid var(--linea); border-radius: 24px;
-    font: 400 1.3rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; white-space: normal; color: var(--a); }
-  .js .pildora > a:first-of-type { grid-column: 1 / -1; }
-  .js .pildora .ico { display: block; width: 1.9rem; height: 1.9rem; }
+  /* Filas de lado a lado; el resaltado se desvanece por los dos extremos, sin cortes */
+  .js .pildora > a { flex: none; display: flex; align-items: center; gap: 1rem; padding: 1.1rem var(--lateral); border-bottom: 1px solid var(--linea); border-radius: 0; text-align: left;
+    font: 400 1.45rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; white-space: normal; color: var(--a); }
+  .js .pildora > a::after { content: "→"; margin-left: auto; font: 400 1.1rem/1 var(--sans); opacity: .6; }
+  .js .pildora .ico { display: block; flex: none; width: 1.6rem; height: 1.6rem; }
   .js .pildora > a:hover, .js .pildora > a:focus-visible { color: var(--a); background: none; }
-  .js .pildora > a[aria-current="page"] { border-color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
+  .js .pildora > a[aria-current="page"] { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--a) 18%, transparent) 30%, color-mix(in srgb, var(--a) 18%, transparent) 70%, transparent); }
+  .js .pildora > a:focus-visible { outline-offset: -3px; }
   .js .pildora .sel { display: none; }
   html:not(.js) .pildora { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 1.4rem; margin-top: .6rem; }
 }
@@ -440,7 +444,6 @@ html.sin-animacion .titulos-cielo::before { height: calc(var(--fila) * 4); trans
 .ico-salud { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z'/%3E%3C/svg%3E"); }
 .correo { margin-top: 1.2rem; font-family: var(--mono); color: var(--suave); }
 button.boton { cursor: pointer; }
-@media (max-width: 63.99em) { .js .pildora > a:last-of-type { grid-column: 1 / -1; } }
 /* El anillo de la foto sobresale: sin esto, en móvil la página se desplaza de lado */
 main { overflow-x: clip; }
 
@@ -493,6 +496,9 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
 @keyframes trazar { from { stroke-dashoffset: 100; } }
 @keyframes asomar { from { opacity: 0; } }
 @keyframes titila { 50% { opacity: .4; } }
+
+/* Ordenador ancho: el botón de animación lleva también el texto */
+@media (min-width: 75em) { .pildora .boton-anim { gap: .5rem; width: auto; padding-inline: .8rem; font: 500 .75rem/1 var(--sans); letter-spacing: .04em; white-space: nowrap; } }
 
 /* ---------- Botones: si se apilan, mismo ancho y alineados ---------- */
 @media (min-width: 64em) {

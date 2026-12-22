@@ -115,10 +115,15 @@
       var abierto = document.body.classList.toggle('menu-abierto');
       boton.setAttribute('aria-expanded', abierto);
       boton.textContent = abierto ? TX.cerrar : TX.menu;
-      if (abierto && e.detail === 0) pildora.querySelector('a').focus(); // detail 0 = Intro o espacio
+      if (abierto && e.detail === 0) pildora.querySelector(':scope > a').focus(); // detail 0 = Intro o espacio
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
     pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(e.detail === 0); });
+    // También se cierra tocando fuera (el velo es de la cabecera) o deslizando la hoja hacia abajo
+    var cabecera = boton.closest('.cabecera'), desde = null;
+    cabecera.addEventListener('click', function (e) { if (e.target === cabecera) cerrar(false); });
+    pildora.addEventListener('touchstart', function (e) { desde = pildora.scrollTop ? null : e.touches[0].clientY; }, { passive: true });
+    pildora.addEventListener('touchend', function (e) { if (desde !== null && e.changedTouches[0].clientY - desde > 60) cerrar(false); }, { passive: true });
   }
 
   // 4) Copiar el correo; si el navegador no deja, queda seleccionado para copiarlo a mano
