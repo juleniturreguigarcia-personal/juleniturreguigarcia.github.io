@@ -43,3 +43,12 @@ test('destino: acerca sin pasarse y deja la puerta en la mitad de arriba', () =>
     }
   }
 });
+
+test('sin insignias redondeadas: fotos en Sobre mí y títulos en constelación', () => {
+  for (const l of ['', 'en/', 'eu/']) {
+    const sm = leer(l + 'sobre-mi/index.html'), tl = leer(l + 'tiempo-libre/index.html');
+    assert.doesNotMatch(sm + tl, /insignias|ico-salud/, l);
+    assert.strictEqual(sm.match(/<div class="recuerdos[\s\S]*?<\/div>/)[0].match(/<img /g).length, 3, l);
+    assert.strictEqual(tl.match(/<ul class="titulos-cielo[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, 5, l);
+  }
+});

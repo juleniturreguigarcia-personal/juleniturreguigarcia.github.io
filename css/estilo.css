@@ -336,12 +336,24 @@ html.sin-animacion .sumario li::before { transform: none; }
 }
 @media (min-width: 43.75em) { .fotos3.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- Títulos como insignias ---------- */
-.insignias { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
-.insignias li { display: grid; justify-items: center; align-content: start; gap: .5rem; text-align: center; padding: 1.4rem 1rem; border: 1px solid var(--linea); border-radius: 999px 999px 1rem 1rem; }
-.insignias li::before { content: "✦"; color: var(--ac); font-size: 1.4rem; }
-.insignias b { font-weight: 500; line-height: 1.35; }
-.insignias span { font: 400 .85rem/1 var(--mono); color: var(--ac); }
+/* ---------- Títulos: una constelación que se dibuja al llegar ---------- */
+.titulos-cielo { --fila: 5rem; position: relative; max-width: 34rem; margin-inline: auto; padding: 0; list-style: none; }
+.titulos-cielo::before { /* la línea en zigzag que une las cinco estrellas */ content: ""; position: absolute; left: 1rem; top: calc(var(--fila) / 2); width: 3rem; height: calc(var(--fila) * 4);
+  background: var(--ac); opacity: .65; clip-path: polygon(0 0, 2px 0, 100% 25%, 2px 50%, 100% 75%, 2px 100%, 0 100%, calc(100% - 2px) 75%, 0 50%, calc(100% - 2px) 25%); transition: height 1.6s .2s ease-in-out; }
+.js .titulos-cielo:not(.visto)::before { height: 0; }
+html.sin-animacion .titulos-cielo::before { height: calc(var(--fila) * 4); transition: none; }
+.titulos-cielo li { position: relative; display: flex; flex-direction: column; justify-content: center; height: var(--fila); padding-left: 6rem; }
+.titulos-cielo li::before { content: "✦"; position: absolute; left: 1rem; top: 50%; translate: -50% -50%; color: #fff8ea; font-size: 1.6rem; text-shadow: 0 0 .8rem var(--ac); }
+.titulos-cielo li:nth-child(even)::before { left: 4rem; }
+.titulos-cielo b { font-weight: 500; line-height: 1.3; }
+.titulos-cielo span { font: 400 .85rem/1.6 var(--mono); color: var(--ac); }
+
+/* ---------- Sobre mí: tres fotos como recuerdos ---------- */
+.recuerdos { display: flex; justify-content: center; align-items: flex-start; gap: clamp(.5rem, 2vw, 1.5rem); }
+.recuerdos img { flex: 0 1 17rem; min-width: 0; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: #f1ede4; padding: .45rem .45rem 1.6rem; box-shadow: 0 1rem 2rem rgba(0,0,0,.5); rotate: -4deg; }
+.recuerdos img:nth-child(2) { rotate: 2deg; margin-top: 1.2rem; }
+.recuerdos img:nth-child(3) { rotate: -2deg; }
+@media (max-width: 43.69em) { .recuerdos img { flex: 0 0 37%; width: 37%; margin-inline: -2.5%; } }
 
 /* ---------- Tecnologías: cada logo, una estrella del atlas ---------- */
 .tecnos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6rem; }
@@ -370,9 +382,6 @@ html.sin-animacion .sumario li::before { transform: none; }
 /* ---------- Sobre mí ---------- */
 .ico-deporte { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15' cy='4' r='2'/%3E%3Cpath d='M5 11l4-3 4 1 3 4 4 1M13 9l-3 6 4 3v4M10 15l-3 3H3'/%3E%3C/svg%3E"); }
 .ico-salud { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z'/%3E%3C/svg%3E"); }
-.gustos { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); max-width: 44rem; margin-inline: auto; }
-.gustos li::before { content: none; }
-.gustos .ico { width: 2.6rem; height: 2.6rem; color: var(--texto); }
 .correo { margin-top: 1.2rem; font-family: var(--mono); color: var(--suave); }
 button.boton { cursor: pointer; }
 @media (max-width: 63.99em) { .js .pildora a:last-of-type { grid-column: 1 / -1; } }
