@@ -22,9 +22,32 @@ test('preferencia de animación: la elección manda sobre el sistema', () => {
   assert.strictEqual(Cielo.animacion(), true);
 });
 
-test('preferencia de animación: sin almacenamiento no falla y manda el sistema', () => {
+function moduloNuevo() {
+  delete require.cache[require.resolve('../js/cielo.js')];
+  return require('../js/cielo.js');
+}
+
+test('preferencia de animación: sin almacenamiento no falla, manda el sistema y el botón sirve', () => {
   global.localStorage = { getItem() { throw new Error('bloqueado'); }, setItem() { throw new Error('bloqueado'); } };
   global.matchMedia = () => ({ matches: false });
-  assert.strictEqual(Cielo.animacion(), true);
-  assert.doesNotThrow(() => Cielo.fijarAnimacion(false));
+  const C = moduloNuevo();
+  assert.strictEqual(C.animacion(), true);
+  C.fijarAnimacion(false);
+  assert.strictEqual(C.animacion(), false);
+});
+
+test('preferencia de animación: lo guardado en otra pestaña se respeta', () => {
+  const guardado = {};
+  global.localStorage = { getItem: k => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; } };
+  const C = moduloNuevo();
+  C.fijarAnimacion(true);
+  guardado.animacion = 'no';
+  assert.strictEqual(C.animacion(), false);
+});
+
+test('el botón manda también sobre las animaciones CSS', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../css/estilo.css'), 'utf8');
+  assert.match(css, /html\.sin-animacion \*/);
+  const media = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  assert.doesNotMatch(media.slice(0, media.indexOf('\n}')), /^\s*\*/m);
 });

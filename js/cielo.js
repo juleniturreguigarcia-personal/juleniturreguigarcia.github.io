@@ -33,10 +33,9 @@
     } catch (e) { /* almacenamiento bloqueado */ }
     return !matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
-  var elegida = null; // por si no se puede guardar
+  var elegida = null; // solo si no se puede guardar: dura esta visita
   function fijarAnimacion(activa) {
-    elegida = activa;
-    try { localStorage.setItem('animacion', activa ? 'si' : 'no'); } catch (e) { /* solo dura esta visita */ }
+    try { localStorage.setItem('animacion', activa ? 'si' : 'no'); elegida = null; } catch (e) { elegida = activa; }
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('animacion'));
   }
   function activa() { return elegida === null ? animacion() : elegida; }
@@ -139,6 +138,8 @@
     };
     b.addEventListener('click', function () { fijarAnimacion(!activa()); });
     window.addEventListener('animacion', rotular);
+    // Al volver con «atrás», la elección puede haber cambiado en otra página
+    window.addEventListener('pageshow', function (e) { if (e.persisted) window.dispatchEvent(new Event('animacion')); });
     rotular();
     document.body.appendChild(b);
   }

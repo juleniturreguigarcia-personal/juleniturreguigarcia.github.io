@@ -1,11 +1,11 @@
 /* Comportamiento opcional de la web. Sin JS la página se ve completa. */
 (function () {
   'use strict';
-  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var animado = function () { return window.Cielo ? Cielo.animacion() : !window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
   // 0) Vídeos en bucle (cortos y sin sonido): se cargan y arrancan al verse, con un botón para pausarlos
   document.querySelectorAll('video.bucle').forEach(function (v) {
-    var b = document.createElement('button'), pausado = false;
+    var b = document.createElement('button'), pausado = !animado(), aLaVista = false;
     b.type = 'button'; b.className = 'pausa';
     var pintar = function (parado) { b.setAttribute('aria-label', parado ? 'Reproducir vídeo' : 'Pausar vídeo'); b.classList.toggle('en-pausa', parado); };
     var arrancar = function () { var p = v.play(); pintar(false); if (p && p.catch) p.catch(function () { pintar(v.paused); }); };
@@ -13,17 +13,22 @@
       pausado = !v.paused;
       if (pausado) { v.pause(); pintar(true); } else arrancar();
     });
-    pintar(false);
+    pintar(pausado);
     v.parentNode.appendChild(b);
-    if (!('IntersectionObserver' in window)) { arrancar(); return; }
+    window.addEventListener('animacion', function () {
+      pausado = !animado();
+      if (pausado) { v.pause(); pintar(true); } else if (aLaVista) arrancar();
+    });
+    if (!('IntersectionObserver' in window)) { aLaVista = true; if (!pausado) arrancar(); return; }
     new IntersectionObserver(function (e) {
-      if (!e[e.length - 1].isIntersecting) v.pause(); else if (!pausado) arrancar();
+      aLaVista = e[e.length - 1].isIntersecting;
+      if (!aLaVista) v.pause(); else if (!pausado) arrancar();
     }).observe(v);
   });
 
   // 1) Aparición al hacer scroll (.rev y filas del sumario)
   var objetivos = document.querySelectorAll('.rev, .sumario li');
-  if (!('IntersectionObserver' in window) || reducido) {
+  if (!('IntersectionObserver' in window) || !animado()) {
     objetivos.forEach(function (el) { el.classList.add('visto'); });
   } else {
     var obs = new IntersectionObserver(function (entradas) {
