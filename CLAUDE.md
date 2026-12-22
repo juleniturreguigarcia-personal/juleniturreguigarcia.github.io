@@ -5,3 +5,5 @@ Antes de trabajar, lee **`docs/cerebro.md`**: contiene el contexto, la situació
 Resumen: web estática multipágina (HTML/CSS/JS vanilla, sin build), estética de cielo estrellado en blanco y negro con acento ámbar (tiempo libre) y cian (desarrollo), formas sin esquinas redondeadas. Dos facetas: monitor/director de tiempo libre y desarrollador web DAW (titulación 2028, aún no titulado). Fase actual: diseño visual y secciones. Responde en español. No hagas commit ni push sin que Julen lo pida.
 
 **Ilustraciones y vectores (norma de Julen):** siempre al nivel del monte y el portátil de la portada: formas rellenas con degradado y luz, constelación encima y animación. Nunca líneas vectoriales sueltas. Los diseños se eligen antes con varios prototipos en una imagen.
+
+**Idiomas:** todo cambio se hace siempre en los tres (es, `en/`, `eu/`) sin que Julen lo pida.
