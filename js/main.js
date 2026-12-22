@@ -75,4 +75,21 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
     pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(e.detail === 0); });
   }
+
+  // 4) Copiar el correo; si el navegador no deja, queda seleccionado para copiarlo a mano
+  document.querySelectorAll('[data-copiar]').forEach(function (b) {
+    var texto = b.textContent;
+    var aMano = function () {
+      var el = document.querySelector('.correo');
+      if (el) getSelection().selectAllChildren(el);
+      b.textContent = 'Seleccionado: cópialo';
+    };
+    b.addEventListener('click', function () {
+      if (!navigator.clipboard) { aMano(); return; }
+      navigator.clipboard.writeText(b.dataset.copiar).then(function () {
+        b.textContent = 'Copiado';
+        setTimeout(function () { b.textContent = texto; }, 2000);
+      }, aMano);
+    });
+  });
 })();

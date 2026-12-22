@@ -18,3 +18,14 @@ for (const p of PAGINAS) {
     }
   });
 }
+
+test('el menú ya no enlaza a Contacto y la dirección antigua redirige', () => {
+  for (const p of PAGINAS) assert.doesNotMatch(leer(p), /href="[^"]*contacto\/(index\.html)?"/, p);
+  const viejo = leer('contacto/index.html');
+  assert.match(viejo, /<meta http-equiv="refresh" content="0; url=\.\.\/sobre-mi\/index\.html#contacto"/);
+  assert.match(viejo, /<a href="\.\.\/sobre-mi\/index\.html#contacto">/);
+});
+
+test('ningún teléfono en ninguna página', () => {
+  for (const p of PAGINAS) assert.doesNotMatch(leer(p), /(\+34)?[ .]?[6-9]\d{2}([ .]?\d{3}){2}/, p);
+});

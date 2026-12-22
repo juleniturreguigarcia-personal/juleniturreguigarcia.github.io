@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sobre mí — Julen Iturregui García</title>
-  <meta name="description" content="Quién es Julen Iturregui García: resolutivo, organizado y cercano. Monitor de tiempo libre y estudiante de DAW en Bilbao." />
+  <title>Sobre mí y contacto — Julen Iturregui García</title>
+  <meta name="description" content="Quién es Julen Iturregui García y cómo escribirle: correo, LinkedIn, GitHub y currículum." />
   <meta name="author" content="Julen Iturregui García" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#04050a" />
@@ -15,22 +15,22 @@
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Julen Iturregui García" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="Sobre mí — Julen Iturregui García" />
-  <meta property="og:description" content="Quién es Julen Iturregui García: resolutivo, organizado y cercano. Monitor de tiempo libre y estudiante de DAW en Bilbao." />
+  <meta property="og:title" content="Sobre mí y contacto — Julen Iturregui García" />
+  <meta property="og:description" content="Quién es Julen Iturregui García y cómo escribirle: correo, LinkedIn, GitHub y currículum." />
   <meta property="og:url" content="https://juleniturreguigarcia.dpdns.org/sobre-mi/" />
   <meta property="og:image" content="https://juleniturreguigarcia.dpdns.org/images/og-julen.jpg?v=52f97c29" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sobre mí — Julen Iturregui García" />
-  <meta name="twitter:description" content="Quién es Julen Iturregui García: resolutivo, organizado y cercano. Monitor de tiempo libre y estudiante de DAW en Bilbao." />
+  <meta name="twitter:title" content="Sobre mí y contacto — Julen Iturregui García" />
+  <meta name="twitter:description" content="Quién es Julen Iturregui García y cómo escribirle: correo, LinkedIn, GitHub y currículum." />
   <meta name="twitter:image" content="https://juleniturreguigarcia.dpdns.org/images/og-julen.jpg?v=52f97c29" />
 
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
   <link rel="preload" href="../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=5515db5c" />
+  <link rel="stylesheet" type="text/css" href="../css/estilo.css?v=1c83c4ee" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -46,19 +46,24 @@
         <a class="tl" href="../tiempo-libre/index.html"><i class="ico ico-monte" aria-hidden="true"></i>Tiempo libre</a>
         <a class="dv" href="../desarrollo/index.html"><i class="ico ico-codigo" aria-hidden="true"></i>Desarrollo</a>
         <a href="../sobre-mi/index.html" aria-current="page"><i class="ico ico-carne" aria-hidden="true"></i>Sobre mí</a>
-        <a href="../contacto/index.html"><i class="ico ico-correo" aria-hidden="true"></i>Contacto</a>
       </nav>
       <button class="menu-boton" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
     </div>
   </header>
 
+  <nav class="ruta" aria-label="Secciones">
+    <a href="#inicio"><span>Inicio</span></a>
+    <a href="#gustos"><span>Lo que me gusta</span></a>
+    <a href="#datos"><span>Datos</span></a>
+    <a href="#contacto"><span>Contacto</span></a>
+  </nav>
+
   <main id="contenido">
-    <section class="contenedor">
+    <section class="contenedor" id="inicio">
       <div class="rejilla cab-pag">
         <div class="texto rev">
-          <h1>Resolutivo, organizado y <em>cercano.</em></h1>
-          <p class="lead">Soy Julen, de Bilbao. Disfruto resolviendo problemas, coordinando equipos y cuidando los detalles, tanto en un proyecto web como en una actividad de tiempo libre.</p>
-          <p class="lead">Me caracterizan la comunicación clara y la facilidad para adaptarme a entornos cambiantes. Busco equipos donde aprender, aportar y crecer.</p>
+          <h1>Soy <em>Julen.</em></h1>
+          <p class="lead">Me gusta el monte, el deporte y llevar una vida saludable.</p>
         </div>
         <figure class="lado hero-foto suave rev" style="--d:.15s">
           <span class="anillo" aria-hidden="true"></span>
@@ -67,23 +72,38 @@
       </div>
     </section>
 
-    <section class="contenedor seccion">
-      <h2 class="solo-lector">Cómo trabajo</h2>
-      <div class="tres">
-        <div class="rev"><h3>Resolutivo</h3><p>Ante un imprevisto, calma y soluciones. Me gusta entender el problema antes de actuar.</p></div>
-        <div class="rev" style="--d:.1s"><h3>Organizado</h3><p>Planifico, reparto y dejo todo preparado: desde la logística de un campamento hasta el orden de un repositorio.</p></div>
-        <div class="rev" style="--d:.2s"><h3>Trabajo en equipo</h3><p>Escucho, coordino y adapto las tareas a cada persona del grupo.</p></div>
-      </div>
+    <section class="contenedor seccion" id="gustos" aria-label="Lo que me gusta">
+      <ul class="insignias gustos rev">
+        <li><i class="ico ico-monte" aria-hidden="true"></i><b>Monte</b></li>
+        <li><i class="ico ico-deporte" aria-hidden="true"></i><b>Deporte</b></li>
+        <li><i class="ico ico-salud" aria-hidden="true"></i><b>Vida saludable</b></li>
+      </ul>
     </section>
 
-    <section class="contenedor seccion" aria-label="Datos">
+    <section class="contenedor seccion" id="datos" aria-label="Datos">
       <ul class="datos">
         <li><b><i class="ico ico-ubicacion" aria-hidden="true"></i>Ubicación</b><div>Bilbao, España</div></li>
         <li><b><i class="ico ico-idioma" aria-hidden="true"></i>Idiomas</b><div>Español (nativo) · Euskera (bilingüe, B2 HABE) · English (B2 EOI)</div></li>
         <li><b><i class="ico ico-carne" aria-hidden="true"></i>Carné</b><div>Conducir tipo B</div></li>
-        <li><b><i class="ico ico-estudios" aria-hidden="true"></i>Estudios</b><div>Técnico Superior en DAW, Zabalburu Ikastetxea (titulación 2028)</div></li>
+        <li><b><i class="ico ico-estudios" aria-hidden="true"></i>Estudios</b><div>Técnico Superior en DAW, Zabalburu Ikastetxea</div></li>
       </ul>
-      <!-- POR RELLENAR: aficiones o "fuera del trabajo" si Julen quiere añadirlas -->
+    </section>
+
+    <section class="contenedor seccion cta" id="contacto">
+      <h2 class="rev">Hablamos<em>.</em></h2>
+      <p class="lead">Si buscas un monitor para tu grupo o un desarrollador web para tu equipo, escríbeme.</p>
+      <div class="botones">
+        <a class="boton" href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web"><i class="ico ico-correo" aria-hidden="true"></i>Escríbeme</a>
+        <button class="boton borde" type="button" data-copiar="juleniturreguigarcia@gmail.com" aria-live="polite">Copiar correo</button>
+        <a class="boton borde" href="https://www.linkedin.com/in/julen-iturregui-garc%C3%ADa-4a8b10436/" rel="me"><i class="ico ico-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        <a class="boton borde" href="https://github.com/juleniturreguigarcia-personal" rel="me"><i class="ico ico-github" aria-hidden="true"></i>GitHub</a>
+      </div>
+      <p class="correo">juleniturreguigarcia@gmail.com</p>
+      <div class="botones">
+        <a class="boton borde" href="../docs/CV_tiempo-libre_es.pdf?v=d4280130"><i class="ico ico-cv" aria-hidden="true"></i>CV tiempo libre · Español</a>
+        <a class="boton borde" href="../docs/CV_tiempo-libre_eu.pdf?v=bceb4489"><i class="ico ico-cv" aria-hidden="true"></i>CV tiempo libre · Euskera</a>
+        <span class="boton borde" aria-disabled="true"><i class="ico ico-reloj" aria-hidden="true"></i>CV desarrollo · próximamente</span>
+      </div>
     </section>
   </main>
 
@@ -100,6 +120,7 @@
   </footer>
 
   <script src="../js/cielo.js?v=cfba1180" defer></script>
-  <script src="../js/main.js?v=3b17a226" defer></script>
+  <script src="../js/ruta.js?v=18c92618" defer></script>
+  <script src="../js/main.js?v=30b7f938" defer></script>
 </body>
 </html>

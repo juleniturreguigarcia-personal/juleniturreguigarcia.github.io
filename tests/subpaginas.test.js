@@ -43,3 +43,14 @@ test('desarrollo: secciones en orden, logos con nombre, Recyclon e IA', () => {
   assert.strictEqual(html.match(/próximamente/gi).length, 1);
   comprobarMedios(html);
 });
+
+test('sobre mí: con el contacto dentro, sin formulario', () => {
+  const html = leer('sobre-mi/index.html');
+  comprobarRuta('sobre-mi/index.html');
+  assert.deepStrictEqual(ids(html), ['inicio', 'gustos', 'datos', 'contacto']);
+  assert.match(html, /mailto:juleniturreguigarcia@gmail\.com/);
+  assert.match(html, /<button[^>]*data-copiar="juleniturreguigarcia@gmail\.com"/);
+  assert.match(html, /Me gusta el monte, el deporte y llevar una vida saludable\./);
+  assert.doesNotMatch(html, /<form|2028|2027/);
+  comprobarMedios(html);
+});
