@@ -519,8 +519,11 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 .pasos li { font-size: clamp(.9rem, 1vw, 1.2rem); }
 
 /* ---------- Rayas separadoras de lado a lado; el texto sigue dentro de su columna ---------- */
-.cta, .cualidad, .datos { border-image: linear-gradient(var(--linea) 0 0) 1 0 0 / 1px 0 0 / 0 100vw; }
-.datos li, .tres > div { border-image: linear-gradient(var(--linea) 0 0) 0 0 1 / 0 0 1px / 0 100vw; }
+.cta, .cualidad { border-image: linear-gradient(var(--linea) 0 0) 1 0 0 / 1px 0 0 / 0 100vw; }
+.tres > div { border-image: linear-gradient(var(--linea) 0 0) 0 0 1 / 0 0 1px / 0 100vw; }
 .tres { border-image: linear-gradient(var(--linea) 0 0) 1 0 / 1px 0 / 0 100vw; }
 @media (min-width: 64em) { .tres > div { border-image: none; } }
 .pie { max-width: none; }
+/* Datos: la raya sobresale un poco del icono, igual por los dos lados */
+@media (min-width: 43.75em) { .datos { margin-inline: -1rem; } }
+.datos li { padding-inline: 1rem; }

@@ -177,3 +177,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Sobre mí: fuera el monte; detrás de la cara, aurora con una J (izquierda) y una I (derecha) de estrellas. Faltan los datos de Julen para mejorar los textos.
 - 2026-12-22 · Sobre mí (boceto 2 elegido): aurora alta desde el cuello; J arriba a la izquierda e I a la derecha, de polvo de estrellas; la estrella del logo, grande y en constelación, arriba a la derecha.
 - 2026-12-22 · Sobre mí: polvo de estrellas por toda la aurora y estrella del logo hecha de estrellas sueltas, sin líneas.
+- 2026-12-22 · Sobre mí: las rayas de los datos ya no van de lado a lado; sobresalen un poco del icono, simétricas.
