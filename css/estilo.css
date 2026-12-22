@@ -84,7 +84,7 @@ em { font-style: italic; }
 /* Cabecera a todo el ancho: logo pegado a la izquierda y menú a la derecha, con un pequeño margen */
 .cabecera .contenedor { display: grid; grid-template-columns: auto 1fr; align-items: center; max-width: none; padding-inline: clamp(.9rem, 2vw, 1.75rem); }
 .cabecera .pildora { justify-self: end; min-width: 50vw; }
-.pildora a { flex: 1 1 auto; text-align: center; }
+.pildora > a { flex: 1 1 auto; text-align: center; }
 .cabecera > .contenedor > * { pointer-events: auto; }
 .logo { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font: 400 clamp(1.65rem, 1.2vw + 1rem, 2rem)/1 var(--serif); letter-spacing: -.01em; justify-self: start; white-space: nowrap; }
 @media (max-width: 22.5em) { .logo { font-size: 1.35rem; } }
@@ -93,14 +93,14 @@ em { font-style: italic; }
 .pildora { position: relative; display: flex; gap: 0; padding: 7px; border: 1px solid var(--linea); border-radius: 999px;
   background: rgba(4, 5, 10, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 16px 38px -10px rgba(0,0,0,.95), 0 4px 14px rgba(0,0,0,.6), 0 0 38px rgba(241,237,228,.11), inset 0 1px 0 rgba(241,237,228,.1); }
-.pildora a { position: relative; z-index: 1; padding: clamp(1.05rem, 1.4vw, 1.5rem) clamp(1.1rem, 2vw, 2rem); border-radius: 999px; text-decoration: none; white-space: nowrap;
+.pildora > a { position: relative; z-index: 1; padding: clamp(1.05rem, 1.4vw, 1.5rem) clamp(1.1rem, 2vw, 2rem); border-radius: 999px; text-decoration: none; white-space: nowrap;
   font: 400 clamp(.8rem, .6vw + .45rem, 1rem)/1 var(--menu); letter-spacing: .04em; text-transform: uppercase; color: var(--suave); transition: color .2s; --a: var(--texto); }
-.pildora a.tl { --a: var(--ambar); }
-.pildora a.dv { --a: var(--cian); }
-.pildora a[aria-current="page"] { color: var(--a); }
+.pildora > a.tl { --a: var(--ambar); }
+.pildora > a.dv { --a: var(--cian); }
+.pildora > a[aria-current="page"] { color: var(--a); }
 /* Sin JS: relleno directo. Con JS: una pastilla (.sel) que se desliza hasta la página señalada. */
-.pildora a:hover, .pildora a:focus-visible { color: var(--fondo); background: var(--a); }
-.js .pildora a:hover, .js .pildora a:focus-visible { background: none; }
+.pildora > a:hover, .pildora > a:focus-visible { color: var(--fondo); background: var(--a); }
+.js .pildora > a:hover, .js .pildora > a:focus-visible { background: none; }
 .pildora .sel { position: absolute; z-index: 0; top: 7px; bottom: 7px; box-shadow: 0 6px 20px -6px var(--a, var(--texto)); left: 0; width: 0; border-radius: 999px; background: var(--a, var(--texto));
   opacity: 0; transition: transform .28s cubic-bezier(.2,.8,.2,1), width .28s cubic-bezier(.2,.8,.2,1), opacity .2s, background .2s; pointer-events: none; }
 .menu-boton { display: none; }
@@ -119,12 +119,12 @@ em { font-style: italic; }
   body.menu-abierto { overflow: hidden; }
   .js .menu-abierto .menu-boton { position: relative; z-index: 70; }
   /* Mosaico: casillas redondeadas con icono; Inicio ocupa la fila entera */
-  .js .pildora a { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.3rem .5rem; border: 1px solid var(--linea); border-radius: 24px;
+  .js .pildora > a { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.3rem .5rem; border: 1px solid var(--linea); border-radius: 24px;
     font: 400 1.3rem/1.2 var(--serif); letter-spacing: -.01em; text-transform: none; white-space: normal; color: var(--a); }
-  .js .pildora a:first-of-type { grid-column: 1 / -1; }
+  .js .pildora > a:first-of-type { grid-column: 1 / -1; }
   .js .pildora .ico { display: block; width: 1.9rem; height: 1.9rem; }
-  .js .pildora a:hover, .js .pildora a:focus-visible { color: var(--a); background: none; }
-  .js .pildora a[aria-current="page"] { border-color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
+  .js .pildora > a:hover, .js .pildora > a:focus-visible { color: var(--a); background: none; }
+  .js .pildora > a[aria-current="page"] { border-color: var(--a); background: color-mix(in srgb, var(--a) 12%, transparent); }
   .js .pildora .sel { display: none; }
   html:not(.js) .pildora { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 1.4rem; margin-top: .6rem; }
 }
@@ -158,6 +158,13 @@ em { font-style: italic; }
 .cab-pag { padding-block: clamp(2rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem); align-items: center; }
 .cab-pag .texto { grid-column: 1 / 8; }
 .cab-pag .lado { grid-column: 8 / 13; }
+@media (min-width: 64em) {
+  .cab-pag:has(> .botones) { row-gap: 0; }
+  .cab-pag:has(> .botones) .texto { grid-row: 1; align-self: end; }
+  .cab-pag:has(> .botones) .lado { grid-row: 1 / span 2; }
+  .cab-pag > .botones { grid-column: 1 / 7; grid-row: 2; align-self: start; }
+}
+@media (max-width: 63.99em) { .cab-pag > .botones { margin-top: 0; } }
 .cab-pag h1 { font-size: clamp(2.8rem, 6.4vw, 5.8rem); line-height: .94; letter-spacing: -.03em; margin-block: 1.2rem 1.6rem; }
 .cab-pag h1 em { color: var(--ac); }
 .cab-pag p + p { margin-top: 1rem; }
@@ -361,8 +368,13 @@ html.llegando main { transform-origin: 50% 40vh; --llega: .82; }
 .ruta a:hover span, .ruta a:focus-visible span { opacity: 1; }
 @media (max-width: 63.99em) {
   .ruta { left: 50%; top: auto; bottom: .6rem; transform: translateX(-50%); flex-direction: row; background: rgba(4,5,10,.85); border: 1px solid var(--linea); border-radius: 999px; padding-inline: .4rem; }
-  .ruta a { height: 2.2rem; }
-  .ruta a + a::after { left: -.55rem; top: calc(50% - 1px); width: 1.1rem; height: 2px; background: linear-gradient(to right, var(--ac) calc(var(--lleno, 0) * 100%), var(--linea) 0); }
+  .ruta a { width: 2.6rem; height: 2rem; }
+  .ruta a + a::after { left: -.65rem; top: calc(50% - 1px); width: 1.3rem; height: 2px; background: linear-gradient(to right, var(--ac) calc(var(--lleno, 0) * 100%), var(--linea) 0); }
+  .ruta a::before, .ruta a.pasada::before { content: ""; width: .9rem; height: .9rem; background: currentColor; text-shadow: none;
+    -webkit-mask: var(--e) center / contain no-repeat; mask: var(--e) center / contain no-repeat;
+    --e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF' stroke-width='2'%3E%3Cpath d='M12 2q1.5 8.500 10 10q-8.500 1.500-10 10q-1.5-8.500-10-10q8.500-1.500 10-10z'/%3E%3C/svg%3E"); }
+  .ruta a.pasada::before { width: 1.1rem; height: 1.1rem; --e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z'/%3E%3C/svg%3E"); }
+  .ruta a.pasada { filter: drop-shadow(0 0 4px var(--ac)); }
   .ruta span { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 1; padding: 0; border: 0; }
 }
 
@@ -428,12 +440,11 @@ html.sin-animacion .titulos-cielo::before { height: calc(var(--fila) * 4); trans
 .ico-salud { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z'/%3E%3C/svg%3E"); }
 .correo { margin-top: 1.2rem; font-family: var(--mono); color: var(--suave); }
 button.boton { cursor: pointer; }
-@media (max-width: 63.99em) { .js .pildora a:last-of-type { grid-column: 1 / -1; } }
+@media (max-width: 63.99em) { .js .pildora > a:last-of-type { grid-column: 1 / -1; } }
 /* El anillo de la foto sobresale: sin esto, en móvil la página se desplaza de lado */
 main { overflow-x: clip; }
 
 /* ---------- Selector de idioma ---------- */
-.cabecera .contenedor { grid-template-columns: auto auto 1fr; column-gap: 1rem; }
 /* Idiomas: estrellas con bandera; el nombre queda para lectores de pantalla. Brilla la activa */
 body:not(.pg-portada) .idiomas { display: flex; gap: .35rem; font-size: 0; }
 body:not(.pg-portada) .idiomas > * { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; text-decoration: none; }
@@ -443,10 +454,20 @@ body:not(.pg-portada) .idiomas [data-l="en"]::before { background-image: url(../
 body:not(.pg-portada) .idiomas [data-l="eu"]::before { background-image: url(../images/idiomas/eu.svg); }
 body:not(.pg-portada) .idiomas [aria-current]::before { filter: drop-shadow(0 0 6px var(--ambar)) drop-shadow(0 0 1px #fff); }
 body:not(.pg-portada) .idiomas a:hover::before { transform: scale(1.15); }
-@media (max-width: 63.99em) { .cabecera .contenedor { grid-template-columns: 1fr auto auto; column-gap: .5rem; } }
 .idiomas { white-space: nowrap; }
-/* En móvil estrecho el selector baja a una segunda línea */
-@media (max-width: 30em) { .idiomas { grid-row: 2; grid-column: 1 / -1; justify-self: end; } .cabecera { padding-bottom: .6rem; } .cabecera .contenedor { grid-template-columns: 1fr auto; } .logo { font-size: 1.35rem; } }
+.pildora .idiomas { position: relative; z-index: 1; align-self: center; margin-left: .6rem; }
+body:not(.pg-portada) .pildora .idiomas { gap: .1rem; }
+body:not(.pg-portada) .pildora .idiomas > * { width: 2rem; height: 2rem; }
+body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7rem; }
+/* Ordenador estrecho: enlaces más juntos para que quepan las estrellas */
+@media (min-width: 64em) and (max-width: 80em) { .cabecera .pildora > a { padding-inline: .7rem; font-size: .75rem; } }
+@media (max-width: 63.99em) {
+  .js .pildora .idiomas { grid-column: 1 / -1; justify-content: center; margin: .5rem 0 0; }
+  body:not(.pg-portada) .pildora .idiomas { gap: 1rem; }
+  body:not(.pg-portada) .pildora .idiomas > * { width: 3rem; height: 3rem; }
+  body:not(.pg-portada) .pildora .idiomas > *::before { width: 2.4rem; height: 2.4rem; }
+}
+@media (max-width: 30em) { .logo { font-size: 1.35rem; } }
 
 /* El menú, siempre en la última columna de la cabecera (la 404 no lleva selector) */
 @media (min-width: 64em) { .cabecera .pildora { grid-column: -2 / -1; } }

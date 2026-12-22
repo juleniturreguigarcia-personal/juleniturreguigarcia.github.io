@@ -80,6 +80,7 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-20 · Fotos: la web usa `.webp` (salvo `tl-2.jpg`). Si se cambia un PNG/JPG (p. ej. `CaraJulen2026.png`), regenerar su `.webp`. Los iconos SVG sueltos se borraron: se editan directamente en el data-URI del CSS (sustituye lo dicho en el registro anterior).
 
 - 2026-12-22 · `julen.config` va dentro del portátil de la portada (boceto A). Portada: orden de idiomas con ES en el centro y subrayado del activo en blanco. Tras cada prompt, terminar con el enlace de la web de prueba (ver `CLAUDE.md`).
+- 2026-12-22: las estrellas de idioma van dentro de la barra de menú (ordenador y móvil); en móvil, la imagen de la cabecera sale antes que los botones.
 
 ## 8. Sistema de CV
 - Fuente: `cv/tiempo-libre.html` (ES), `cv/tiempo-libre.eu.html` (euskera, traducción de Claude **pendiente de revisar por Julen**, sobre todo nombres de títulos), `cv/desarrollo.html` (ES), `cv/desarrollo.en.html`; estilos `cv/cv.css`; assets en `cv/assets/` (cabeceras y fotos recortadas extraídas de sus PDF), `cv/fuentes/` (Poppins), `cv/qr-web.svg`.
@@ -165,3 +166,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Al «Entrar», el selector de idioma se desvanece; el código del portátil se escribe letra a letra con cursor (js/main.js); las estrellas recorridas de la ruta se quedan encendidas. Prompt para retomar actualizado.
 - 2026-12-22 · «Trabajo con IA»: centrado en móvil, flechas grandes en ordenador (≥992 px) y sección centrada y pasos en columna por debajo (en tablet se partían y quedaba una flecha suelta).
 - 2026-12-22 · Portada, acercamiento: un segundo clic en el portátil o el monte entra en la página; botón redondo «Volver» a la derecha de «Entrar» (clic en el cielo y Escape siguen volviendo).
+- 2026-12-22 · «Volver» bajo «Entrar» con flecha curva; idiomas dentro del menú (barra más ancha); en móvil, portátil/foto antes que los botones; ruta de estrellas del móvil alineada (estrellas dibujadas, misma separación que en ordenador). El ancho de «CV desarrollo» sigue en la lista.

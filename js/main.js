@@ -51,7 +51,7 @@
     var sel = document.createElement('span');
     sel.className = 'sel'; sel.setAttribute('aria-hidden', 'true');
     pildora.prepend(sel);
-    var enlaces = pildora.querySelectorAll('a');
+    var enlaces = pildora.querySelectorAll(':scope > a');
     var mostrar = function (a) {
       sel.style.setProperty('--a', getComputedStyle(a).getPropertyValue('--a'));
       sel.style.width = a.offsetWidth + 'px';
