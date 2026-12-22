@@ -26,3 +26,10 @@ test('las tres portadas usan las ilustraciones vectoriales', () => {
   }
   assert.ok(existe('images/atlas/tiempo-libre.svg') && existe('images/atlas/desarrollo.svg'));
 });
+
+test('botones: resguardo más oscuro y colores por tema solo en Sobre mí', () => {
+  const css = require('./paginas.js').leer('css/estilo.css');
+  assert.match(css, /color-mix\(in srgb, var\(--papel\) 82%, #2a1400\)/);
+  assert.match(css, /\.pg-neutro #contacto \.boton\[href\*="CV_tiempo"\] \{ --papel: var\(--ambar\); \}/);
+  assert.match(css, /\.pg-neutro #contacto :is\(\.boton\[href\*="github\.com"\], \.boton\[aria-disabled\]\) \{ --papel: var\(--cian\); \}/);
+});

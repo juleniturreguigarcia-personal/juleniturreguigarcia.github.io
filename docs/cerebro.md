@@ -119,8 +119,6 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 
 Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al publicarlo, quitar `CV_desarrollo_*.pdf` de `.gitignore` y activar el botón.
 
-**Diseño (pedido el 2026-12-22):** botones «entrada» con el resguardo izquierdo más oscuro; en «Sobre mí», colores por tema (beige contacto, ámbar CV tiempo libre, cian GitHub, cian apagado CV desarrollo). Antes, prototipos en una imagen.
-
 ## 10. Registro de cambios
 - 2026-12-22 · Diseño completo del rediseño v2 en `docs/superpowers/specs/2026-12-22-rediseno-v2-design.md` (funciones extra elegidas: estrellas fugaces y tres idiomas). Pendiente de aprobación; la web real no se ha tocado. Sin commit.
 - 2026-12-22 · Rama `rediseno-v2` (en diseño, sin commit): prototipo desechable de portada en `.superpowers/prototipo-portada/`, estilo atlas estelar antiguo con grabados de Canva. Pendiente de que Julen lo apruebe.
@@ -203,3 +201,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Entrada desde la portada: zoom sin tirones y la página aparece antes. Commit local, sin subir.
 - 2026-12-22 · Euskera: frases corregidas con Julen y CV en euskera primero en `eu/`. Commit local, sin subir.
 - 2026-12-22 · Euskera aprobado. Logo: «Iturregui» centrado ópticamente con las minúsculas (top -.09em, casi en la misma línea base que «JULEN»). Commit local, sin subir.
+- 2026-12-22 · Botones «entrada»: resguardo más oscuro (opción A), colores por tema en «Sobre mí» (Tiempo libre se deja con un CV naranja y otro beige) y correo en una línea en móvil. Commit local, sin subir.
