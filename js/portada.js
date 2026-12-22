@@ -195,6 +195,8 @@
   ['tl', 'dv'].forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
   document.querySelectorAll('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { volar(null); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto) volar(null); });
+  // Sin botón de volver: se vuelve pulsando en el cielo (o con Escape)
+  document.addEventListener('click', function (e) { if (abierto && !viaje && !e.target.closest('a, button, .panel')) volar(null); });
   addEventListener('scroll', repintar, { passive: true });
   addEventListener('load', repintar);
   // Al volver con «atrás»: la portada limpia, sin acercamiento ni panel

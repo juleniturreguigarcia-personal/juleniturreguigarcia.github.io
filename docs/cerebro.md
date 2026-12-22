@@ -150,3 +150,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · La portada se queda sin selector de idioma (a Julen no le gustaba ahí); las estrellas con bandera van en la cabecera de las demás páginas. El nombre de portada ya no se puede partir (`nowrap`).
 - 2026-12-22 · Euskera: «Nor naiz (eta kontaktua)» en lugar de «Niri buruz». El código del portátil de la portada ya no se borra: al llenarse sube como un scroll.
 - 2026-12-22 · Código del portátil a menos de la mitad de velocidad. La portada ya no se sale por los lados en pantallas apaisadas estrechas (constelaciones más pequeñas).
+- 2026-12-22 · Portada: vuelve el «ES EN EU» arriba en el centro (subrayado con los colores de la bandera al pasar el ratón). En el acercamiento queda solo «Entrar», grande y centrado, con el texto más arriba; se vuelve pulsando el cielo o con Escape. Pendiente: otra palabra en euskera para «Garapena».

@@ -402,14 +402,14 @@ main { overflow-x: clip; }
 /* ---------- Selector de idioma ---------- */
 .cabecera .contenedor { grid-template-columns: auto auto 1fr; column-gap: 1rem; }
 /* Idiomas: estrellas con bandera; el nombre queda para lectores de pantalla. Brilla la activa */
-.idiomas { display: flex; gap: .35rem; font-size: 0; }
-.idiomas > * { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; text-decoration: none; }
-.idiomas > *::before { content: ""; width: 2.2rem; height: 2.2rem; background: center / contain no-repeat; }
-.idiomas [data-l="es"]::before { background-image: url(../images/idiomas/es.svg); }
-.idiomas [data-l="en"]::before { background-image: url(../images/idiomas/en.svg); }
-.idiomas [data-l="eu"]::before { background-image: url(../images/idiomas/eu.svg); }
-.idiomas [aria-current]::before { filter: drop-shadow(0 0 6px var(--ambar)) drop-shadow(0 0 1px #fff); }
-.idiomas a:hover::before { transform: scale(1.15); }
+body:not(.pg-portada) .idiomas { display: flex; gap: .35rem; font-size: 0; }
+body:not(.pg-portada) .idiomas > * { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; text-decoration: none; }
+body:not(.pg-portada) .idiomas > *::before { content: ""; width: 2.2rem; height: 2.2rem; background: center / contain no-repeat; }
+body:not(.pg-portada) .idiomas [data-l="es"]::before { background-image: url(../images/idiomas/es.svg); }
+body:not(.pg-portada) .idiomas [data-l="en"]::before { background-image: url(../images/idiomas/en.svg); }
+body:not(.pg-portada) .idiomas [data-l="eu"]::before { background-image: url(../images/idiomas/eu.svg); }
+body:not(.pg-portada) .idiomas [aria-current]::before { filter: drop-shadow(0 0 6px var(--ambar)) drop-shadow(0 0 1px #fff); }
+body:not(.pg-portada) .idiomas a:hover::before { transform: scale(1.15); }
 @media (max-width: 63.99em) { .cabecera .contenedor { grid-template-columns: 1fr auto auto; column-gap: .5rem; } }
 .idiomas { white-space: nowrap; }
 /* En móvil estrecho el selector baja a una segunda línea */
