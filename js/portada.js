@@ -116,17 +116,21 @@
   }
 
   var LINEAS = [[48, 52, 22], [54, 59, 34], [54, 66, 26], [60, 73, 40], [54, 80, 18], [48, 87, 30]];
+  /* La pantalla escribe sin fin: al llenarse, el texto sube como al hacer scroll. Sin animación (ms = 0), llena y quieta */
   function codigo(g, ms, alfa) {
-    var quedan = ms ? Math.min(1, (ms % 4800) / 3600) * 170 : 170, x = 48, y = 52;
-    g.globalAlpha = alfa * 0.6;
-    LINEAS.forEach(function (l, i) {
-      var ancho = Math.max(0, Math.min(l[2], quedan));
-      quedan -= l[2];
-      if (!ancho) return;
-      g.fillStyle = i % 2 ? '#3fd4e0' : '#f1ede4'; g.fillRect(l[0], l[1], ancho, 2);
-      x = l[0] + ancho + 1; y = l[1];
-    });
+    var total = LINEAS.reduce(function (s, l) { return s + l[2]; }, 0);
+    var escrito = ms ? ms * total / 3600 : total - 0.01, n = Math.floor(escrito / total) * LINEAS.length, resto = escrito % total;
+    while (resto >= LINEAS[n % LINEAS.length][2]) resto -= LINEAS[n++ % LINEAS.length][2];
+    var sube = n < LINEAS.length ? 0 : n - LINEAS.length + suave(Math.min(1, resto / 10));
+    g.save(); g.beginPath(); g.rect(42, 49, 76, 45); g.clip(); g.globalAlpha = alfa * 0.6;
+    var x = 48, y = 52;
+    for (var k = Math.max(0, n - LINEAS.length); k <= n; k++) {
+      var i = k % LINEAS.length, l = LINEAS[i], ancho = k < n ? l[2] : resto, alto = 52 + (k - sube) * 7;
+      g.fillStyle = i % 2 ? '#3fd4e0' : '#f1ede4'; g.fillRect(l[0], alto, ancho, 2);
+      x = l[0] + ancho + 1; y = alto;
+    }
     if (ms && ms % 700 < 400) { g.globalAlpha = alfa; g.fillStyle = '#fff8ea'; g.fillRect(x, y - 1.5, 2, 5); }
+    g.restore();
   }
 
   var inicio = null;

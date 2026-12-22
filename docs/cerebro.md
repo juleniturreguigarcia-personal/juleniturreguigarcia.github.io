@@ -148,3 +148,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Elegidos por Julen: nombre con «JULEN» espaciado (mismo ancho que «Iturregui») y botones «entrada de campamento» en toda la web. Pendiente: idiomas (quiere estrellas algo más grandes con banderas; se le enseña antes).
 - 2026-12-22 · Idiomas de la portada: estrella con bandera (`images/idiomas/`) y nombre completo; la activa brilla. Las subpáginas siguen con ES/EN/EU (preguntar a Julen).
 - 2026-12-22 · La portada se queda sin selector de idioma (a Julen no le gustaba ahí); las estrellas con bandera van en la cabecera de las demás páginas. El nombre de portada ya no se puede partir (`nowrap`).
+- 2026-12-22 · Euskera: «Nor naiz (eta kontaktua)» en lugar de «Niri buruz». El código del portátil de la portada ya no se borra: al llenarse sube como un scroll.
