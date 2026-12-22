@@ -23,7 +23,14 @@
   function destino(puerta, vista) {
     var z = Math.max(1.15, Math.min(1.7, vista.h * (vista.w > vista.h ? 0.48 : 0.56) / (2.26 * puerta.radio), vista.w * 0.94 / (2.26 * puerta.radio)));
     // por encima del centro, para que el panel quepa debajo (en apaisado hay menos alto: más arriba)
-    return { x: puerta.x - vista.w / 2, y: puerta.y - vista.h / 2 + vista.h * (vista.w > vista.h ? 0.255 : 0.14) / z, z: z };
+    var y = puerta.y - vista.h / 2 + vista.h * (vista.w > vista.h ? 0.255 : 0.14) / z;
+    // si el dibujo pisaría el texto del panel (vista.techo), se encoge y se centra en el hueco que queda encima
+    var alto = 0.95 * puerta.radio, centro = vista.h / 2 + (puerta.y - vista.h / 2 - y) * z;
+    if (vista.techo && centro + alto * z > vista.techo) {
+      z = Math.max(0.6, Math.min(z, (vista.techo - 48) / (2 * alto)));
+      y = puerta.y - vista.h / 2 - ((48 + vista.techo) / 2 - vista.h / 2) / z;
+    }
+    return { x: puerta.x - vista.w / 2, y: y, z: z };
   }
 
   /* Cuánto lleva el vuelo, de 0 a 1; sin animación ya ha llegado (si no, el bucle parado lo dejaría a medias) */
@@ -62,7 +69,14 @@
     var r = puertas[id].disco.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, radio: r.width / 2 / 1.13 };
   }
-  function meta(id) { return id ? destino(medidas(id), { w: innerWidth, h: innerHeight }) : casa; }
+  function meta(id) {
+    if (!id) return casa;
+    var panel = paneles[id], oculto = panel.hidden; // se mide aunque aún no se vea
+    panel.hidden = false;
+    var techo = panel.getBoundingClientRect().top;
+    panel.hidden = oculto;
+    return destino(medidas(id), { w: innerWidth, h: innerHeight, techo: techo });
+  }
   function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function repintar() { if (cielo) cielo.pintar(); }
 

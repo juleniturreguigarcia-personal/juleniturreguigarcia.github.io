@@ -13,10 +13,12 @@ test('las estrellas caen dentro de sus rangos', () => {
   }
 });
 
-test('preferencia de animación: la elección manda sobre el sistema', () => {
+test('preferencia de animación: arranca animada y el botón manda', () => {
   const guardado = {};
   global.localStorage = { getItem: k => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; } };
   global.matchMedia = () => ({ matches: true }); // «reducir movimiento» activado
+  assert.strictEqual(Cielo.animacion(), true);
+  Cielo.fijarAnimacion(false);
   assert.strictEqual(Cielo.animacion(), false);
   Cielo.fijarAnimacion(true);
   assert.strictEqual(Cielo.animacion(), true);
@@ -27,7 +29,7 @@ function moduloNuevo() {
   return require('../js/cielo.js');
 }
 
-test('preferencia de animación: sin almacenamiento no falla, manda el sistema y el botón sirve', () => {
+test('preferencia de animación: sin almacenamiento no falla y el botón sirve', () => {
   global.localStorage = { getItem() { throw new Error('bloqueado'); }, setItem() { throw new Error('bloqueado'); } };
   global.matchMedia = () => ({ matches: false });
   const C = moduloNuevo();

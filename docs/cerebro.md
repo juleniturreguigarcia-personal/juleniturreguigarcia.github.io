@@ -84,6 +84,7 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22: menú móvil en «hoja» desde abajo (boceto B), resaltado degradado de lado a lado; botón de animación con borde marcado y texto en ordenador ancho (≥1200 px).
 - 2026-12-22: la web crece con la pantalla (desde 1440 px de ancho) y las rayas separadoras van de lado a lado. El botón de animación, solo icono (Julen descartó el texto al lado).
 - 2026-12-22: Julen pide publicar el rediseño v2 (fusionado en `main`). Recyclon se nombra con su permiso.
+- 2026-12-22: la web arranca animada aunque el sistema pida «reducir movimiento» (decisión de Julen: no veía las animaciones); se quitan con el botón.
 
 ## 8. Sistema de CV
 - Fuente: `cv/tiempo-libre.html` (ES), `cv/tiempo-libre.eu.html` (euskera, traducción de Claude **pendiente de revisar por Julen**, sobre todo nombres de títulos), `cv/desarrollo.html` (ES), `cv/desarrollo.en.html`; estilos `cv/cv.css`; assets en `cv/assets/` (cabeceras y fotos recortadas extraídas de sus PDF), `cv/fuentes/` (Poppins), `cv/qr-web.svg`.
@@ -184,3 +185,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · «Proyectos»: un monitor con dos pestañas y constelación encima (boceto 2 elegido). Norma nueva en CLAUDE.md: un «ok» corto aprueba y se pasa a la siguiente tarea.
 - 2026-12-22 · Arreglos menores: datos estructurados en inglés y euskera, «Inglés» en Sobre mí, la ruta dice «Arriba» (no repite «Inicio»), sin animación no hay fundido entre páginas y fuera CSS sin usar.
 - 2026-12-22 · Publicado el rediseño v2.
+- 2026-12-22 · Tras publicar: animada por defecto, el dibujo de la portada ya no pisa el texto en móvil e «Iturregui» recupera el color de cada página. En local, pendiente de subir.

@@ -44,6 +44,16 @@ test('destino: acerca sin pasarse y deja la puerta en la mitad de arriba', () =>
   }
 });
 
+test('destino: en móvil el dibujo queda por encima del texto del panel', () => {
+  const { destino } = require('../js/portada.js');
+  for (const [w, h, techo] of [[375, 650, 330], [360, 640, 300], [320, 568, 270]]) {
+    const puerta = { x: w * 0.25, y: h * 0.75, radio: 60 };
+    const c = destino(puerta, { w, h, techo });
+    const y = h / 2 + (puerta.y - h / 2 - c.y) * c.z;
+    assert.ok(y + 0.95 * puerta.radio * c.z <= techo + 0.5, `${w}x${h}: acaba en ${y}`);
+  }
+});
+
 test('sin insignias redondeadas: fotos en Sobre mí y títulos en constelación', () => {
   for (const l of ['', 'en/', 'eu/']) {
     const sm = leer(l + 'sobre-mi/index.html'), tl = leer(l + 'tiempo-libre/index.html');

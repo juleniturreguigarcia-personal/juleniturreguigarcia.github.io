@@ -499,7 +499,7 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 /* Nombre de la cabecera: el mismo formato que en la portada. --n es el tamaño del nombre; «JULEN», al 70 % y espaciado */
 .logo { --n: clamp(1.6rem, 3vw, 3.4rem); font-size: calc(var(--n) * .7); line-height: 1; text-transform: uppercase; letter-spacing: .5em; gap: .43em; }
 .logo-ico { width: 1em; height: 1em; margin-left: -.5em; }
-.logo i { font-size: 1.4286em; text-transform: none; letter-spacing: -.02em; color: var(--texto); }
+.logo i { font-size: 1.4286em; text-transform: none; letter-spacing: -.02em; }
 @media (max-width: 63.99em) { .logo { --n: min(6.6vw, 2.4rem); } }
 
 /* ---------- Desarrollo: proyectos en un monitor con pestañas, con constelación encima ---------- */

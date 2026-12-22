@@ -24,14 +24,15 @@
     return lista;
   }
 
-  /* ¿Animamos? Manda lo que se eligió con el botón; si no, el ajuste del sistema */
+  /* ¿Animamos? Sí, salvo que se quite con el botón. Decisión de Julen: no se mira «reducir movimiento»
+     del sistema, porque con los efectos de Windows apagados la web se veía parada */
   function animacion() {
     try {
       var v = localStorage.getItem('animacion');
       if (v === 'si') return true;
       if (v === 'no') return false;
     } catch (e) { /* almacenamiento bloqueado */ }
-    return !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return true;
   }
   var elegida = null; // solo si no se puede guardar: dura esta visita
   function fijarAnimacion(activa) {
