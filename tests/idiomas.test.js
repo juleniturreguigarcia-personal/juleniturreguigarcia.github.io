@@ -16,6 +16,8 @@ for (const p of BASE) {
       assert.deepStrictEqual(forma(html), forma(leer(p)), ruta);
       for (const h of ['es', 'en', 'eu']) assert.match(html, new RegExp(`hreflang="${h}"`), ruta);
       // el selector lleva a la misma página en el otro idioma
+      // la portada no lleva selector; el resto, sí
+      if (p === 'index.html') { assert.doesNotMatch(html, /class="idiomas"/, ruta); continue; }
       const selector = html.match(/<div class="idiomas"[\s\S]*?<\/div>/)[0];
       for (const [, href, otro] of selector.matchAll(/<a href="([^"]+)" hreflang="(\w+)"/g)) {
         assert.strictEqual(path.posix.join(path.posix.dirname(ruta), href), IDIOMAS[otro] + p, ruta + ' → ' + otro);

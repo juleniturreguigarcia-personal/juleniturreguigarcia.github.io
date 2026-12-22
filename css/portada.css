@@ -5,7 +5,7 @@
   --subida: 4svh;                                   /* cuánto bajan desde arriba */
   --cara: clamp(12rem, 46svh, 30rem);               /* alto de la foto */
   display: grid; align-content: center; justify-items: center; gap: .25rem clamp(.5rem, 2vw, 2rem);
-  min-height: calc(100svh - 9.5rem); padding: 0 var(--lateral) 3.5rem; text-align: center;
+  min-height: 100svh; padding: 0 var(--lateral) 3.5rem; text-align: center;
   grid-template-columns: 1fr auto 1fr; grid-template-areas: "tl foto dv" "tl nombre dv";
 }
 .puerta[data-puerta="tl"] { grid-area: tl; }
@@ -18,17 +18,6 @@
     grid-template-columns: 1fr 1fr; grid-template-areas: "foto foto" "nombre nombre" "tl dv"; }
 }
 
-.pg-portada .cabecera { background: none; }
-.pg-portada .cabecera .contenedor { display: flex; justify-content: center; }
-/* Idiomas: estrella con bandera y nombre debajo; brilla la del idioma activo */
-.pg-portada .idiomas { gap: clamp(1rem, 6vw, 2.5rem); font: 400 1rem/1 var(--serif); letter-spacing: 0; }
-.pg-portada .idiomas > * { display: grid; justify-items: center; gap: .4rem; padding: .25rem; border: 0; }
-.pg-portada .idiomas > *::before { content: ""; width: 3.2rem; height: 3.2rem; background: center / contain no-repeat; }
-.pg-portada .idiomas [data-l="es"]::before { background-image: url(../images/idiomas/es.svg); }
-.pg-portada .idiomas [data-l="en"]::before { background-image: url(../images/idiomas/en.svg); }
-.pg-portada .idiomas [data-l="eu"]::before { background-image: url(../images/idiomas/eu.svg); }
-.pg-portada .idiomas [aria-current]::before { filter: drop-shadow(0 0 7px var(--ambar)) drop-shadow(0 0 1px #fff); }
-
 .puerta { display: grid; justify-items: center; gap: .6rem; text-decoration: none; }
 .puerta[data-puerta="tl"], .puerta[data-puerta="dv"] { align-self: start; margin-top: var(--subida); }
 .disco { display: block; width: var(--disco); aspect-ratio: 1; border-radius: 50%; }
@@ -39,7 +28,7 @@
 .puerta[data-puerta="yo"] { grid-auto-flow: column; align-items: center; color: var(--texto); margin-top: .5rem; padding: .25rem .5rem; }
 .puerta[data-puerta="yo"] .disco { width: 2rem; display: grid; place-items: center; }
 .puerta[data-puerta="yo"] .disco::before { content: "✦"; font-size: 1.4rem; }
-.puerta[data-puerta="yo"] b { font-size: 1.45rem; }
+.puerta[data-puerta="yo"] b { font-size: 1.45rem; white-space: nowrap; }
 /* Con JS, los dibujos los pinta el canvas */
 .con-atlas .disco img, .con-atlas .puerta[data-puerta="yo"] .disco::before { visibility: hidden; }
 
@@ -49,12 +38,13 @@
   mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
   mask-composite: intersect; }
 /* El logo, en el eje de la foto: las dos palabras se reparten lo que queda a cada lado */
-.quien h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: .3em; }
+/* El nombre nunca se parte */
+.quien h1 { white-space: nowrap; overflow-wrap: normal; font-size: clamp(2rem, 4.2vw, 3.4rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: .3em; }
 .quien h1 span { justify-self: end; text-transform: uppercase; font-size: .7em; letter-spacing: .5em; margin-right: -.5em; }
 .quien h1 i { justify-self: start; }
 /* En pantallas estrechas la letra se ajusta al ancho para que «Iturregui» no se parta */
 @media (max-width: 30em) { .quien h1 { font-size: min(8.4vw, 2.4rem); } }
-.quien h1 img { width: .7em; height: .7em; }
+.quien h1 img { width: .7em; height: .7em; max-width: none; }
 .quien h1 i { color: var(--texto); }
 .quien p { color: var(--suave); }
 
