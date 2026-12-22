@@ -72,6 +72,9 @@
 .quien h1 i { color: var(--texto); }
 .quien p { color: var(--suave); }
 
+/* La cara y los textos aparecen fundidos, a la vez que se dibujan las constelaciones */
+.pg-portada .foto, .pg-portada .quien, .puerta[data-puerta="tl"] b, .puerta[data-puerta="dv"] b { animation: asomar 2.2s .2s backwards; }
+
 /* Al volar, lo que no es cielo se queda atrás */
 .escena > * { transition: opacity .7s, visibility .7s, transform 1.9s cubic-bezier(.6,0,.3,1); }
 .lejos .escena > * { opacity: 0; visibility: hidden; }

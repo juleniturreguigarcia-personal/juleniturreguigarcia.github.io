@@ -186,3 +186,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Arreglos menores: datos estructurados en inglés y euskera, «Inglés» en Sobre mí, la ruta dice «Arriba» (no repite «Inicio»), sin animación no hay fundido entre páginas y fuera CSS sin usar.
 - 2026-12-22 · Publicado el rediseño v2.
 - 2026-12-22 · Tras publicar: animada por defecto, el dibujo de la portada ya no pisa el texto en móvil e «Iturregui» recupera el color de cada página. En local, pendiente de subir.
+- 2026-12-22 · Móvil: fuera el resaltado azul al tocar (Android); en la portada la cara y los textos aparecen fundidos con las constelaciones. En local, pendiente de subir.
