@@ -70,3 +70,14 @@ test('entrar: se parte de donde estabas y el punto elegido acaba en el centro, m
   assert.ok(Math.abs(a.x - de.x) < 0.01 && Math.abs(a.y - de.y) < 0.01 && a.z === de.z);
   assert.ok(Math.abs(punto.x - vista.w / 2 - b.x) < 0.01 && Math.abs(punto.y - vista.h / 2 - b.y) < 0.01 && b.z > 8);
 });
+
+test('entrar: durante el zoom se dibuja una copia ya pintada, no el SVG a tamaño gigante', () => {
+  const js = leer('js/portada.js');
+  assert.match(js, /entrada && p\.copia \? p\.copia : p\.grabado/);
+});
+
+test('llegada: el fundido es corto y sin espera, y la cabecera no hace un segundo fundido', () => {
+  const css = leer('css/estilo.css');
+  assert.match(css, /html\.llegando \.ruta \{ animation: llegar \.4s backwards/);
+  assert.match(css, /html\.llegando #inicio \.rev \{ opacity: 1; transform: none; transition: none; \}/);
+});

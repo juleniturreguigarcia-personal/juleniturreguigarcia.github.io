@@ -94,20 +94,30 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 (ronda por lista): botones «entrada de campamento»; nombre con «JULEN» espaciado y logo en el eje de la foto; idiomas «ES EN EU» arriba en la portada y estrellas con bandera en las demás páginas; acercamiento con un solo botón (se vuelve tocando el cielo o con Escape).
 
 ## 9. Pendiente / siguientes pasos
-- **Lista de Julen (en curso):** Desarrollo (~~ventana `julen.config`~~ hecha; ~~«Trabajo con IA» centrado en móvil, flechas mayores en ordenador~~ hecho, pendiente de su visto bueno); ~~centrados en móvil y botones apilados del mismo ancho~~ hecho, pendiente de su visto bueno; ~~menú móvil~~ hecho (opción B, «hoja»), pendiente de su visto bueno; Sobre mí (~~imagen detrás de la cara~~ hecha y aprobada; faltan mejores textos con datos de Julen).
-- **Siguiente paso:** textos de «Sobre mí» (pendiente de que Julen cuente qué hace en su tiempo libre y qué le gusta de cada faceta). Falta además que Julen pruebe en su móvil la fluidez de la entrada al portátil/monte y la ruta de estrellas. Julen va a repasar más cosas en euskera.
-0. **Rediseño v2 publicado el 2026-12-22** (fusionado en `main` y subido). Trabajar desde `main` y no subir sin que Julen lo pida. Pendiente: probarlo en su móvil y repasar el euskera.
-1. **Publicado (2026-12-18):** el rediseño "Revista espacial" está fusionado en `main` y subido a GitHub (la web en vivo ya es esta). Trabajar ahora en rama nueva desde `main` o directamente en `main` si Julen lo pide; no hacer push sin que lo pida.
-2. **Revisar los textos de Tiempo libre** que redactó Claude para los 3 bloques de la galería (Deporte y diversidad funcional, Monte y campamentos, Juegos/disfraces): Julen debe confirmarlos o cambiarlos.
-3. **Vídeo `tl-8.mp4`** (silla de ruedas): se ven caras de chavales sin pixelar en algunos fotogramas; Julen decidió que solo hacía falta pixelar `pixelar1/2`, pero conviene revisarlo. Los de disfraces (`tl-4/5`) van con mascarillas/caras tapadas de origen.
-4. Retoques de diseño que quedaron abiertos (móvil revisado el 2026-12-19; en escritorio, de Desarrollo y Contacto solo se ha mirado la parte de arriba): posible filete ámbar siguiendo la silueta de la cordillera de la foto principal; pastilla del menú animando solo `transform` (ahora anima `width`); resolución de la foto de portada (700 px, blanda a 4K); fotos en Sobre mí e ilustraciones.
-5. Revisar el **euskera** del CV y quizá textos de la web.
-6. Rellenar `/desarrollo/` y su CV cuando haya prácticas (mayo 2027), proyectos y GitHub. Publicar `CV_desarrollo_*.pdf` entonces (quitarlos de `.gitignore` y enlazar en el botón desactivado "próximamente").
-7. Cuando titule (2028): cambiar "titulación 2028" por el título en portada, desarrollo, sobre-mi, JSON-LD y CV.
-8. **Privacidad:** los CV antiguos ya no están en el historial (reescrito el 2026-12-20). Las notas siguen visibles en el repositorio público. Otras ideas: versión `/en/`, enlace de CV en inglés en `/desarrollo/`, actualizar captura en `docs/capturas/`, `README.md` al día. Tras publicar: comprobar que las notas y los CV antiguos ya no se abren en el dominio.
-9. Ramas: `rediseno-revista` (ya fusionada), `develop`, `web-multipagina` (solo en GitHub, versión "Dos cielos").
 
-10. **Prueba taste (`taste/`):** comparar con la web actual y decidir. No está enlazada ni en commit. La skill se actualizó a 2.6 a mitad de la prueba; su control quedó cerrado a mano (`GATE: DONE`) con 36 FAIL abiertos, casi todos de proceso de la 2.6. Si se adopta: quitar `taste/docs` (copias de los CV), revisar si el hook de versionado necesita ampliar el patrón para `taste/img`, `taste/assets`, `taste/fonts`, y poner el dominio en canonical/OG.
+Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G = grande; **[Julen]** = necesita que decida o haga algo.) Julen aún no ha mandado su lista propia: integrarla aquí cuando llegue.
+
+1. **[Julen] Privacidad** (P): gestión pendiente con GitHub (detalle fuera del repo).
+2. **[Julen] Vídeo de la galería** (P): confirmar permisos.
+3. ~~La página tarda en aparecer~~ hecho el 2026-12-22 (fundido de 0,4 s sin espera y sin segundo fundido en la cabecera), pendiente de su visto bueno.
+4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), pendiente de su visto bueno.
+5. **Primer toque en monte/portátil** (P): vuelo fijo de 1,9 s que ignora toques, con tirón de ~110-140 ms que el cambio del punto 4 no quita. Acortarlo e investigar el tirón (hipótesis sin probar: medir el panel en cada fotograma).
+6. **Ignorar `.claude/`** (P): no está en `.gitignore` y el hook pide `git add -A`.
+7. **Peso de Tiempo libre** (P): ~2 MB en móvil (3 MB con vídeos). `tl-2` a WebP y versiones pequeñas de las fotos para móvil.
+8. **[Julen] Notas internas en repo público** (G): sacarlas del repositorio o hacerlo privado (Pages privado requiere GitHub Pro).
+9. **Texto alternativo de `tl-1`** (P): igualar el castellano con `en/eu`.
+10. **Batería** (P): el cielo se repinta sin parar; bajar a 30 fps en reposo.
+11. **[Julen] Sobre mí** (P): mejores textos, con qué hace en su tiempo libre y qué le gusta de cada faceta.
+12. **[Julen] Textos** (P): revisar el euskera (web y CV) y los de la galería de Tiempo libre.
+13. **[Julen] Probar en su móvil** la entrada y la ruta de estrellas; decir qué modelo es.
+14. **[Julen] Cloudflare** (P): cabeceras de seguridad y caché larga para los ficheros con `?v=` (GitHub Pages no deja).
+15. **Detalles móviles** (P): letra del código a 10 px en 320 px; enlace del logo de 21 px de alto; en móvil apaisado «Sobre mí» queda bajo el borde.
+16. **404 solo en castellano** (P) y datos estructurados: «Attention to diversity» (en) y «Web garapeneko» (eu).
+17. **[Julen] README** (P): dice «estudiante, titulación 2028» y la web dice «titulado». Alinear.
+18. **Limpieza** (P): ficheros sin usar que se publican (`CaraJulen2026.png`, JPG duplicados), captura vieja, ramas antiguas, §1-§6 de estas notas desfasados, prueba `taste/`.
+19. **Pendientes de diseño** (P): foto de portada de 700 px (blanda en 4K); la pastilla del menú anima `width` en vez de `transform`; ancho del botón «CV desarrollo»; filete ámbar en la cordillera (opcional).
+
+Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al publicarlo, quitar `CV_desarrollo_*.pdf` de `.gitignore` y activar el botón.
 
 ## 10. Registro de cambios
 - 2026-12-22 · Diseño completo del rediseño v2 en `docs/superpowers/specs/2026-12-22-rediseno-v2-design.md` (funciones extra elegidas: estrellas fugaces y tres idiomas). Pendiente de aprobación; la web real no se ha tocado. Sin commit.
@@ -187,3 +197,5 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Publicado el rediseño v2.
 - 2026-12-22 · Tras publicar: animada por defecto, el dibujo de la portada ya no pisa el texto en móvil e «Iturregui» recupera el color de cada página. En local, pendiente de subir.
 - 2026-12-22 · Móvil: fuera el resaltado azul al tocar (Android); en la portada la cara y los textos aparecen fundidos con las constelaciones. En local, pendiente de subir.
+- 2026-12-22 · Auditoría de la web publicada y del código (sin cambios de código). Lista priorizada en §9; esperando que Julen elija.
+- 2026-12-22 · Entrada desde la portada: zoom sin tirones y la página aparece antes. Commit local, sin subir.

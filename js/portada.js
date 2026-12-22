@@ -58,12 +58,21 @@
     var id = a.dataset.puerta, p = PUERTAS[id];
     puertas[id] = { a: a, disco: a.querySelector('.disco'), grabado: a.querySelector('img'), brillo: 0, presencia: 1,
       color: estilo.getPropertyValue(p.color).trim(), trazos: p.trazos };
-    if (puertas[id].grabado) puertas[id].grabado.addEventListener('load', repintar);
+    if (puertas[id].grabado) puertas[id].grabado.addEventListener('load', function () { copiar(puertas[id]); repintar(); });
+    if (puertas[id].grabado && puertas[id].grabado.complete && puertas[id].grabado.naturalWidth) copiar(puertas[id]);
     ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(function (e) { a.addEventListener(e, repintar); });
   });
   var cara = document.querySelector('.foto'); // la cara también lleva a «Sobre mí»: enciende su estrella
   ['pointerenter', 'pointerleave'].forEach(function (e) { cara.addEventListener(e, repintar); });
   document.querySelectorAll('.panel').forEach(function (s) { paneles[s.dataset.de] = s; });
+
+  /* Al entrar, el SVG ampliado 20 veces se redibujaba entero en cada fotograma y daba tirones:
+     se pinta una vez al cargar y durante el zoom se amplía esa copia */
+  function copiar(p) {
+    var c = document.createElement('canvas'); c.width = c.height = 640;
+    c.getContext('2d').drawImage(p.grabado, 0, 0, 640, 640);
+    p.copia = c;
+  }
 
   function medidas(id) {
     var r = puertas[id].disco.getBoundingClientRect();
@@ -197,7 +206,7 @@
       // detrás: la ilustración y lo que se mueve dentro de ella
       var alfa = q * f.imagen * (0.82 + 0.18 * p.brillo);
       g.save(); g.translate(ox - 80 * e, oy - 80 * e); g.scale(e, e);
-      if (p.grabado.complete && p.grabado.naturalWidth) { g.globalAlpha = alfa; g.drawImage(p.grabado, 0, 0, 160, 160); }
+      if (p.grabado.complete && p.grabado.naturalWidth) { g.globalAlpha = alfa; g.drawImage(entrada && p.copia ? p.copia : p.grabado, 0, 0, 160, 160); }
       (id === 'tl' ? hoguera : codigo)(g, v.ahora, alfa);
       g.restore();
 

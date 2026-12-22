@@ -322,7 +322,9 @@ html.sin-animacion .rev { opacity: 1; transform: none; }
 /* sin animación, el cambio de página tampoco funde */
 html.sin-animacion::view-transition-group(*), html.sin-animacion::view-transition-old(*), html.sin-animacion::view-transition-new(*) { animation: none !important; }
 /* Al llegar desde «Entrar»: la página sale del fondo del viaje */
-html.llegando main, html.llegando .cabecera, html.llegando .ruta { animation: llegar .9s .1s backwards cubic-bezier(.2,.7,.2,1); }
+html.llegando main, html.llegando .cabecera, html.llegando .ruta { animation: llegar .4s backwards cubic-bezier(.2,.7,.2,1); }
+/* La cabecera de la página ya llega con ese fundido: sin un segundo fundido propio */
+html.llegando #inicio .rev { opacity: 1; transform: none; transition: none; }
 html.llegando main { transform-origin: 50% 40vh; --llega: .82; }
 @keyframes llegar { from { opacity: 0; scale: var(--llega, 1); } }
 
