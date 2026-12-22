@@ -1,9 +1,9 @@
 /* Solo la portada.
    ---- Posición y tamaño de las constelaciones (retocar aquí) ---- */
 .escena {
-  --disco: clamp(10rem, min(27vw, 50svh), 34rem);  /* tamaño de cada constelación */
+  --disco: clamp(10rem, min(27vw, 44svh), 28rem);  /* tamaño de cada constelación */
   --subida: 4svh;                                   /* cuánto bajan desde arriba */
-  --cara: clamp(12rem, 50svh, 34rem);               /* alto de la foto */
+  --cara: clamp(12rem, 48svh, 31rem);               /* alto de la foto */
   display: grid; align-content: center; justify-items: center; gap: .25rem clamp(.5rem, 2vw, 2rem);
   min-height: calc(100svh - 4rem); padding: 0 var(--lateral) 3.5rem; text-align: center;
   grid-template-columns: 1fr auto 1fr; grid-template-areas: "tl foto dv" "tl nombre dv";

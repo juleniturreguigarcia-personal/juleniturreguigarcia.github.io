@@ -172,3 +172,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Estrellas de idioma antes de «Inicio»; botones y «¿Hablamos…?» y «Tecnologías» centrados en móvil; botones apilados con el mismo ancho.
 - 2026-12-22 · Menú móvil en hoja (se cierra tocando fuera o deslizando abajo); botón de animación más visible y con texto en ordenador.
 - 2026-12-22 · Escala según la pantalla (`html font-size`), portada con monte y portátil más grandes, rayas de lado a lado y pie a todo el ancho; quitado el texto del botón de animación. Preguntado qué más agrandar.
+- 2026-12-22 · Escala en pantallas grandes reducida a la mitad (a Julen le quedaban muy grandes las secciones en 27"); más margen entre el borde del menú y las estrellas/pause.

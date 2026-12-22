@@ -56,7 +56,7 @@ ol, ul { list-style: none; }
 .boton-anim::before { content: ""; width: .55rem; height: .7rem; border-inline: 3px solid; box-sizing: border-box; }
 html.sin-animacion .boton-anim::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .boton-anim:hover, .boton-anim:focus-visible { color: var(--fondo); background: var(--texto); border-color: var(--texto); }
-.pildora .boton-anim { position: relative; z-index: 1; align-self: center; margin-inline: .5rem .35rem; }
+.pildora .boton-anim { position: relative; z-index: 1; align-self: center; margin-inline: .5rem .9rem; }
 body > .boton-anim { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; background: rgba(4, 5, 10, .78); }
 @media (max-width: 26em) { body > .boton-anim { right: .3rem; bottom: .3rem; width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 63.99em) {
@@ -458,7 +458,7 @@ body:not(.pg-portada) .idiomas [data-l="eu"]::before { background-image: url(../
 body:not(.pg-portada) .idiomas [aria-current]::before { filter: drop-shadow(0 0 6px var(--ambar)) drop-shadow(0 0 1px #fff); }
 body:not(.pg-portada) .idiomas a:hover::before { transform: scale(1.15); }
 .idiomas { white-space: nowrap; }
-.pildora .idiomas { position: relative; z-index: 1; align-self: center; margin-right: .6rem; }
+.pildora .idiomas { position: relative; z-index: 1; align-self: center; margin: 0 .6rem 0 .8rem; }
 body:not(.pg-portada) .pildora .idiomas { gap: .1rem; }
 body:not(.pg-portada) .pildora .idiomas > * { width: 2rem; height: 2rem; }
 body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7rem; }
@@ -513,13 +513,13 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
 }
 
 /* ---------- La página crece con la pantalla (a partir de 1440 px de ancho, todo lo medido en rem) ---------- */
-html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .006), 150%); }
+html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 .tecno { width: calc(var(--t) + 1.5rem); }
-.tecnos { --t: clamp(5.5rem, 6.5vw, 9rem); gap: calc(var(--t) * .3); }
+.tecnos { --t: clamp(5.5rem, 5.5vw, 7rem); gap: calc(var(--t) * .3); }
 .tecno span { width: var(--t); }
 .tecno img { width: calc(var(--t) * .47); height: calc(var(--t) * .47); }
 .tecno + .tecno::before { top: calc(var(--t) / 2); width: calc(var(--t) * .16); }
-.pasos li { font-size: clamp(.9rem, 1.1vw, 1.5rem); }
+.pasos li { font-size: clamp(.9rem, 1vw, 1.2rem); }
 
 /* ---------- Rayas separadoras de lado a lado; el texto sigue dentro de su columna ---------- */
 .cta, .cualidad, .datos { border-image: linear-gradient(var(--linea) 0 0) 1 0 0 / 1px 0 0 / 0 100vw; }
