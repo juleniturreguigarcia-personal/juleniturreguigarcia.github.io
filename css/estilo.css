@@ -309,3 +309,43 @@ html.sin-animacion .sumario li::before { transform: none; }
 .arco .pausa.en-pausa:hover::before { border-left-color: var(--fondo); border-block-color: transparent; }
 
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Paso entre páginas: fundido donde el navegador lo admite ---------- */
+@view-transition { navigation: auto; }
+
+/* ---------- Ruta de estrellas (lateral) ---------- */
+.ruta { position: fixed; z-index: 40; left: .5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.ruta a { position: relative; display: grid; place-items: center; width: 2rem; height: 2.6rem; text-decoration: none; color: var(--suave); }
+.ruta a::before { content: "✧"; }
+.ruta a + a::after { content: ""; position: absolute; left: 50%; top: -.55rem; height: 1.1rem; width: 1px; background: var(--linea); }
+.ruta a[aria-current] { color: var(--ac); }
+.ruta a[aria-current]::before { content: "✦"; font-size: 1.35rem; text-shadow: 0 0 10px currentColor; }
+.ruta span { position: absolute; left: 2.1rem; white-space: nowrap; padding: .3rem .6rem; background: var(--fondo); border: 1px solid var(--linea); border-radius: 999px; font: 500 .72rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: 0; pointer-events: none; }
+.ruta a:hover span, .ruta a:focus-visible span { opacity: 1; }
+@media (max-width: 63.99em) {
+  .ruta { left: 50%; top: auto; bottom: .6rem; transform: translateX(-50%); flex-direction: row; background: rgba(4,5,10,.85); border: 1px solid var(--linea); border-radius: 999px; padding-inline: .4rem; }
+  .ruta a { height: 2.2rem; }
+  .ruta a + a::after, .ruta span { display: none; }
+  .ruta span { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 1; padding: 0; border: 0; }
+  .ruta ~ .boton-anim, body:has(.ruta) .boton-anim { bottom: 3.6rem; }
+}
+
+/* ---------- Cualidades: texto a un lado, fotos al otro, alternando ---------- */
+.cualidad { display: grid; gap: 1.5rem 3rem; align-items: center; padding-block: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--linea); }
+.cualidad > * { min-width: 0; }
+.cualidad h2 { font-size: clamp(2rem, 3.6vw, 3.2rem); margin-bottom: .8rem; }
+.cualidad h2 em { color: var(--ac); }
+.cualidad p { color: var(--suave); max-width: 34ch; }
+@media (min-width: 64em) {
+  .cualidad { grid-template-columns: 4fr 8fr; }
+  .cualidad:nth-of-type(even) { grid-template-columns: 8fr 4fr; }
+  .cualidad:nth-of-type(even) > .texto { order: 1; }
+}
+@media (min-width: 43.75em) { .fotos3.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Títulos como insignias ---------- */
+.insignias { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+.insignias li { display: grid; justify-items: center; align-content: start; gap: .5rem; text-align: center; padding: 1.4rem 1rem; border: 1px solid var(--linea); border-radius: 999px 999px 1rem 1rem; }
+.insignias li::before { content: "✦"; color: var(--ac); font-size: 1.4rem; }
+.insignias b { font-weight: 500; line-height: 1.35; }
+.insignias span { font: 400 .85rem/1 var(--mono); color: var(--ac); }
