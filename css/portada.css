@@ -90,6 +90,9 @@
 .panel p { color: var(--suave); max-width: 36ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
 .panel .botones { justify-content: center; margin-top: 1.2rem; }
 .panel .boton { --talon: 5rem; min-height: 5rem; padding-right: 3.6rem; font-size: 1.25rem; }
+/* Volver: círculo como el de la animación; con el margen negativo no descentra «Entrar» */
+.panel .volver { align-self: center; display: grid; place-items: center; width: 2rem; height: 2rem; margin-right: -2.8rem; padding: 0; border: 1px solid var(--linea); border-radius: 50%; background: rgba(4,5,10,.78); color: var(--suave); cursor: pointer; }
+.panel .volver:hover, .panel .volver:focus-visible { color: var(--texto); border-color: var(--texto); }
 
 @media (orientation: landscape) and (min-height: 43.8em) { .panel { top: 49svh; bottom: auto; } }
 /* Pantallas bajas: el panel queda sobre la constelación, necesita fondo */

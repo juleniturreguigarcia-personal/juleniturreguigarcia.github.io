@@ -164,3 +164,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Portada: halo de faceta al pasar el ratón (la cara y «Sobre mí» iluminan solo «Sobre mí»); panel del acercamiento con letra y botón más grandes y título más arriba.
 - 2026-12-22 · Al «Entrar», el selector de idioma se desvanece; el código del portátil se escribe letra a letra con cursor (js/main.js); las estrellas recorridas de la ruta se quedan encendidas. Prompt para retomar actualizado.
 - 2026-12-22 · «Trabajo con IA»: centrado en móvil, flechas grandes en ordenador (≥992 px) y sección centrada y pasos en columna por debajo (en tablet se partían y quedaba una flecha suelta).
+- 2026-12-22 · Portada, acercamiento: un segundo clic en el portátil o el monte entra en la página; botón redondo «Volver» a la derecha de «Entrar» (clic en el cielo y Escape siguen volviendo).

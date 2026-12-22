@@ -233,8 +233,16 @@
     });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto && !entrada) volar(null); });
-  // Sin botón de volver: se vuelve pulsando en el cielo (o con Escape)
-  document.addEventListener('click', function (e) { if (abierto && !viaje && !entrada && !e.target.closest('a, button, .panel')) volar(null); });
+  // Con el acercamiento abierto: pulsar el dibujo entra; pulsar el cielo (o Escape) vuelve
+  document.addEventListener('click', function (e) {
+    if (!abierto || viaje || entrada || e.target.closest('a, button, .panel')) return;
+    var m = medidas(abierto);
+    var dx = e.clientX - innerWidth / 2 - (m.x - innerWidth / 2 - cam.x) * cam.z;
+    var dy = e.clientY - innerHeight / 2 - (m.y - innerHeight / 2 - cam.y) * cam.z;
+    if (Math.hypot(dx, dy) > m.radio * 1.13 * cam.z) volar(null);
+    else if (Cielo.animacion()) entrar(puertas[abierto].a.href);
+    else location.href = puertas[abierto].a.href;
+  });
   addEventListener('scroll', repintar, { passive: true });
   addEventListener('load', repintar);
   // Al volver con «atrás»: la portada limpia, sin acercamiento ni panel
