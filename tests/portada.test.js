@@ -52,3 +52,11 @@ test('sin insignias redondeadas: fotos en Sobre mí y títulos en constelación'
     assert.strictEqual(tl.match(/<ul class="titulos-cielo[\s\S]*?<\/ul>/)[0].match(/<li>/g).length, 5, l);
   }
 });
+
+test('entrar: se parte de donde estabas y el punto elegido acaba en el centro, muy cerca', () => {
+  const { dentro } = require('../js/portada.js');
+  const vista = { w: 375, h: 812 }, punto = { x: 280, y: 600 }, de = { x: 40, y: 90, z: 1.4 };
+  const a = dentro(punto, 60, vista, de, 0), b = dentro(punto, 60, vista, de, 1);
+  assert.ok(Math.abs(a.x - de.x) < 0.01 && Math.abs(a.y - de.y) < 0.01 && a.z === de.z);
+  assert.ok(Math.abs(punto.x - vista.w / 2 - b.x) < 0.01 && Math.abs(punto.y - vista.h / 2 - b.y) < 0.01 && b.z > 8);
+});

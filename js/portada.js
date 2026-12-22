@@ -29,11 +29,21 @@
   /* Cuánto lleva el vuelo, de 0 a 1; sin animación ya ha llegado (si no, el bucle parado lo dejaría a medias) */
   function avance(ms, dur, anima) { return anima ? Math.min(ms / dur, 1) : 1; }
 
-  if (typeof module !== 'undefined') module.exports = { destino: destino, avance: avance, PUERTAS: PUERTAS, fases: fases };
+  /* Entrar en el dibujo: el punto elegido va al centro mientras la cámara se lanza dentro.
+     punto: en pantalla sin cámara · radio: el de la puerta · de: cámara de partida · t: 0 a 1 */
+  function dentro(punto, radio, vista, de, t) {
+    var fin = Math.min(20, Math.max(vista.w / radio, vista.h / (radio * 0.66)) * 1.15);
+    var z = de.z * Math.pow(fin / de.z, t * t * t), k = suave(Math.min(1, t * 1.6));
+    var x0 = (punto.x - vista.w / 2 - de.x) * de.z, y0 = (punto.y - vista.h / 2 - de.y) * de.z;
+    return { x: punto.x - vista.w / 2 - x0 * (1 - k) / z, y: punto.y - vista.h / 2 - y0 * (1 - k) / z, z: z };
+  }
+
+  if (typeof module !== 'undefined') module.exports = { dentro: dentro, destino: destino, avance: avance, PUERTAS: PUERTAS, fases: fases };
   if (typeof document === 'undefined' || !window.Cielo) return;
 
   var raiz = document.documentElement, cuerpo = document.body, casa = { x: 0, y: 0, z: 1 };
-  var cam = { x: 0, y: 0, z: 1 }, viaje = null, abierto = null, origen = null, cielo;
+  var cam = { x: 0, y: 0, z: 1 }, viaje = null, abierto = null, origen = null, entrada = null, cielo;
+  var CENTRO = { tl: [0, 8], dv: [0, -9] }; // la pantalla del portátil y el corazón del monte
   var puertas = {}, paneles = {};
   var estilo = getComputedStyle(raiz);
 
@@ -55,7 +65,12 @@
   function repintar() { if (cielo) cielo.pintar(); }
 
   function camara() {
-    if (viaje) {
+    if (entrada) {
+      entrada.t = avance(performance.now() - entrada.t0, 1300, Cielo.animacion());
+      var m0 = medidas(abierto), u = m0.radio / 76, c = CENTRO[abierto];
+      cam = dentro({ x: m0.x + c[0] * u, y: m0.y + c[1] * u }, m0.radio, { w: innerWidth, h: innerHeight }, entrada.de, entrada.t);
+      if (entrada.t === 1) irse();
+    } else if (viaje) {
       var t = avance(performance.now() - viaje.t0, viaje.dur, Cielo.animacion()), k = suave(t), a = viaje.a, b = meta(abierto);
       cam.x = a.x + (b.x - a.x) * k; cam.y = a.y + (b.y - a.y) * k;
       cam.z = a.z + (b.z - a.z) * k;
@@ -64,6 +79,19 @@
       var m = meta(abierto); cam.x = m.x; cam.y = m.y; cam.z = m.z;
     }
     return cam;
+  }
+
+  function entrar(url) {
+    paneles[abierto].hidden = true;
+    entrada = { de: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), t: 0, url: url };
+    setTimeout(irse, 1800); // por si el navegador deja de pintar a medias
+    repintar();
+  }
+  function irse() {
+    if (!entrada || entrada.ido) return;
+    entrada.ido = true;
+    try { sessionStorage.setItem('rafaga', '1'); } catch (e) { /* la página llega sin ráfaga */ }
+    location.href = entrada.url;
   }
 
   function volar(id) {
@@ -182,6 +210,8 @@
         });
       });
     });
+    // al final, el interior lo cubre todo y de ahí sale la página
+    if (entrada && entrada.t > 0.7) { g.globalAlpha = Math.min(1, (entrada.t - 0.7) / 0.3); g.fillStyle = '#04050a'; g.fillRect(0, 0, v.w, v.h); }
   }
 
   /* Interacción -------------------------------------------------------------- */
@@ -194,20 +224,27 @@
   }
   ['tl', 'dv'].forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
   document.querySelectorAll('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { volar(null); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto) volar(null); });
+  document.querySelectorAll('.panel a.boton').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !Cielo.animacion()) return;
+      e.preventDefault();
+      entrar(a.href);
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto && !entrada) volar(null); });
   // Sin botón de volver: se vuelve pulsando en el cielo (o con Escape)
-  document.addEventListener('click', function (e) { if (abierto && !viaje && !e.target.closest('a, button, .panel')) volar(null); });
+  document.addEventListener('click', function (e) { if (abierto && !viaje && !entrada && !e.target.closest('a, button, .panel')) volar(null); });
   addEventListener('scroll', repintar, { passive: true });
   addEventListener('load', repintar);
   // Al volver con «atrás»: la portada limpia, sin acercamiento ni panel
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
-    viaje = null; abierto = null; origen = null;
+    viaje = null; abierto = null; origen = null; entrada = null;
     for (var k in paneles) paneles[k].hidden = true;
     cuerpo.classList.remove('lejos');
     repintar();
   });
 
   raiz.classList.add('con-atlas'); // oculta las imágenes sueltas: las pinta el canvas
-  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { camara: camara, capa: dibujar });
+  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { camara: camara, capa: dibujar, rafaga: function () { return entrada ? entrada.t : 0; } });
 })();

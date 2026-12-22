@@ -40,12 +40,24 @@
   }
   function activa() { return elegida === null ? animacion() : elegida; }
 
+  /* Ráfaga de viaje: las estrellas pasan de largo desde el centro. fuerza de 0 a 1 */
+  function rafaga(g, estrellas, W, H, fuerza, t) {
+    var lejos = Math.hypot(W, H) / 2;
+    g.strokeStyle = '#fff8ea';
+    for (var i = 0; i < 220; i++) {
+      var s = estrellas[i], ang = Math.atan2(s.y, s.x), k = (s.f / 6 + t * 0.0009 * (0.5 + s.d)) % 1;
+      var r = 30 + k * k * lejos, cola = r * (1 - 0.6 * fuerza * s.d), c = Math.cos(ang), n = Math.sin(ang);
+      g.globalAlpha = fuerza * Math.min(1, k * 3); g.lineWidth = s.r;
+      g.beginPath(); g.moveTo(W / 2 + c * cola, H / 2 + n * cola); g.lineTo(W / 2 + c * r, H / 2 + n * r); g.stroke();
+    }
+  }
+
   /* Pinta el cielo en un canvas. camara(): {x, y, z} · capa(g, vista): dibuja encima */
   function montar(canvas, opciones) {
     opciones = opciones || {};
     var g = canvas.getContext('2d'), estrellas = crearEstrellas(700, SEMILLA);
     var W = 0, H = 0, raton = { x: 0, y: 0 }, estela = [], fugaz = null, proxima = 4000, pedido = 0;
-    var antes = { x: 0, y: 0, z: 1 };
+    var antes = { x: 0, y: 0, z: 1 }, llegada = null;
 
     function medir() {
       var d = window.devicePixelRatio || 1;
@@ -79,6 +91,13 @@
         g.beginPath(); g.arc(p[0], p[1], s.r, 0, 7); g.fill();
       }
       antes = { x: cam.x, y: cam.y, z: cam.z };
+
+      var fuerza = opciones.rafaga ? opciones.rafaga() : 0;
+      if (mueve && opciones.llegando) { // venimos de «Entrar»: la ráfaga se va frenando
+        if (llegada === null) llegada = ahora;
+        fuerza = Math.max(0, 1 - (ahora - llegada) / 900);
+      }
+      if (mueve && fuerza) rafaga(g, estrellas, W, H, fuerza, ahora);
 
       if (mueve) { fugaces(ahora); rastro(ahora); }
       g.globalAlpha = 1;
@@ -152,5 +171,10 @@
   ponerBoton();
   // La portada monta su propio cielo (con cámara y constelaciones)
   var lienzo = document.querySelector('canvas.cielo:not([data-manual])');
-  if (lienzo) montar(lienzo);
+  if (lienzo) {
+    var llegando = false;
+    try { llegando = !!sessionStorage.getItem('rafaga'); sessionStorage.removeItem('rafaga'); } catch (e) { /* sin almacenamiento, sin ráfaga */ }
+    if (llegando && activa()) document.documentElement.classList.add('llegando');
+    montar(lienzo, { llegando: llegando });
+  }
 })();
