@@ -1,13 +1,19 @@
 /* Comportamiento opcional de la web. Sin JS la página se ve completa. */
 (function () {
   'use strict';
+  // Los textos que escribe el JS, en el idioma de la página
+  var TX = {
+    es: { menu: 'Menú', cerrar: 'Cerrar', play: 'Reproducir vídeo', pausa: 'Pausar vídeo', copiado: 'Copiado', aMano: 'Seleccionado: cópialo' },
+    en: { menu: 'Menu', cerrar: 'Close', play: 'Play video', pausa: 'Pause video', copiado: 'Copied', aMano: 'Selected: copy it' },
+    eu: { menu: 'Menua', cerrar: 'Itxi', play: 'Bideoa erreproduzitu', pausa: 'Bideoa gelditu', copiado: 'Kopiatuta', aMano: 'Hautatuta: kopiatu' }
+  }[document.documentElement.lang] || {};
   var animado = function () { return window.Cielo ? Cielo.animacion() : !window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
 
   // 0) Vídeos en bucle (cortos y sin sonido): se cargan y arrancan al verse, con un botón para pausarlos
   document.querySelectorAll('video.bucle').forEach(function (v) {
     var b = document.createElement('button'), pausado = !animado(), aLaVista = false;
     b.type = 'button'; b.className = 'pausa';
-    var pintar = function (parado) { b.setAttribute('aria-label', parado ? 'Reproducir vídeo' : 'Pausar vídeo'); b.classList.toggle('en-pausa', parado); };
+    var pintar = function (parado) { b.setAttribute('aria-label', parado ? TX.play : TX.pausa); b.classList.toggle('en-pausa', parado); };
     var arrancar = function () { var p = v.play(); pintar(false); if (p && p.catch) p.catch(function () { pintar(v.paused); }); };
     b.addEventListener('click', function () {
       pausado = !v.paused;
@@ -65,11 +71,11 @@
   var boton = document.querySelector('.menu-boton');
   if (boton) {
     // El foco solo se mueve con teclado: al tocar, dejaba un marco naranja alrededor
-    var cerrar = function (teclado) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = 'Menú'; if (teclado) boton.focus(); };
+    var cerrar = function (teclado) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = TX.menu; if (teclado) boton.focus(); };
     boton.addEventListener('click', function (e) {
       var abierto = document.body.classList.toggle('menu-abierto');
       boton.setAttribute('aria-expanded', abierto);
-      boton.textContent = abierto ? 'Cerrar' : 'Menú';
+      boton.textContent = abierto ? TX.cerrar : TX.menu;
       if (abierto && e.detail === 0) pildora.querySelector('a').focus(); // detail 0 = Intro o espacio
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
@@ -82,12 +88,12 @@
     var aMano = function () {
       var el = document.querySelector('.correo');
       if (el) getSelection().selectAllChildren(el);
-      b.textContent = 'Seleccionado: cópialo';
+      b.textContent = TX.aMano;
     };
     b.addEventListener('click', function () {
       if (!navigator.clipboard) { aMano(); return; }
       navigator.clipboard.writeText(b.dataset.copiar).then(function () {
-        b.textContent = 'Copiado';
+        b.textContent = TX.copiado;
         setTimeout(function () { b.textContent = texto; }, 2000);
       }, aMano);
     });
