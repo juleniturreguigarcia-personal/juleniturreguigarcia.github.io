@@ -122,7 +122,7 @@
     var escrito = ms ? ms * total / 9000 : total - 0.01, n = Math.floor(escrito / total) * LINEAS.length, resto = escrito % total;
     while (resto >= LINEAS[n % LINEAS.length][2]) resto -= LINEAS[n++ % LINEAS.length][2];
     var sube = n < LINEAS.length ? 0 : n - LINEAS.length + suave(Math.min(1, resto / 10));
-    g.save(); g.beginPath(); g.rect(42, 49, 76, 45); g.clip(); g.globalAlpha = alfa * 0.6;
+    g.save(); g.beginPath(); g.rect(42, 49, 76, 45); g.clip(); g.globalAlpha = alfa * 0.32;
     var x = 48, y = 52;
     for (var k = Math.max(0, n - LINEAS.length); k <= n; k++) {
       var i = k % LINEAS.length, l = LINEAS[i], ancho = k < n ? l[2] : resto, alto = 52 + (k - sube) * 7;
@@ -158,15 +158,18 @@
 
       // delante: la constelación
       var n = 0, vistas = {};
-      p.trazos.forEach(function (t) {
+      p.trazos.forEach(function (t, j) {
+        var simbolo = id === 'dv' && j > 1; // los trazos de </>: más gruesos y con sombra, para leerlos sobre el código
         // líneas finas que no llegan a tocar las estrellas
-        g.strokeStyle = p.color; g.lineWidth = 1.1; g.globalAlpha = q * (0.7 + 0.3 * p.brillo);
+        g.strokeStyle = p.color; g.lineWidth = simbolo ? 2.4 : 1.1; g.globalAlpha = q * (0.7 + 0.3 * p.brillo);
         for (var k = 1; k < t.length; k++) {
           var avanzado = f.lineas * (t.length - 1) - (k - 1);
           if (avanzado <= 0) break;
           var x1 = ox + t[k - 1][0] * e, y1 = oy + t[k - 1][1] * e, x2 = ox + t[k][0] * e, y2 = oy + t[k][1] * e;
           var h = Math.min(3 * e / Math.hypot(x2 - x1, y2 - y1), 0.3), fin = Math.min(1 - h, Math.max(h, avanzado));
-          g.beginPath(); g.moveTo(x1 + (x2 - x1) * h, y1 + (y2 - y1) * h); g.lineTo(x1 + (x2 - x1) * fin, y1 + (y2 - y1) * fin); g.stroke();
+          g.beginPath(); g.moveTo(x1 + (x2 - x1) * h, y1 + (y2 - y1) * h); g.lineTo(x1 + (x2 - x1) * fin, y1 + (y2 - y1) * fin);
+          if (simbolo) { g.save(); g.strokeStyle = '#01070a'; g.lineWidth = 7; g.lineCap = 'round'; g.shadowColor = '#01070a'; g.shadowBlur = 8; g.stroke(); g.restore(); }
+          g.stroke();
         }
         t.forEach(function (punto) {
           if (vistas[punto]) return;
