@@ -32,8 +32,8 @@
     }).observe(v);
   });
 
-  // 1) Aparición al hacer scroll (.rev y filas del sumario)
-  var objetivos = document.querySelectorAll('.rev, .sumario li');
+  // 1) Aparición al hacer scroll (.rev)
+  var objetivos = document.querySelectorAll('.rev');
   if (!('IntersectionObserver' in window) || !animado()) {
     objetivos.forEach(function (el) { el.classList.add('visto'); });
   } else {
