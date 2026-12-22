@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Julen Iturregui García — Monitor de tiempo libre y desarrollador web</title>
-  <meta name="description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW (titulación 2028). Trayectoria, contacto y currículum." />
+  <meta name="description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW. Contacto y currículum." />
   <meta name="author" content="Julen Iturregui García" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#04050a" />
@@ -16,21 +16,22 @@
   <meta property="og:site_name" content="Julen Iturregui García" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="Julen Iturregui García — Monitor de tiempo libre y desarrollador web" />
-  <meta property="og:description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW (titulación 2028). Trayectoria, contacto y currículum." />
+  <meta property="og:description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW. Contacto y currículum." />
   <meta property="og:url" content="https://juleniturreguigarcia.dpdns.org/" />
   <meta property="og:image" content="https://juleniturreguigarcia.dpdns.org/images/og-julen.jpg?v=52f97c29" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Julen Iturregui García — Monitor de tiempo libre y desarrollador web" />
-  <meta name="twitter:description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW (titulación 2028). Trayectoria, contacto y currículum." />
+  <meta name="twitter:description" content="Julen Iturregui García: monitor y director de ocio y tiempo libre y Técnico Superior en DAW. Contacto y currículum." />
   <meta name="twitter:image" content="https://juleniturreguigarcia.dpdns.org/images/og-julen.jpg?v=52f97c29" />
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=4a86c883" />
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
   <link rel="preload" href="fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" type="text/css" href="css/estilo.css?v=839d8419" />
+  <link rel="stylesheet" type="text/css" href="css/estilo.css?v=0eb6b79d" />
+  <link rel="stylesheet" type="text/css" href="css/portada.css?v=a6c98a0e" />
   <script>document.documentElement.classList.add('js');</script>
   <!-- Datos estructurados del perfil (schema.org) -->
   <script type="application/ld+json">
@@ -40,7 +41,7 @@
     "name": "Julen Iturregui García",
     "url": "https://juleniturreguigarcia.dpdns.org/",
     "image": "https://juleniturreguigarcia.dpdns.org/images/CaraJulen2026.jpg",
-    "jobTitle": "Monitor y director de ocio y tiempo libre · Técnico Superior en DAW (titulación 2028)",
+    "jobTitle": "Monitor y director de ocio y tiempo libre · Técnico Superior en DAW",
     "address": { "@type": "PostalAddress", "addressLocality": "Bilbao", "addressCountry": "ES" },
     "knowsAbout": ["Ocio y tiempo libre", "Atención a la diversidad", "Desarrollo de Aplicaciones Web", "HTML", "CSS", "JavaScript", "Java", "Git", "Bases de datos SQL"],
     "knowsLanguage": ["es", "eu", "en"],
@@ -50,7 +51,7 @@
 </head>
 
 <body class="pg-portada">
-  <canvas class="cielo" aria-hidden="true"></canvas>
+  <canvas class="cielo" data-manual aria-hidden="true"></canvas>
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
@@ -68,59 +69,47 @@
   </header>
 
   <main id="contenido">
-    <section class="contenedor">
-      <div class="rejilla hero">
-        <div class="hero-texto rev">
-          <h1><span class="a">Monte</span> y <span class="c">teclado.</span></h1>
-          <p class="lead">Monitor y director de tiempo libre. <br/>Técnico Superior de Desarrollo de Aplicaciones Web.</p>
-          <p>Llevo desde 2020 dirigiendo grupos en el tiempo libre y ahora estudio para construir la web. Elige por dónde quieres conocerme.</p>
-        </div>
-        <figure class="hero-foto rev" style="--d:.15s">
-          <span class="anillo" aria-hidden="true"></span>
-          <img src="images/CaraJulen2026.webp?v=c2dacf18" width="700" height="766" alt="Foto de Julen Iturregui García" fetchpriority="high" />
-        </figure>
+    <div class="escena">
+      <a class="puerta" data-puerta="tl" href="tiempo-libre/index.html"><span class="disco"><img src="images/atlas/tiempo-libre.webp?v=82746a4a" width="200" height="200" alt="" /></span><b>Tiempo libre</b></a>
+      <a class="foto" href="sobre-mi/index.html" tabindex="-1"><img src="images/CaraJulen2026.webp?v=c2dacf18" width="700" height="766" alt="Foto de Julen Iturregui García" fetchpriority="high" /></a>
+      <a class="puerta" data-puerta="dv" href="desarrollo/index.html"><span class="disco"><img src="images/atlas/desarrollo.webp?v=31e54c35" width="200" height="200" alt="" /></span><b>Desarrollo</b></a>
+      <div class="quien">
+        <h1 translate="no">Julen <img src="images/favicon.svg?v=4a86c883" width="36" height="36" alt="" /> <i>Iturregui</i></h1>
+        <p>Monitor y director de tiempo libre.<br />Titulado en Desarrollo de Aplicaciones Web.</p>
+        <a class="puerta" data-puerta="yo" href="sobre-mi/index.html"><span class="disco" aria-hidden="true"></span><b>Sobre mí y contacto</b></a>
+      </div>
+    </div>
+
+    <section class="panel" data-de="tl" tabindex="-1" aria-labelledby="panel-tl" hidden>
+      <h2 id="panel-tl">Tiempo libre</h2>
+      <p>Monitor y director: colonias, campamentos, monte y diversidad funcional.</p>
+      <div class="botones">
+          <a class="boton" href="tiempo-libre/index.html">Entrar</a>
+          <button class="boton borde" type="button" data-viajar="dv">Viajar a Desarrollo</button>
+          <button class="boton borde" type="button" data-volver>Volver al inicio</button>
       </div>
     </section>
-
-    <section class="dos-caras" aria-label="Elige una faceta">
-      <a class="cara tl rev" href="tiempo-libre/index.html">
-        <i class="ico ico-monte ico-cara" aria-hidden="true"></i><h2>Monitor <em>y director</em></h2>
-        <p>Colonias, campamentos, monte y diversidad funcional.</p><svg class="flecha" viewBox="0 0 72 24" width="72" height="24" aria-hidden="true"><path class="rabo" d="M0 12H52" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M61 1Q63 9 71 12Q63 15 61 23Q61 15 54 12Q61 9 61 1Z" fill="currentColor"/></svg>
-      </a>
-      <a class="cara dv rev" href="desarrollo/index.html" style="--d:.12s">
-        <i class="ico ico-codigo ico-cara" aria-hidden="true"></i><h2>Desarrollo <em>web</em></h2>
-        <p>Técnico Superior en DAW · titulación 2028. Prácticas en 2027 y Erasmus en 2028.</p><svg class="flecha" viewBox="0 0 72 24" width="72" height="24" aria-hidden="true"><path class="rabo" d="M0 12H52" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M61 1Q63 9 71 12Q63 15 61 23Q61 15 54 12Q61 9 61 1Z" fill="currentColor"/></svg>
-      </a>
-    </section>
-
-    <section class="contenedor seccion">
-      <div class="sumario-cab rev">
-        <h2>Trayectoria</h2>
+    <section class="panel" data-de="dv" tabindex="-1" aria-labelledby="panel-dv" hidden>
+      <h2 id="panel-dv">Desarrollo</h2>
+      <p>Desarrollador web: front-end, back-end y bases de datos.</p>
+      <div class="botones">
+          <a class="boton" href="desarrollo/index.html">Entrar</a>
+          <button class="boton borde" type="button" data-viajar="tl">Viajar a Tiempo libre</button>
+          <button class="boton borde" type="button" data-volver>Volver al inicio</button>
       </div>
-      <ol class="sumario">
-        <li class="tl"><span class="anio">2020</span><div><h3>Monitor voluntario</h3><p>Empiezo como monitor de tiempo libre en mi colegio.</p></div></li>
-        <li class="tl"><span class="anio">2022</span><div><h3>Monitor de tiempo libre</h3><p>Dirijo grupos en el tiempo libre fuera de mi centro.</p></div></li>
-        <li class="tl"><span class="anio">2024</span><div><h3>Director de tiempo libre</h3><p>Título de Director de tiempo libre</p></div></li>
-        <li class="tl"><span class="anio">2026</span><div><h3>HASZTEN · DAW</h3><p>Monitor en multideporte con diversidad funcional</p></div></li>
-        <li class="dv"><span class="anio">2027</span><div><h3>Prácticas (FCT)</h3><p>Trabajo en empresa local.</p></div></li>
-        <li class="dv"><span class="anio">2028</span><div><h3>Erasmus y titulación</h3><p>Trabajo en el extranjero y fin del grado.</p></div></li>
-      </ol>
+    </section>
+    <section class="panel" data-de="yo" tabindex="-1" aria-labelledby="panel-yo" hidden>
+      <h2 id="panel-yo">Sobre mí y contacto</h2>
+      <p>Quién soy y cómo escribirme.</p>
+      <div class="botones">
+          <a class="boton" href="sobre-mi/index.html">Entrar</a>
+          <button class="boton borde" type="button" data-volver>Volver al inicio</button>
+      </div>
     </section>
   </main>
 
-  <footer class="contenedor pie">
-    <div class="pie-firma" aria-hidden="true"><i class="ico ico-destello"></i></div>
-    <div class="pie-linea">
-      <span>© 2026 Julen Iturregui · Bilbao</span>
-      <span class="pie-iconos">
-        <a href="mailto:juleniturreguigarcia@gmail.com?subject=Contacto%20desde%20tu%20web" aria-label="Correo"><i class="ico ico-correo" aria-hidden="true"></i></a>
-        <a href="https://www.linkedin.com/in/julen-iturregui-garc%C3%ADa-4a8b10436/" rel="me" aria-label="LinkedIn"><i class="ico ico-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/juleniturreguigarcia-personal" rel="me" aria-label="GitHub"><i class="ico ico-github" aria-hidden="true"></i></a>
-      </span>
-    </div>
-  </footer>
-
   <script src="js/cielo.js?v=cfba1180" defer></script>
+  <script src="js/portada.js?v=164cd4db" defer></script>
   <script src="js/main.js?v=3b17a226" defer></script>
 </body>
 </html>

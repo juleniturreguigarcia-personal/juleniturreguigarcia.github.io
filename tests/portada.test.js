@@ -1,0 +1,32 @@
+const test = require('node:test'), assert = require('node:assert');
+const { leer } = require('./paginas.js');
+
+test('portada: tres puertas que son enlaces de verdad y nada de lo antiguo', () => {
+  const html = leer('index.html');
+  for (const [id, href] of [['tl', 'tiempo-libre/index.html'], ['dv', 'desarrollo/index.html'], ['yo', 'sobre-mi/index.html']]) {
+    assert.match(html, new RegExp(`<a class="puerta[^"]*" data-puerta="${id}" href="${href}"`));
+  }
+  assert.doesNotMatch(html, /sumario|dos-caras|pie-linea|2028/);
+  assert.match(html, /<canvas class="cielo" data-manual/);
+});
+
+test('portada: Sobre mí no ofrece «viajar»', () => {
+  const html = leer('index.html');
+  const panel = id => html.match(new RegExp(`<section class="panel" data-de="${id}"[\\s\\S]*?</section>`))[0];
+  assert.match(panel('tl'), /data-viajar="dv"/);
+  assert.match(panel('dv'), /data-viajar="tl"/);
+  assert.doesNotMatch(panel('yo'), /data-viajar/);
+});
+
+test('destino: acerca sin pasarse y deja la puerta en la mitad de arriba', () => {
+  const { destino } = require('../js/portada.js');
+  for (const [w, h] of [[1280, 720], [375, 812], [320, 568], [812, 375]]) {
+    for (const radio of [8, 60, 220]) {
+      const puerta = { x: w * 0.2, y: h * 0.7, radio };
+      const c = destino(puerta, { w, h });
+      assert.ok(c.z >= 1.15 && c.z <= 1.7, `z=${c.z}`);
+      const x = w / 2 + (puerta.x - w / 2 - c.x) * c.z, y = h / 2 + (puerta.y - h / 2 - c.y) * c.z;
+      assert.ok(Math.abs(x - w / 2) < 0.5 && y < h / 2, `${w}x${h}: ${x},${y}`);
+    }
+  }
+});

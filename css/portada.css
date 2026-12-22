@@ -1,0 +1,63 @@
+/* Solo la portada.
+   ---- Posición y tamaño de las constelaciones (retocar aquí) ---- */
+.escena {
+  --disco: clamp(10rem, min(28vw, 44svh), 22rem);  /* tamaño de cada constelación */
+  --subida: 4svh;                                   /* cuánto bajan desde arriba */
+  --cara: clamp(12rem, 46svh, 30rem);               /* alto de la foto */
+  display: grid; align-content: center; justify-items: center; gap: .25rem clamp(.5rem, 2vw, 2rem);
+  min-height: calc(100svh - 7rem); padding: 0 var(--lateral) 3.5rem; text-align: center;
+  grid-template-columns: 1fr auto 1fr; grid-template-areas: "tl foto dv" "tl nombre dv";
+}
+.puerta[data-puerta="tl"] { grid-area: tl; }
+.puerta[data-puerta="dv"] { grid-area: dv; }
+.foto { grid-area: foto; }
+.quien { grid-area: nombre; display: grid; justify-items: center; gap: .5rem; }
+/* Móvil y pantallas estrechas: cara, nombre y las dos constelaciones debajo */
+@media (max-width: 56em) and (orientation: portrait), (max-width: 40em) {
+  .escena { --disco: min(38vw, 30svh); --subida: 1rem; --cara: clamp(10rem, 34svh, 24rem);
+    grid-template-columns: 1fr 1fr; grid-template-areas: "foto foto" "nombre nombre" "tl dv"; }
+}
+
+.pg-portada .logo { visibility: hidden; }
+.pg-portada .cabecera { background: none; }
+
+.puerta { display: grid; justify-items: center; gap: .6rem; text-decoration: none; }
+.puerta[data-puerta="tl"], .puerta[data-puerta="dv"] { align-self: start; margin-top: var(--subida); }
+.disco { display: block; width: var(--disco); aspect-ratio: 1; border-radius: 50%; }
+.disco img { width: 100%; height: 100%; mix-blend-mode: screen; border-radius: 50%; }
+.puerta b { font: 400 clamp(1.2rem, 2.4vw, 1.9rem)/1.1 var(--serif); }
+.puerta[data-puerta="tl"] { color: var(--ambar); }
+.puerta[data-puerta="dv"] { color: var(--cian); }
+.puerta[data-puerta="yo"] { grid-auto-flow: column; align-items: center; color: var(--texto); margin-top: .5rem; padding: .25rem .5rem; }
+.puerta[data-puerta="yo"] .disco { width: 1.6rem; display: grid; place-items: center; }
+.puerta[data-puerta="yo"] .disco::before { content: "✦"; }
+.puerta[data-puerta="yo"] b { font-size: 1.05rem; }
+/* Con JS, los dibujos los pinta el canvas */
+.con-atlas .disco img, .con-atlas .puerta[data-puerta="yo"] .disco::before { visibility: hidden; }
+
+.foto img { height: var(--cara); width: auto; max-width: min(80vw, 30rem); object-fit: contain; object-position: bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect; }
+.quien h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .1em .3em; }
+.quien h1 img { width: .7em; height: .7em; }
+.quien h1 i { color: var(--texto); }
+.quien p { color: var(--suave); }
+
+/* Al volar, lo que no es cielo se queda atrás */
+.escena > * { transition: opacity .7s, visibility .7s, transform 1.9s cubic-bezier(.6,0,.3,1); }
+.lejos .escena > * { opacity: 0; visibility: hidden; }
+.lejos .escena > .foto { transform: scale(1.35); }
+.lejos { overflow: hidden; }
+
+.panel { position: fixed; z-index: 30; left: 50%; bottom: 8svh; width: min(92vw, 35rem); transform: translateX(-50%); text-align: center; display: grid; gap: .6rem; justify-items: center; }
+.panel[hidden] { display: none; }
+.panel:focus { outline: none; }
+.panel h2 { font-size: clamp(2rem, 6vw, 3.2rem); color: var(--ac); }
+.panel[data-de="tl"] { --ac: var(--ambar); }
+.panel[data-de="dv"] { --ac: var(--cian); }
+.panel[data-de="yo"] { --ac: var(--texto); }
+.panel p { color: var(--suave); max-width: 38ch; }
+.panel .botones { justify-content: center; margin-top: .6rem; }
+.panel button { cursor: pointer; }

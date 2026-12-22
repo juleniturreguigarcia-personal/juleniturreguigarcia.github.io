@@ -132,3 +132,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-18 · Análisis del repo, brainstorming y decisiones (§7). Sistema de CV (4 PDF). Construidas las 5 páginas, `css/estilo.css`, `js/main.js`, fuentes propias; versionado y hook ampliados a todas las páginas; teléfono sacado del código público; sitemap con 5 URLs. Rama `web-multipagina` subida a GitHub.
 - 2026-12-22 (rediseño v2, construcción 1): cielo común (`js/cielo.js`) con fugaces, estela y botón «Activar/Quitar animación», que manda sobre el cielo, el CSS y los vídeos. Pruebas: `node --test "tests/*.test.js"`.
 - 2026-12-22 (rediseño v2, construcción 2): fuera «Monte y teclado» del pie de todas las páginas.
+- 2026-12-22 (rediseño v2, construcción 3): portada nueva (cara, nombre, constelaciones con vuelo y paneles; `js/portada.js`, `css/portada.css`, `images/atlas/`). Probada en 320, 375, 768, 812 apaisado, 1280 y 1920. Grabados provisionales.

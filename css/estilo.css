@@ -121,12 +121,7 @@ em { font-style: italic; }
   html:not(.js) .pildora { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 1.4rem; margin-top: .6rem; }
 }
 
-/* ---------- Portada ---------- */
-.hero { padding-block: clamp(2rem, 5vw, 4rem) 0; align-items: end; }
-.hero-texto { grid-column: 1 / 8; align-self: center; padding-bottom: clamp(3rem, 6vw, 5rem); }
-.hero h1 { font-size: clamp(3.6rem, 10.5vw, 9.5rem); line-height: .88; letter-spacing: -.035em; margin-block: 1.25rem 1.75rem; }
-.hero h1 .a { color: var(--ambar); } .hero h1 .c { color: var(--cian); font-style: italic; }
-.hero p + p { margin-top: 1rem; color: var(--suave); max-width: 46ch; }
+/* ---------- Foto recortada (Sobre mí) ---------- */
 /* Foto recortada: el cuerpo se apoya en la línea de la sección; detrás, un planeta y su anillo orbital */
 .hero-foto { grid-column: 8 / 13; margin: 0; position: relative; isolation: isolate; align-self: end; }
 .hero-foto img { position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 700 / 766; object-fit: contain; object-position: bottom; }
@@ -138,24 +133,7 @@ em { font-style: italic; }
 .hero-foto::after { z-index: 0; border-color: rgba(241,237,228,.4); clip-path: inset(50% 0 0 0); }
 @media (max-width: 63.99em) {
   .hero-foto { order: -1; max-width: 32rem; width: 100%; margin-inline: auto; }
-  .hero-texto, .hero-foto { grid-column: auto; }
-  .hero-texto { padding-top: 2rem; }
 }
-
-/* Dos puertas */
-.dos-caras { display: grid; border-block: 1px solid var(--linea); }
-@media (min-width: 64em) { .dos-caras { grid-template-columns: 1fr 1fr; } .dos-caras .cara + .cara { border-left: 1px solid var(--linea); } }
-@media (max-width: 63.99em) { .dos-caras .cara + .cara { border-top: 1px solid var(--linea); } }
-.cara { position: relative; display: block; text-decoration: none; padding: clamp(2rem, 4vw, 3.5rem) var(--lateral); transition: background .3s; }
-.cara.tl { --ac: var(--ambar); } .cara.dv { --ac: var(--cian); }
-.cara h2 { font-size: clamp(2.6rem, 5.5vw, 5rem); margin-block: .9rem 1rem; color: var(--ac); }
-.cara h2 em { color: var(--texto); }
-.cara p { color: var(--suave); max-width: 34ch; }
-.cara .flecha { position: absolute; right: var(--lateral); top: clamp(2rem, 4vw, 3.5rem); width: 3.4rem; height: auto; color: var(--ac); overflow: visible; transition: transform .3s; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--ac) 55%, transparent)); }
-.cara .flecha .rabo { stroke-dasharray: 52; transition: stroke-dashoffset .3s; }
-.cara:hover, .cara:focus-visible { background: color-mix(in srgb, var(--ac) 13%, transparent); }
-.cara:hover .flecha { transform: translateX(.6rem) rotate(18deg); }
-.cara:hover .flecha .rabo { stroke-dashoffset: -8; }
 
 /* Sumario (línea de tiempo en forma de índice de revista) */
 .sumario-cab { display: grid; gap: .6rem; margin-bottom: 2.5rem; }
@@ -302,7 +280,6 @@ html.sin-animacion .sumario li::before { transform: none; }
 .boton .ico-descarga { width: 1rem; height: 1rem; opacity: .8; margin-left: .15rem; }
 .datos b { display: flex; align-items: center; gap: .6rem; }
 .datos b .ico { width: 1.15rem; height: 1.15rem; }
-.cara .ico-cara { width: 2.4rem; height: 2.4rem; color: var(--ac); display: block; margin-bottom: .6rem; }
 
 
 /* ---------- Fotos y vídeo en arco, con un contorno desplazado ---------- */
