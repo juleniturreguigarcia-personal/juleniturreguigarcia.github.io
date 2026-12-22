@@ -477,13 +477,11 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
 /* El pie no queda debajo de la ruta ni del botón de animación */
 @media (max-width: 63.99em) { body:has(.ruta) .pie { padding-bottom: 7rem; } }
 
-/* ---------- Sobre mí: aurora detrás de la cara, con una J y una I de estrellas ---------- */
-.hero-foto .cumbre { position: absolute; z-index: -1; left: -18%; bottom: 0; width: 136%; max-width: none; height: auto; overflow: visible;
-  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent 96%), linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent 96%), linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent); mask-composite: intersect; }
+/* ---------- Sobre mí: aurora detrás de la cara, con una J, una I y la estrella del logo en estrellas ---------- */
+.hero-foto .cumbre { position: absolute; z-index: -1; left: -18%; bottom: 0; width: 136%; max-width: none; height: auto; overflow: visible; }
 /* Las luces y las estrellas se mueven; al entrar aparecen como en la portada: estrellas, línea y paisaje.
    Sin animación todo queda puesto, porque el estado de partida de cada cosa es el final. */
-.cumbre .luces { filter: blur(9px); mix-blend-mode: screen; }
+.cumbre .luces { filter: blur(12px); mix-blend-mode: screen; }
 .cumbre .aurora { animation: ondear 9s ease-in-out var(--d) infinite alternate; }
 .cumbre .trazo { fill: none; stroke: #f1ede4; stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 100; animation: trazar 1.6s .7s ease-in-out backwards; }
 .cumbre .halo { fill: #fff8ea; opacity: .12; }

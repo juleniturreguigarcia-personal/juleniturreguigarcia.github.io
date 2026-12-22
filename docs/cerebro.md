@@ -175,3 +175,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Escala en pantallas grandes reducida a la mitad (a Julen le quedaban muy grandes las secciones en 27"); más margen entre el borde del menú y las estrellas/pause.
 - 2026-12-22 · Portada: al pasar por la cara, la estrella de «Sobre mí» se agranda. Sobre mí: Julen quiere un fondo bonito (no hace falta que hable de él, puede ser simple); se le enseñan más opciones. Pendiente de elegir y de sus datos para los textos.
 - 2026-12-22 · Sobre mí: fuera el monte; detrás de la cara, aurora con una J (izquierda) y una I (derecha) de estrellas. Faltan los datos de Julen para mejorar los textos.
+- 2026-12-22 · Sobre mí (boceto 2 elegido): aurora alta desde el cuello; J arriba a la izquierda e I a la derecha, de polvo de estrellas; la estrella del logo, grande y en constelación, arriba a la derecha.
