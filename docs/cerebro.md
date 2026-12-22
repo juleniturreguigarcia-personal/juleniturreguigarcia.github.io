@@ -204,3 +204,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Botones «entrada»: resguardo más oscuro (opción A), colores por tema en «Sobre mí» (Tiempo libre se deja con un CV naranja y otro beige) y correo en una línea en móvil. Commit local, sin subir.
 - 2026-12-22 · Cian suavizado: de #3fd4e0 a #66b5be (opción B, elegida por Julen). Sustituye al valor de §4. Commit local, sin subir.
 - 2026-12-23 · Primer toque sin parón y fotos ligeras en móvil. Commit local, sin subir.
+- 2026-12-23 · Camiseta difuminada en la foto del campamento. Vídeo de la galería: hecha una prueba en `.superpowers/` (sin publicar), pendiente de que Julen decida. Commit local, sin subir.
