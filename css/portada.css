@@ -78,6 +78,7 @@
 .panel .botones { justify-content: center; margin-top: 1.2rem; }
 .panel .boton { --talon: 4.2rem; min-height: 4.2rem; padding-right: 3rem; font-size: 1.05rem; }
 
+@media (orientation: landscape) and (min-height: 43.8em) { .panel { top: 52svh; bottom: auto; } }
 /* Pantallas bajas: el panel queda sobre la constelación, necesita fondo */
 @media (max-height: 43.75em) {
   .panel { bottom: 3.5rem; padding: .9rem 1rem; border-radius: 18px; background: rgba(4,5,10,.86); }
