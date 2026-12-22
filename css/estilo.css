@@ -527,3 +527,8 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 /* Datos: la raya sobresale un poco del icono, igual por los dos lados */
 @media (min-width: 43.75em) { .datos { margin-inline: -1rem; } }
 .datos li { padding-inline: 1rem; }
+
+/* Sobre mí: saludo entre la cabecera y las fotos */
+.saludo { display: grid; justify-items: center; gap: .9rem; padding-top: clamp(1rem, 3vw, 2.5rem); text-align: center; }
+.saludo h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.saludo .lead { max-width: 46ch; }
