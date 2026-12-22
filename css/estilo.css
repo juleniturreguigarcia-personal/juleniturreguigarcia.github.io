@@ -397,7 +397,8 @@ main { overflow-x: clip; }
 
 /* ---------- Sobre mí: cumbre de noche detrás de la cara ---------- */
 .hero-foto .cumbre { position: absolute; z-index: -1; left: -10%; bottom: 0; width: 120%; height: auto; overflow: visible;
-  -webkit-mask-image: linear-gradient(#000 70%, transparent 96%); mask-image: linear-gradient(#000 70%, transparent 96%); }
+  -webkit-mask-image: linear-gradient(#000 70%, transparent 96%), linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(#000 70%, transparent 96%), linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent); mask-composite: intersect; }
 .cumbre .lejos-m { fill: #1a1f2e; } .cumbre .cerca-m { fill: #0d101a; }
 .cumbre .cresta { fill: none; stroke: rgba(241,237,228,.45); stroke-width: 2; }
 .cumbre .sendero { fill: none; stroke: var(--ambar); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 16; animation: andar 1.4s linear infinite; }
