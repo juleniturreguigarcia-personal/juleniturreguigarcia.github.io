@@ -18,8 +18,8 @@
     grid-template-columns: 1fr 1fr; grid-template-areas: "foto foto" "nombre nombre" "tl dv"; }
 }
 
-.pg-portada .logo { visibility: hidden; }
 .pg-portada .cabecera { background: none; }
+.pg-portada .cabecera .contenedor { display: flex; justify-content: center; }
 
 .puerta { display: grid; justify-items: center; gap: .6rem; text-decoration: none; }
 .puerta[data-puerta="tl"], .puerta[data-puerta="dv"] { align-self: start; margin-top: var(--subida); }
@@ -29,9 +29,9 @@
 .puerta[data-puerta="tl"] { color: var(--ambar); }
 .puerta[data-puerta="dv"] { color: var(--cian); }
 .puerta[data-puerta="yo"] { grid-auto-flow: column; align-items: center; color: var(--texto); margin-top: .5rem; padding: .25rem .5rem; }
-.puerta[data-puerta="yo"] .disco { width: 1.6rem; display: grid; place-items: center; }
-.puerta[data-puerta="yo"] .disco::before { content: "✦"; }
-.puerta[data-puerta="yo"] b { font-size: 1.05rem; }
+.puerta[data-puerta="yo"] .disco { width: 2rem; display: grid; place-items: center; }
+.puerta[data-puerta="yo"] .disco::before { content: "✦"; font-size: 1.4rem; }
+.puerta[data-puerta="yo"] b { font-size: 1.45rem; }
 /* Con JS, los dibujos los pinta el canvas */
 .con-atlas .disco img, .con-atlas .puerta[data-puerta="yo"] .disco::before { visibility: hidden; }
 
@@ -40,7 +40,12 @@
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
   mask-composite: intersect; }
-.quien h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .1em .3em; }
+/* El logo, en el eje de la foto: las dos palabras se reparten lo que queda a cada lado */
+.quien h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: .3em; }
+.quien h1 span { justify-self: end; }
+.quien h1 i { justify-self: start; }
+/* En pantallas estrechas la letra se ajusta al ancho para que «Iturregui» no se parta */
+@media (max-width: 30em) { .quien h1 { font-size: min(8.4vw, 2.4rem); } }
 .quien h1 img { width: .7em; height: .7em; }
 .quien h1 i { color: var(--texto); }
 .quien p { color: var(--suave); }

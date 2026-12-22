@@ -144,3 +144,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 (rediseño v2): en Sobre mí, el fondo de la cara pasa a ser un monte con aurora y constelación, animado como la portada; el título es una invitación («Soy Julen, conóceme.») y ya no describe aficiones.
 - 2026-12-22 (rediseño v2): fuera las insignias redondeadas: en Sobre mí, tres fotos como recuerdos en lugar de los iconos; en Tiempo libre, los títulos forman una constelación. Las fotos en arco se mantienen (pendiente elegir marco).
 - 2026-12-22 (rediseño v2): las fotos en arco de Tiempo libre pasan a tener un filo suave como el de la aurora (opción A), en naranja degradado.
+- 2026-12-22 · Ronda por lista de Julen, portada: fuera logo y menú (solo idiomas, centrados), logo del nombre en el eje de la foto, «Sobre mí» más grande y acercamiento a las constelaciones también con la animación desactivada. Pendiente elegir idiomas, reparto del nombre y botones (prototipos).

@@ -181,7 +181,6 @@
   function alPulsar(e, id) {
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // abrir en otra pestaña
     if (viaje || abierto) { e.preventDefault(); return; }
-    if (!Cielo.animacion()) return; // sin animación se entra directo
     e.preventDefault();
     origen = puertas[id].a;
     volar(id);
