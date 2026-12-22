@@ -532,3 +532,9 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 .saludo { display: grid; justify-items: center; gap: .9rem; padding-top: clamp(1rem, 3vw, 2.5rem); text-align: center; }
 .saludo h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
 .saludo .lead { max-width: 46ch; }
+
+/* Nombre de la cabecera: el mismo formato que en la portada. --n es el tamaño del nombre; «JULEN», al 70 % y espaciado */
+.logo { --n: clamp(1.6rem, 3vw, 3.4rem); font-size: calc(var(--n) * .7); line-height: 1; text-transform: uppercase; letter-spacing: .5em; gap: .43em; }
+.logo-ico { width: 1em; height: 1em; margin-left: -.5em; }
+.logo i { font-size: 1.4286em; text-transform: none; letter-spacing: -.02em; color: var(--texto); }
+@media (max-width: 63.99em) { .logo { --n: min(6.6vw, 2.4rem); } }

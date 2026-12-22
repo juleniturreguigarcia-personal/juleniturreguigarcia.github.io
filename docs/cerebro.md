@@ -179,3 +179,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Sobre mí: polvo de estrellas por toda la aurora y estrella del logo hecha de estrellas sueltas, sin líneas.
 - 2026-12-22 · Sobre mí: las rayas de los datos ya no van de lado a lado; sobresalen un poco del icono, simétricas.
 - 2026-12-22 · Sobre mí: saludo «Encantado de conocerte» (persona animada, ganas de trabajar, estudiar y aprender; guiño a empresas) entre la cabecera y las fotos. Pendiente de su visto bueno y de revisar el euskera.
+- 2026-12-22 · El nombre de la cabecera, con el formato de la portada («JULEN» espaciado, «Iturregui» en cursiva blanca); el tamaño se ajusta para no chocar con el menú. «Proyectos»: se preparan bocetos con pantallas de escritorio.
