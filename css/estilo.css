@@ -455,14 +455,14 @@ body:not(.pg-portada) .idiomas [data-l="eu"]::before { background-image: url(../
 body:not(.pg-portada) .idiomas [aria-current]::before { filter: drop-shadow(0 0 6px var(--ambar)) drop-shadow(0 0 1px #fff); }
 body:not(.pg-portada) .idiomas a:hover::before { transform: scale(1.15); }
 .idiomas { white-space: nowrap; }
-.pildora .idiomas { position: relative; z-index: 1; align-self: center; margin-left: .6rem; }
+.pildora .idiomas { position: relative; z-index: 1; align-self: center; margin-right: .6rem; }
 body:not(.pg-portada) .pildora .idiomas { gap: .1rem; }
 body:not(.pg-portada) .pildora .idiomas > * { width: 2rem; height: 2rem; }
 body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7rem; }
 /* Ordenador estrecho: enlaces más juntos para que quepan las estrellas */
 @media (min-width: 64em) and (max-width: 72em) { .cabecera .pildora > a { padding-inline: .7rem; font-size: .75rem; } }
 @media (max-width: 63.99em) {
-  .js .pildora .idiomas { grid-column: 1 / -1; justify-content: center; margin: .5rem 0 0; }
+  .js .pildora .idiomas { grid-column: 1 / -1; justify-content: center; margin: 0 0 .5rem; }
   body:not(.pg-portada) .pildora .idiomas { gap: 1rem; }
   body:not(.pg-portada) .pildora .idiomas > * { width: 3rem; height: 3rem; }
   body:not(.pg-portada) .pildora .idiomas > *::before { width: 2.4rem; height: 2.4rem; }
@@ -493,3 +493,18 @@ body:not(.pg-portada) .pildora .idiomas > *::before { width: 1.7rem; height: 1.7
 @keyframes trazar { from { stroke-dashoffset: 100; } }
 @keyframes asomar { from { opacity: 0; } }
 @keyframes titila { 50% { opacity: .4; } }
+
+/* ---------- Botones: si se apilan, mismo ancho y alineados ---------- */
+@media (min-width: 64em) {
+  .cab-pag > .botones { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); max-width: 31rem; }
+  .pg-dv .cab-pag > .botones { grid-template-columns: 1fr 1fr; max-width: 24rem; }
+  .pg-dv .cab-pag > .botones > [aria-disabled] { grid-column: 1 / -1; justify-content: center; }
+}
+/* Móvil: centrados; GitHub y LinkedIn comparten fila y los demás ocupan el ancho de los dos */
+@media (max-width: 63.99em) {
+  main :not(.panel) > .botones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; max-width: 23rem; margin-inline: auto; }
+  main :not(.panel) > .botones > * { grid-column: 1 / -1; justify-content: center; text-align: center; }
+  main :not(.panel) > .botones > :is([href*="//github.com"], [href*="linkedin.com"]) { grid-column: auto; --talon: 2.8rem; padding-inline: calc(var(--talon) + .4rem) .4rem; gap: .4rem; letter-spacing: .06em; }
+  .cta, #tecnologias .bloque-cab { text-align: center; justify-items: center; }
+  .cta h2 { margin-inline: auto; }
+}
