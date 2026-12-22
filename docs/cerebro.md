@@ -146,3 +146,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 (rediseño v2): las fotos en arco de Tiempo libre pasan a tener un filo suave como el de la aurora (opción A), en naranja degradado.
 - 2026-12-22 · Ronda por lista de Julen, portada: fuera logo y menú (solo idiomas, centrados), logo del nombre en el eje de la foto, «Sobre mí» más grande y acercamiento a las constelaciones también con la animación desactivada. Pendiente elegir idiomas, reparto del nombre y botones (prototipos).
 - 2026-12-22 · Elegidos por Julen: nombre con «JULEN» espaciado (mismo ancho que «Iturregui») y botones «entrada de campamento» en toda la web. Pendiente: idiomas (quiere estrellas algo más grandes con banderas; se le enseña antes).
+- 2026-12-22 · Idiomas de la portada: estrella con bandera (`images/idiomas/`) y nombre completo; la activa brilla. Las subpáginas siguen con ES/EN/EU (preguntar a Julen).

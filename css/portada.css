@@ -5,7 +5,7 @@
   --subida: 4svh;                                   /* cuánto bajan desde arriba */
   --cara: clamp(12rem, 46svh, 30rem);               /* alto de la foto */
   display: grid; align-content: center; justify-items: center; gap: .25rem clamp(.5rem, 2vw, 2rem);
-  min-height: calc(100svh - 7rem); padding: 0 var(--lateral) 3.5rem; text-align: center;
+  min-height: calc(100svh - 9.5rem); padding: 0 var(--lateral) 3.5rem; text-align: center;
   grid-template-columns: 1fr auto 1fr; grid-template-areas: "tl foto dv" "tl nombre dv";
 }
 .puerta[data-puerta="tl"] { grid-area: tl; }
@@ -20,6 +20,14 @@
 
 .pg-portada .cabecera { background: none; }
 .pg-portada .cabecera .contenedor { display: flex; justify-content: center; }
+/* Idiomas: estrella con bandera y nombre debajo; brilla la del idioma activo */
+.pg-portada .idiomas { gap: clamp(1rem, 6vw, 2.5rem); font: 400 1rem/1 var(--serif); letter-spacing: 0; }
+.pg-portada .idiomas > * { display: grid; justify-items: center; gap: .4rem; padding: .25rem; border: 0; }
+.pg-portada .idiomas > *::before { content: ""; width: 3.2rem; height: 3.2rem; background: center / contain no-repeat; }
+.pg-portada .idiomas [data-l="es"]::before { background-image: url(../images/idiomas/es.svg); }
+.pg-portada .idiomas [data-l="en"]::before { background-image: url(../images/idiomas/en.svg); }
+.pg-portada .idiomas [data-l="eu"]::before { background-image: url(../images/idiomas/eu.svg); }
+.pg-portada .idiomas [aria-current]::before { filter: drop-shadow(0 0 7px var(--ambar)) drop-shadow(0 0 1px #fff); }
 
 .puerta { display: grid; justify-items: center; gap: .6rem; text-decoration: none; }
 .puerta[data-puerta="tl"], .puerta[data-puerta="dv"] { align-self: start; margin-top: var(--subida); }
