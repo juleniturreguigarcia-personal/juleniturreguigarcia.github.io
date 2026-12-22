@@ -19,12 +19,12 @@ test('portada: Sobre mí se abre directa; las paradas solo presentan, entran o v
   assert.doesNotMatch(leer('js/portada.js'), /alPulsar\(e, 'yo'\)/);
 });
 
-test('Sobre mí: monte con aurora y constelación detrás de la cara, con una invitación', () => {
+test('Sobre mí: aurora con una J y una I de estrellas detrás de la cara, con una invitación', () => {
   for (const l of ['', 'en/', 'eu/']) {
     const html = leer(l + 'sobre-mi/index.html');
     const svg = html.match(/<svg class="cumbre"[\s\S]*?<\/svg>/)[0];
-    for (const capa of ['aurora', 'monte', 'constelacion']) assert.match(svg, new RegExp(`class="${capa}`), l + capa);
-    assert.doesNotMatch(svg, /corredor|bandera|sendero/, l);
+    for (const capa of ['aurora', 'constelacion']) assert.match(svg, new RegExp(`class="${capa}`), l + capa);
+    assert.doesNotMatch(svg, /corredor|bandera|sendero|class="monte/, l);
     assert.doesNotMatch(html, /class="anillo"|class="lead">Me gusta el monte/, l);
   }
   assert.match(leer('sobre-mi/index.html'), /<h1>Soy <em>Julen,<\/em> conóceme\.<\/h1>/);
