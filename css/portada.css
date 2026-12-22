@@ -66,7 +66,8 @@
 .escena > * { transition: opacity .7s, visibility .7s, transform 1.9s cubic-bezier(.6,0,.3,1); }
 .lejos .escena > * { opacity: 0; visibility: hidden; }
 .lejos .escena > .foto { transform: scale(1.35); }
-.lejos { overflow: hidden; }
+.lejos { overflow: hidden; cursor: pointer; } /* el cursor también hace que Safari avise del toque en el cielo */
+.lejos .panel { cursor: auto; }
 
 .panel { position: fixed; z-index: 30; left: 50%; bottom: 15svh; width: min(92vw, 35rem); transform: translateX(-50%); text-align: center; display: grid; gap: .6rem; justify-items: center; }
 .panel[hidden] { display: none; }
@@ -90,4 +91,12 @@
   .panel p { font-size: .8rem; line-height: 1.4; max-width: 48ch; }
   .panel .botones { margin-top: .25rem; gap: .5rem; }
   .panel .boton { --talon: 3.4rem; padding-block: .55rem; min-height: 0; font-size: .85rem; }
+}
+/* Móvil muy pequeño: panel más compacto para que no tape el dibujo */
+@media (max-width: 22.5em) and (max-height: 40em) {
+  .panel { bottom: 3rem; gap: .35rem; padding-block: .6rem; }
+  .panel h2 { font-size: 1.6rem; }
+  .panel p { font-size: .8rem; line-height: 1.4; }
+  .panel .botones { margin-top: .35rem; }
+  .panel .boton { min-height: 2.9rem; padding-block: .5rem; }
 }
