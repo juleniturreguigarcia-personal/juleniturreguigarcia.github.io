@@ -14,11 +14,11 @@ function comprobarMedios(html) {
   for (const [v] of html.matchAll(/<video[^>]*>/g)) assert.match(v, / aria-label="/, v);
 }
 
-test('ruta: se marca la última sección que ha pasado el límite', () => {
-  const { actual } = require('../js/ruta.js');
-  assert.strictEqual(actual([0, 800, 1600], 300, false), 0);
-  assert.strictEqual(actual([-800, 100, 900], 300, false), 1);
-  assert.strictEqual(actual([-900, -100, 500], 300, true), 2); // al final de la página
+test('ruta: la línea se rellena al bajar y la estrella se ilumina al llegar', () => {
+  const { avance, puntos } = require('../js/ruta.js');
+  assert.deepStrictEqual(avance([0, 500, 1000], 0), { actual: 0, lleno: [1, 0, 0] });
+  assert.deepStrictEqual(avance([0, 500, 1000], 750), { actual: 1, lleno: [1, 1, 0.5] });
+  assert.deepStrictEqual(puntos([0, 800, 1600], 300, 900), [0, 500, 900]); // al final se llega a la última
 });
 
 test('tiempo libre: tres cualidades con fotos y sin trayectoria', () => {

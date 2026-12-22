@@ -51,11 +51,14 @@ ol, ul { list-style: none; }
 
 /* ---------- Cielo (lo pinta js/cielo.js; sin JS queda el fondo liso) ---------- */
 .cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-/* Poner o quitar la animación: dentro del menú y más pequeño que los enlaces. En ordenador, solo el icono */
-.pildora .boton-anim { position: relative; z-index: 1; flex: none; align-self: center; display: flex; justify-content: center; align-items: center; width: 2rem; height: 2rem; margin-inline: .5rem .35rem; padding: 0; border: 1px solid var(--linea); border-radius: 999px; background: none; color: var(--suave); font-size: 0; cursor: pointer; }
-.pildora .boton-anim::before { content: ""; width: .55rem; height: .7rem; border-inline: 3px solid; box-sizing: border-box; }
-html.sin-animacion .pildora .boton-anim::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.pildora .boton-anim:hover, .pildora .boton-anim:focus-visible { color: var(--texto); border-color: var(--texto); }
+/* Poner o quitar la animación: círculo pequeño dentro del menú (en la portada, en la esquina) */
+.boton-anim { flex: none; display: flex; justify-content: center; align-items: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--linea); border-radius: 999px; background: none; color: var(--suave); font-size: 0; cursor: pointer; }
+.boton-anim::before { content: ""; width: .55rem; height: .7rem; border-inline: 3px solid; box-sizing: border-box; }
+html.sin-animacion .boton-anim::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.boton-anim:hover, .boton-anim:focus-visible { color: var(--texto); border-color: var(--texto); }
+.pildora .boton-anim { position: relative; z-index: 1; align-self: center; margin-inline: .5rem .35rem; }
+body > .boton-anim { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; background: rgba(4, 5, 10, .78); }
+@media (max-width: 26em) { body > .boton-anim { right: .3rem; bottom: .3rem; width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 63.99em) {
   .js .pildora .boton-anim { grid-column: 1 / -1; justify-self: center; display: flex; gap: .6rem; width: auto; height: auto; margin: .5rem 0 0; padding: .7rem 1.1rem; font: 500 .75rem/1 var(--sans); letter-spacing: .06em; }
 }
@@ -345,7 +348,7 @@ html.sin-animacion .sumario li::before { transform: none; }
 .ruta { position: fixed; z-index: 40; left: .5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
 .ruta a { position: relative; display: grid; place-items: center; width: 2rem; height: 2.6rem; text-decoration: none; color: var(--suave); }
 .ruta a::before { content: "✧"; }
-.ruta a + a::after { content: ""; position: absolute; left: 50%; top: -.55rem; height: 1.1rem; width: 1px; background: var(--linea); }
+.ruta a + a::after { content: ""; position: absolute; left: calc(50% - 1px); top: -.65rem; height: 1.3rem; width: 2px; background: linear-gradient(to bottom, var(--ac) calc(var(--lleno, 0) * 100%), var(--linea) 0); }
 .ruta a[aria-current] { color: var(--ac); }
 .ruta a[aria-current]::before { content: "✦"; font-size: 1.35rem; text-shadow: 0 0 10px currentColor; }
 .ruta span { position: absolute; left: 2.1rem; white-space: nowrap; padding: .3rem .6rem; background: var(--fondo); border: 1px solid var(--linea); border-radius: 999px; font: 500 .72rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: 0; pointer-events: none; }
@@ -353,7 +356,7 @@ html.sin-animacion .sumario li::before { transform: none; }
 @media (max-width: 63.99em) {
   .ruta { left: 50%; top: auto; bottom: .6rem; transform: translateX(-50%); flex-direction: row; background: rgba(4,5,10,.85); border: 1px solid var(--linea); border-radius: 999px; padding-inline: .4rem; }
   .ruta a { height: 2.2rem; }
-  .ruta a + a::after, .ruta span { display: none; }
+  .ruta a + a::after { left: -.55rem; top: calc(50% - 1px); width: 1.1rem; height: 2px; background: linear-gradient(to right, var(--ac) calc(var(--lleno, 0) * 100%), var(--linea) 0); }
   .ruta span { display: block; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 1; padding: 0; border: 0; }
 }
 

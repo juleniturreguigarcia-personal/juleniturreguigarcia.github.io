@@ -141,9 +141,8 @@
     // Al volver con «atrás», la elección puede haber cambiado en otra página
     window.addEventListener('pageshow', function (e) { if (e.persisted) window.dispatchEvent(new Event('animacion')); });
     rotular();
-    // Vive dentro del menú. La portada no tiene menú: allí solo se aplica la elección
-    var menu = document.getElementById('menu');
-    if (menu) menu.appendChild(b);
+    // Vive dentro del menú; la portada no tiene, y allí va en la esquina
+    (document.getElementById('menu') || document.body).appendChild(b);
   }
 
   var Cielo = { azar: azar, crearEstrellas: crearEstrellas, animacion: activa, fijarAnimacion: fijarAnimacion, montar: montar };

@@ -159,3 +159,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · «Garapena» pasa a «Webgintza» como nombre de la sección en euskera (el título oficial no cambia). El enlace de portada dice solo «Sobre mí» / «About me» / «Nor naiz».
 - 2026-12-22 · Portada: EN · ES · EU (ES en el centro), subrayado blanco. Desarrollo: `julen.config` dentro del portátil montado en CSS (estrellas y código que se escribe), en los tres idiomas. Regla del enlace de prueba en `CLAUDE.md`.
 - 2026-12-22 · El botón de animación ya no flota: va dentro del menú (icono pequeño en ordenador, texto en móvil). La portada, que no tiene menú, no lo lleva y aplica la elección guardada.
+- 2026-12-22 · La ruta de estrellas tiene una línea que se rellena al bajar (js/ruta.js). El botón de animación vuelve a la portada, como círculo pequeño abajo a la derecha (cambia lo anterior).
