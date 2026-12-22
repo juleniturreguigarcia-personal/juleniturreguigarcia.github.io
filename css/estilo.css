@@ -249,8 +249,6 @@ em { font-style: italic; }
 .pie-firma::before, .pie-firma::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
 .ico-destello { --i: var(--destello); }
 .pie-firma .ico { width: 1.6rem; height: 1.6rem; background: linear-gradient(135deg, var(--ambar), var(--cian)); filter: drop-shadow(0 0 8px rgba(240,166,74,.45)); }
-.pie-lema { font: 400 clamp(1.3rem, 2vw, 1.7rem)/1 var(--serif); letter-spacing: -.02em; color: var(--texto); text-align: center; }
-.pie-lema .a { color: var(--ambar); } .pie-lema .c { color: var(--cian); }
 .pie-linea { width: 100%; display: grid; gap: 1rem; align-items: center; justify-items: center; padding-top: .4rem; }
 @media (min-width: 48em) { .pie-linea { grid-template-columns: 1fr auto 1fr; } .pie-linea > :first-child { justify-self: start; } .pie-linea > :last-child { justify-self: end; } }
 .pie-iconos { display: flex; gap: .6rem; }
