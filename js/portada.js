@@ -54,6 +54,8 @@
     if (puertas[id].grabado) puertas[id].grabado.addEventListener('load', repintar);
     ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(function (e) { a.addEventListener(e, repintar); });
   });
+  var cara = document.querySelector('.foto'); // la cara también lleva a «Sobre mí»: enciende su estrella
+  ['pointerenter', 'pointerleave'].forEach(function (e) { cara.addEventListener(e, repintar); });
   document.querySelectorAll('.panel').forEach(function (s) { paneles[s.dataset.de] = s; });
 
   function medidas(id) {
@@ -170,13 +172,13 @@
       var p = puertas[id], m = medidas(id), z = v.cam.z;
       var ox = v.w / 2 + (m.x - v.w / 2 - v.cam.x) * z - v.raton.x * 14;
       var oy = v.h / 2 + (m.y - v.h / 2 - v.cam.y) * z - v.raton.y * 14;
-      var activo = abierto === id || p.a.matches(':hover, :focus-visible') ? 1 : 0;
+      var activo = abierto === id || p.a.matches(':hover, :focus-visible') || (id === 'yo' && cara.matches(':hover')) ? 1 : 0;
       p.brillo = v.ahora ? p.brillo + (activo - p.brillo) * 0.06 : activo;
       // mientras estás en una, las demás se apagan para no estorbar al panel
       var ve = abierto && abierto !== id ? 0 : 1;
       p.presencia = v.ahora ? p.presencia + (ve - p.presencia) * 0.05 : ve;
       var q = p.presencia, R = m.radio * z, e = R / 76, raiz = Math.sqrt(z);
-      if (!p.trazos.length) { estrella(g, ox, oy, (2 + p.brillo) * raiz, p.color, q * (0.8 + 0.2 * p.brillo)); return; }
+      if (!p.trazos.length) { estrella(g, ox, oy, (2 + 2.2 * p.brillo) * raiz, p.color, q * (0.8 + 0.2 * p.brillo)); return; }
 
       // detrás: la ilustración y lo que se mueve dentro de ella
       var alfa = q * f.imagen * (0.82 + 0.18 * p.brillo);
