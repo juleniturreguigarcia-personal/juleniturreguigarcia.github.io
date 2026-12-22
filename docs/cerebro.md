@@ -163,4 +163,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · «Entrar» mete la cámara dentro del portátil o del monte con ráfaga de estrellas (js/portada.js dentro(), js/cielo.js rafaga()) y la página llega desde la misma ráfaga. Sin animación, enlace normal.
 - 2026-12-22 · Portada: halo de faceta al pasar el ratón (la cara y «Sobre mí» iluminan solo «Sobre mí»); panel del acercamiento con letra y botón más grandes y título más arriba.
 - 2026-12-22 · Al «Entrar», el selector de idioma se desvanece; el código del portátil se escribe letra a letra con cursor (js/main.js); las estrellas recorridas de la ruta se quedan encendidas. Prompt para retomar actualizado.
-- 2026-12-22 · «Trabajo con IA»: centrado en móvil, flechas grandes en ordenador (≥992 px) y pasos en columna por debajo (en tablet se partían y quedaba una flecha suelta).
+- 2026-12-22 · «Trabajo con IA»: centrado en móvil, flechas grandes en ordenador (≥992 px) y sección centrada y pasos en columna por debajo (en tablet se partían y quedaba una flecha suelta).
