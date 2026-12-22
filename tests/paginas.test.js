@@ -29,3 +29,10 @@ test('el menú ya no enlaza a Contacto y la dirección antigua redirige', () => 
 test('ningún teléfono en ninguna página', () => {
   for (const p of PAGINAS) assert.doesNotMatch(leer(p), /(\+34)?[ .]?[6-9]\d{2}([ .]?\d{3}){2}/, p);
 });
+
+test('buscadores: nada de fechas futuras, JSON-LD válido y sitemap al día', () => {
+  for (const p of PAGINAS) assert.doesNotMatch(leer(p), /2028|2027|[Tt]rayectoria/, p);
+  const ld = leer('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => JSON.parse(ld));
+  assert.doesNotMatch(leer('sitemap.xml'), /contacto\//);
+});

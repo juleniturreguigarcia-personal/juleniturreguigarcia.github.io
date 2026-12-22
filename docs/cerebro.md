@@ -136,3 +136,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 (rediseño v2, construcción 4): Tiempo libre con ruta de estrellas (`js/ruta.js`), tres cualidades con fotos, títulos como insignias; sin trayectoria.
 - 2026-12-22 (rediseño v2, construcción 5): Desarrollo nuevo (cualidades, logos en `images/tec/`, IA, proyectos Recyclon y esta web); sin fechas.
 - 2026-12-22 (rediseño v2, construcción 6): Sobre mí y contacto en una sola página, con «Copiar correo»; `/contacto/` redirige; menú de cuatro.
+- 2026-12-22 (rediseño v2, construcción 7): metadatos sin fechas futuras y sitemap sin `/contacto/`.
