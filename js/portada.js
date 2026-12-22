@@ -58,8 +58,7 @@
     if (viaje) {
       var t = avance(performance.now() - viaje.t0, viaje.dur, Cielo.animacion()), k = suave(t), a = viaje.a, b = meta(abierto);
       cam.x = a.x + (b.x - a.x) * k; cam.y = a.y + (b.y - a.y) * k;
-      // de una constelación a otra: alejarse a mitad de camino para ver el salto
-      cam.z = Math.max(0.6, a.z + (b.z - a.z) * k - (viaje.salto ? Math.sin(Math.PI * k) * 1.2 : 0));
+      cam.z = a.z + (b.z - a.z) * k;
       if (t === 1) llegar();
     } else {
       var m = meta(abierto); cam.x = m.x; cam.y = m.y; cam.z = m.z;
@@ -68,9 +67,8 @@
   }
 
   function volar(id) {
-    var salto = !!(abierto && id);
     for (var k in paneles) paneles[k].hidden = true;
-    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), salto: salto, dur: salto ? 2600 : 1900 };
+    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), dur: 1900 };
     abierto = id;
     cuerpo.classList.add('lejos');
     repintar();
@@ -188,10 +186,8 @@
     origen = puertas[id].a;
     volar(id);
   }
-  Object.keys(puertas).forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
-  document.querySelector('a.foto').addEventListener('click', function (e) { alPulsar(e, 'yo'); });
+  ['tl', 'dv'].forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
   document.querySelectorAll('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { volar(null); }); });
-  document.querySelectorAll('[data-viajar]').forEach(function (b) { b.addEventListener('click', function () { volar(b.dataset.viajar); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto) volar(null); });
   addEventListener('scroll', repintar, { passive: true });
   addEventListener('load', repintar);

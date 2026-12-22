@@ -57,7 +57,6 @@
 .panel h2 { font-size: clamp(2rem, 6vw, 3.2rem); color: var(--ac); }
 .panel[data-de="tl"] { --ac: var(--ambar); }
 .panel[data-de="dv"] { --ac: var(--cian); }
-.panel[data-de="yo"] { --ac: var(--texto); }
 .panel p { color: var(--suave); max-width: 38ch; }
 .panel .botones { justify-content: center; margin-top: .6rem; }
 .panel button { cursor: pointer; }

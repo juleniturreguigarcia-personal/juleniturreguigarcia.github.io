@@ -10,12 +10,22 @@ test('portada: tres puertas que son enlaces de verdad y nada de lo antiguo', () 
   assert.match(html, /<canvas class="cielo" data-manual/);
 });
 
-test('portada: Sobre mí no ofrece «viajar»', () => {
-  const html = leer('index.html');
-  const panel = id => html.match(new RegExp(`<section class="panel" data-de="${id}"[\\s\\S]*?</section>`))[0];
-  assert.match(panel('tl'), /data-viajar="dv"/);
-  assert.match(panel('dv'), /data-viajar="tl"/);
-  assert.doesNotMatch(panel('yo'), /data-viajar/);
+test('portada: Sobre mí se abre directa; las paradas solo presentan, entran o vuelven', () => {
+  for (const l of ['', 'en/', 'eu/']) {
+    const html = leer(l + 'index.html');
+    assert.doesNotMatch(html, /data-viajar|data-de="yo"/, l);
+    for (const id of ['tl', 'dv']) assert.match(html, new RegExp(`data-de="${id}"`), l);
+  }
+  assert.doesNotMatch(leer('js/portada.js'), /alPulsar\(e, 'yo'\)/);
+});
+
+test('Sobre mí: cumbre de noche en lugar del planeta', () => {
+  for (const l of ['', 'en/', 'eu/']) {
+    const html = leer(l + 'sobre-mi/index.html');
+    assert.match(html, /<svg class="cumbre"[^>]*aria-hidden="true"/, l);
+    assert.doesNotMatch(html, /class="anillo"/, l);
+  }
+  assert.doesNotMatch(leer('css/estilo.css'), /\.hero-foto(\.\w+)?::(before|after)/);
 });
 
 test('destino: acerca sin pasarse y deja la puerta en la mitad de arriba', () => {
