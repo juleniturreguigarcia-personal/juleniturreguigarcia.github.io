@@ -275,10 +275,12 @@ html.sin-animacion .sumario li::before { transform: none; }
 .datos b .ico { width: 1.15rem; height: 1.15rem; }
 
 
-/* ---------- Fotos y vídeo en arco, con un contorno desplazado ---------- */
-.arco { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; }
-.arco::after { content: ""; position: absolute; inset: -.55rem; border: 1px solid var(--linea); border-radius: 999px 999px 0 0; pointer-events: none; transition: border-color .3s; }
-.arco:hover::after { border-color: var(--ac); }
+/* ---------- Fotos y vídeo en arco, con un filo de aurora ---------- */
+.arco { position: relative; isolation: isolate; margin: 0; aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; --aurora: linear-gradient(135deg, #4be3b4, #3fd4e0 50%, #8a6adf); }
+.arco::before { /* resplandor suave por detrás */ content: ""; position: absolute; z-index: -1; inset: -2px; border-radius: inherit; background: var(--aurora); filter: blur(12px); opacity: .32; transition: opacity .3s; pointer-events: none; }
+.arco::after { /* el filo: solo el borde del degradado */ content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; padding: 3px; background: var(--aurora); opacity: .85; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.arco:hover::before { opacity: .6; }
 .arco img, .arco video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%; border-radius: inherit; }
 .arco.ancho { aspect-ratio: 1 / 1; }
 @media (min-width: 43.75em) { .fotos3 { gap: 1.6rem; } }
