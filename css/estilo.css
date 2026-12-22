@@ -52,7 +52,7 @@ ol, ul { list-style: none; }
 /* ---------- Cielo (lo pinta js/cielo.js; sin JS queda el fondo liso) ---------- */
 .cielo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* Poner o quitar la animación: dentro del menú y más pequeño que los enlaces. En ordenador, solo el icono */
-.pildora .boton-anim { position: relative; z-index: 1; flex: none; align-self: center; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: .5rem .35rem; padding: 0; border: 1px solid var(--linea); border-radius: 999px; background: none; color: var(--suave); font-size: 0; cursor: pointer; }
+.pildora .boton-anim { position: relative; z-index: 1; flex: none; align-self: center; display: flex; justify-content: center; align-items: center; width: 2rem; height: 2rem; margin-inline: .5rem .35rem; padding: 0; border: 1px solid var(--linea); border-radius: 999px; background: none; color: var(--suave); font-size: 0; cursor: pointer; }
 .pildora .boton-anim::before { content: ""; width: .55rem; height: .7rem; border-inline: 3px solid; box-sizing: border-box; }
 html.sin-animacion .pildora .boton-anim::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .pildora .boton-anim:hover, .pildora .boton-anim:focus-visible { color: var(--texto); border-color: var(--texto); }
