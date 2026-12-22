@@ -7,3 +7,5 @@ Resumen: web estática multipágina (HTML/CSS/JS vanilla, sin build), estética 
 **Ilustraciones y vectores (norma de Julen):** siempre al nivel del monte y el portátil de la portada: formas rellenas con degradado y luz, constelación encima y animación. Nunca líneas vectoriales sueltas. Los diseños se eligen antes con varios prototipos en una imagen.
 
 **Idiomas:** todo cambio se hace siempre en los tres (es, `en/`, `eu/`) sin que Julen lo pida.
+
+**Web de prueba (norma de Julen):** después de ejecutar lo que pida cada prompt, actualizar la vista previa privada y terminar la respuesta SIEMPRE con su enlace: https://claude.ai/artifact/XZiP8hNw1wEvYSCg3DtP4h (funciona en ordenador y móvil desde cualquier red, con su cuenta; nunca dar solo un enlace `localhost`). Cómo se copia: ver `docs/PROMPT-RETOMAR.md`.

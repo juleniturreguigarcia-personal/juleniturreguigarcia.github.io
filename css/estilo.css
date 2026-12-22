@@ -204,12 +204,31 @@ em { font-style: italic; }
 .datos a:hover { color: var(--ac); }
 @media (min-width: 43.75em) { .datos li { grid-template-columns: 14rem 1fr; } }
 
-/* Desarrollo: bloque de código y proyectos como ventanas cuadradas */
+/* Desarrollo: proyectos como ventanas cuadradas */
 .ventana { border: 1px solid var(--linea); background: rgba(6, 9, 14, .72); }
 .ventana > .barra { display: flex; gap: 6px; padding: .7rem .9rem; border-bottom: 1px solid var(--linea); }
 .ventana > .barra i { width: 9px; height: 9px; border: 1px solid var(--ac); }
-.codigo { font: 400 .95rem/1.75 var(--mono); }
-.codigo pre { margin: 0; padding: 1.4rem 1.6rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Desarrollo: julen.config dentro del portátil de la portada */
+.cfg { --borde: rgba(63, 212, 224, .6); --lado: clamp(14px, 2.6vw, 28px); position: relative; padding-inline: var(--lado); background: radial-gradient(closest-side, rgba(63, 212, 224, .2), transparent); }
+.cfg .pantalla { padding: clamp(8px, 1.5vw, 16px); background: linear-gradient(#1d5661, #08161b); border: 1px solid var(--borde); border-radius: 10px 10px 0 0; }
+.cfg pre { background: #06141a; min-height: 100%; }
+.cfg .teclado { position: relative; height: 46px; margin-inline: calc(var(--lado) * -1); }
+.cfg .teclado::before { content: ""; position: absolute; inset: 0 0 14px; background: linear-gradient(to top, transparent 6px, #06141a 6px 22px, transparent 22px) center / 74% 100% no-repeat, linear-gradient(#1d5661, #12333b); clip-path: polygon(var(--lado) 0, calc(100% - var(--lado)) 0, 100% 100%, 0 100%); }
+.cfg .teclado::after { content: ""; position: absolute; inset: 32px 0 0; background: #0a2027; border-top: 1px solid var(--borde); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); }
+.cfg i { position: absolute; width: 20px; height: 20px; margin: -10px; background: var(--texto); -webkit-mask: var(--destello) center / contain no-repeat; mask: var(--destello) center / contain no-repeat; --destello: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -9 18 18'%3E%3Cpath d='M0-9C1-2 2-1 9 0 2 1 1 2 0 9-1 2-2 1-9 0-2-1-1-2 0-9Z'/%3E%3C/svg%3E"); }
+.cfg i:nth-of-type(1) { left: var(--lado); top: 0; --i: 0; }
+.cfg i:nth-of-type(2) { left: calc(100% - var(--lado)); top: 0; --i: 1; }
+.cfg i:nth-of-type(3) { left: calc(100% - var(--lado)); top: calc(100% - 46px); --i: 2; }
+.cfg i:nth-of-type(4) { left: 100%; top: calc(100% - 14px); --i: 3; }
+.cfg i:nth-of-type(5) { left: 0; top: calc(100% - 14px); --i: 4; }
+.cfg i:nth-of-type(6) { left: var(--lado); top: calc(100% - 46px); --i: 5; }
+.cfg.visto i { animation: cfg-luz .5s calc(.3s + var(--i) * .15s) both, cfg-brillo 3s calc(2.5s + var(--i) * .5s) infinite; }
+.cfg.visto pre { animation: cfg-codigo 2s 1.3s steps(11) both; }
+@keyframes cfg-luz { from { opacity: 0; } }
+@keyframes cfg-brillo { 50% { opacity: .4; } }
+@keyframes cfg-codigo { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.codigo { font: 400 clamp(.64rem, 3.15vw, .92rem)/1.85 var(--mono); }
+.codigo pre { margin: 0; padding: clamp(.6rem, 2vw, 1.4rem); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .codigo .c { color: var(--suave); } .codigo .k { color: var(--cian); } .codigo .s { color: var(--ambar); }
 .proys { display: grid; gap: 1.2rem; }
 @media (min-width: 56.25em) { .proys { grid-template-columns: repeat(3, 1fr); } }

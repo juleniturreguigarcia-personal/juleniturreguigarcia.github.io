@@ -26,7 +26,7 @@
 .pg-portada .cabecera .contenedor { display: flex; justify-content: center; }
 .pg-portada .idiomas { display: flex; gap: .35rem; font: 500 .8rem/1 var(--sans); letter-spacing: .1em; }
 .pg-portada .idiomas > * { padding: .5rem .5rem .4rem; border-bottom: 2px solid transparent; color: var(--suave); text-decoration: none; }
-.pg-portada .idiomas > [aria-current] { color: var(--texto); border-bottom-color: var(--ambar); }
+.pg-portada .idiomas > [aria-current] { color: var(--texto); border-bottom-color: #fff; }
 .pg-portada .idiomas a:hover, .pg-portada .idiomas a:focus-visible { color: var(--texto); border-image: linear-gradient(to right, var(--c1) 50%, var(--c2) 50%) 1; }
 .pg-portada .idiomas [hreflang="es"] { --c1: #c60b1e; --c2: #ffc400; }
 .pg-portada .idiomas [hreflang="en"] { --c1: #2a5fc0; --c2: #c8102e; }
