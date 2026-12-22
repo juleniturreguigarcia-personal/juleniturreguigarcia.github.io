@@ -34,7 +34,7 @@
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
   <link rel="preload" href="../../fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../../fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" type="text/css" href="../../css/estilo.css?v=c22537d4" />
+  <link rel="stylesheet" type="text/css" href="../../css/estilo.css?v=7f4c86ee" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -127,9 +127,19 @@
 
     <section class="contenedor seccion" id="proyectos">
       <div class="bloque-cab rev"><h2>Proiektuak</h2></div>
-      <div class="proys dos">
-        <div class="proy ventana rev"><div class="barra"><i></i><i></i><i></i></div><div class="dentro"><h3>Recyclon S.L.S.rentzako ataria</h3><p>Talde-proiektua bulegoko altzari birziklatuen enpresa batentzat: prebentzio, digitalizazio eta iraunkortasun planak dituen ataria, datu-basea eta kontsulta-programa.</p><p>Nire zatia: batez ere front-end-a; gainera Java, datu-basearen diseinua eta planak.</p><div class="stack">HTML · Java · Datu-basea</div></div></div>
-        <div class="proy ventana rev" style="--d:.1s"><div class="barra"><i></i><i></i><i></i></div><div class="dentro"><h3>webgune-hau</h3><p>Nire webgune pertsonala: diseinu propioa, txantiloirik eta liburutegirik gabe.</p><div class="stack">HTML · CSS · JS · Git</div></div></div>
+      <div class="puesto rev">
+        <div class="cielo-p" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3,85 L18,20 L50,60 L82,20 L97,85"/></svg><i style="left:3%;top:85%;--d:0.0s"></i><i style="left:18%;top:20%;--d:0.4s"></i><i style="left:50%;top:60%;--d:0.8s"></i><i style="left:82%;top:20%;--d:1.2s"></i><i style="left:97%;top:85%;--d:1.6s"></i></div>
+        <div class="monitor">
+          <div class="pestanas" role="tablist" aria-label="Proiektuak"><span aria-hidden="true"><i></i><i></i><i></i></span>
+            <button type="button" role="tab" id="pest-1" aria-controls="proy-1" aria-selected="true">Recyclon</button>
+            <button type="button" role="tab" id="pest-2" aria-controls="proy-2" aria-selected="false" tabindex="-1">webgune-hau</button>
+          </div>
+          <div class="paneles">
+            <div class="proy activo" role="tabpanel" id="proy-1" aria-labelledby="pest-1"><h3>Recyclon S.L.S.rentzako ataria</h3><p>Talde-proiektua bulegoko altzari birziklatuen enpresa batentzat: prebentzio, digitalizazio eta iraunkortasun planak dituen ataria, datu-basea eta kontsulta-programa.</p><p>Nire zatia: batez ere front-end-a; gainera Java, datu-basearen diseinua eta planak.</p><div class="stack">HTML · Java · Datu-basea</div></div>
+            <div class="proy" role="tabpanel" id="proy-2" aria-labelledby="pest-2"><h3>webgune-hau</h3><p>Nire webgune pertsonala: diseinu propioa, txantiloirik eta liburutegirik gabe.</p><div class="stack">HTML · CSS · JS · Git</div></div>
+          </div>
+        </div>
+        <div class="cuello" aria-hidden="true"></div><div class="base" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -157,6 +167,6 @@
 
   <script src="../../js/cielo.js?v=6ebedc86" defer></script>
   <script src="../../js/ruta.js?v=b59f5d9d" defer></script>
-  <script src="../../js/main.js?v=0f1a1a3b" defer></script>
+  <script src="../../js/main.js?v=673fd16d" defer></script>
 </body>
 </html>

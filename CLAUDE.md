@@ -8,4 +8,6 @@ Resumen: web estática multipágina (HTML/CSS/JS vanilla, sin build), estética 
 
 **Idiomas:** todo cambio se hace siempre en los tres (es, `en/`, `eu/`) sin que Julen lo pida.
 
+**Lista de tareas (norma de Julen):** hay una lista en `docs/cerebro.md` §9. Si contesta solo algo corto («ok», «vale», «bien hecho»), la tarea está aprobada y se pasa directamente a la siguiente, sin preguntar. No aplica mientras se esté corrigiendo algo que se le acaba de preguntar.
+
 **Web de prueba (norma de Julen):** después de ejecutar lo que pida cada prompt, actualizar la vista previa privada y terminar la respuesta SIEMPRE con su enlace: https://claude.ai/artifact/XZiP8hNw1wEvYSCg3DtP4h (funciona en ordenador y móvil desde cualquier red, con su cuenta; nunca dar solo un enlace `localhost`). Cómo se copia: ver `docs/PROMPT-RETOMAR.md`.

@@ -223,10 +223,6 @@ em { font-style: italic; }
 .datos a:hover { color: var(--ac); }
 @media (min-width: 43.75em) { .datos li { grid-template-columns: 14rem 1fr; } }
 
-/* Desarrollo: proyectos como ventanas cuadradas */
-.ventana { border: 1px solid var(--linea); background: rgba(6, 9, 14, .72); }
-.ventana > .barra { display: flex; gap: 6px; padding: .7rem .9rem; border-bottom: 1px solid var(--linea); }
-.ventana > .barra i { width: 9px; height: 9px; border: 1px solid var(--ac); }
 /* Desarrollo: julen.config dentro del portátil de la portada */
 .cfg { --borde: rgba(63, 212, 224, .6); --lado: clamp(14px, 2.6vw, 28px); position: relative; padding-inline: var(--lado); background: radial-gradient(closest-side, rgba(63, 212, 224, .2), transparent); }
 .cfg .pantalla { padding: clamp(8px, 1.5vw, 16px); background: linear-gradient(#1d5661, #08161b); border: 1px solid var(--borde); border-radius: 10px 10px 0 0; }
@@ -251,13 +247,6 @@ em { font-style: italic; }
 .codigo { font: 400 clamp(.64rem, 3.15vw, .92rem)/1.85 var(--mono); }
 .codigo pre { margin: 0; padding: clamp(.6rem, 2vw, 1.4rem); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .codigo .c { color: var(--suave); } .codigo .k { color: var(--cian); } .codigo .s { color: var(--ambar); }
-.proys { display: grid; gap: 1.2rem; }
-@media (min-width: 56.25em) { .proys { grid-template-columns: repeat(3, 1fr); } }
-.proy .dentro { padding: 1.5rem; }
-.proy h3 { font: 500 1.15rem/1.3 var(--mono); letter-spacing: 0; margin-bottom: .6rem; }
-.proy p { color: var(--suave); font-size: .98rem; }
-.proy .stack { margin-top: 1rem; font: 400 .8rem/1.5 var(--mono); color: var(--ac); }
-.proy.libre { border-style: dashed; background: transparent; opacity: .75; }
 
 /* Variantes de la foto recortada */
 .muestra { position: absolute; z-index: 2; left: 0; bottom: 1.2rem; padding: .55rem .85rem; border: 1px dashed var(--linea); background: rgba(4,5,10,.85); font: 400 .7rem/1.4 var(--mono); color: var(--suave); }
@@ -435,8 +424,6 @@ html.sin-animacion .titulos-cielo::before { height: calc(var(--fila) * 4); trans
 .pasos li + li::before { content: "→"; position: absolute; right: 100%; margin-right: .6rem; color: var(--ac); }
 @media (max-width: 61.99em) { .pasos { flex-direction: column; align-items: center; width: fit-content; gap: 1.8rem; } .pasos li + li::before { content: "↓"; right: auto; left: 50%; translate: -50%; margin: 0; top: -1.6rem; } #ia { text-align: center; } #ia .pasos, #ia .lead { margin-inline: auto; } }
 @media (min-width: 62em) { .pasos { column-gap: 3.5rem; } .pasos li + li::before { font-size: 2.2rem; line-height: 1; top: 50%; translate: 0 -55%; margin-right: 1.1rem; } }
-.proy p + p { margin-top: .6rem; }
-@media (min-width: 56.25em) { .proys.dos { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 43.74em) { .tecno + .tecno::before { display: none; } }
 
 /* ---------- Sobre mí ---------- */
@@ -538,3 +525,32 @@ html { font-size: clamp(100%, calc(100% + (100vw - 90rem) * .003), 125%); }
 .logo-ico { width: 1em; height: 1em; margin-left: -.5em; }
 .logo i { font-size: 1.4286em; text-transform: none; letter-spacing: -.02em; color: var(--texto); }
 @media (max-width: 63.99em) { .logo { --n: min(6.6vw, 2.4rem); } }
+
+/* ---------- Desarrollo: proyectos en un monitor con pestañas, con constelación encima ---------- */
+.puesto { max-width: 54rem; margin-inline: auto; }
+.cielo-p { position: relative; height: 3.4rem; margin-bottom: .4rem; }
+.cielo-p svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.cielo-p path { fill: none; stroke: #f1ede4; stroke-width: 1; opacity: .3; vector-effect: non-scaling-stroke; }
+.cielo-p i { position: absolute; width: 1rem; height: 1rem; translate: -50% -50%; background: #fff8ea; animation: titila 3s ease-in-out var(--d) infinite;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.monitor { border: .55rem solid #1d5560; border-radius: 1rem; overflow: hidden; background: linear-gradient(#0a1a22, #05090f);
+  box-shadow: 0 0 2.6rem rgba(63,212,224,.28), inset 0 0 2rem rgba(63,212,224,.08); }
+.pestanas { display: flex; align-items: flex-end; gap: .3rem; padding: .6rem .7rem 0; background: #111b26; border-bottom: 1px solid #2c4650; }
+.pestanas span { display: flex; align-self: center; gap: .35rem; margin-right: .5rem; }
+.pestanas i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cian); opacity: .6; }
+.pestanas button { padding: .65rem 1.1rem; border: 1px solid transparent; border-bottom: 0; border-radius: .6rem .6rem 0 0; background: none; color: var(--suave); font: 400 .85rem/1 var(--mono); cursor: pointer; }
+.pestanas button:hover { color: var(--texto); }
+.pestanas button[aria-selected="true"] { border-color: #2c4650; background: #0a1a22; color: var(--cian); }
+.pestanas button:focus-visible { outline-offset: -3px; }
+/* Los dos proyectos ocupan la misma celda: al cambiar de pestaña el monitor no salta de alto */
+.paneles { display: grid; }
+.proy { grid-area: 1 / 1; padding: clamp(1.2rem, 3vw, 2.6rem); }
+.js .proy { visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+.js .proy.activo { visibility: visible; opacity: 1; }
+html:not(.js) .proy { grid-area: auto; }
+.proy h3 { margin-bottom: 1rem; }
+.proy p { color: var(--suave); max-width: 52ch; }
+.proy p + p { margin-top: .6rem; }
+.proy .stack { margin-top: 1.4rem; font: 400 .85rem/1.5 var(--mono); color: var(--cian); }
+.cuello { width: 3.2rem; height: 2.2rem; margin-inline: auto; background: linear-gradient(#1d5560, #0c2a31); }
+.base { width: 11rem; height: .7rem; margin-inline: auto; border-radius: .5rem .5rem 2px 2px; background: linear-gradient(#236a77, #0c2a31); }

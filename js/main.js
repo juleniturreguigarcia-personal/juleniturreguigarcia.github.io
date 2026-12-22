@@ -106,6 +106,23 @@
     });
   }
 
+  // Proyectos: pestañas del monitor (clic o flechas)
+  var pestanas = [].slice.call(document.querySelectorAll('.pestanas [role="tab"]'));
+  var elegir = function (n) {
+    pestanas.forEach(function (p, k) {
+      p.setAttribute('aria-selected', k === n); p.tabIndex = k === n ? 0 : -1;
+      document.getElementById(p.getAttribute('aria-controls')).classList.toggle('activo', k === n);
+    });
+  };
+  pestanas.forEach(function (p, k) {
+    p.addEventListener('click', function () { elegir(k); });
+    p.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var n = (k + (e.key === 'ArrowRight' ? 1 : pestanas.length - 1)) % pestanas.length;
+      elegir(n); pestanas[n].focus();
+    });
+  });
+
   // 3) Menú de móvil (pantalla completa)
   var boton = document.querySelector('.menu-boton');
   if (boton) {
