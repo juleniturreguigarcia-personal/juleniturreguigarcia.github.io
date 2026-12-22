@@ -8,6 +8,9 @@
   min-height: 100svh; padding: 0 var(--lateral) 3.5rem; text-align: center;
   grid-template-columns: 1fr auto 1fr; grid-template-areas: "tl foto dv" "tl nombre dv";
 }
+/* Apaisado estrecho: constelaciones más pequeñas para que no se salgan por los lados */
+@media (orientation: landscape) and (max-width: 70em) { .escena { --disco: min(26vw, 44svh); } }
+@media (orientation: landscape) and (max-width: 62em) { .escena { --disco: min(21vw, 44svh); } }
 .puerta[data-puerta="tl"] { grid-area: tl; }
 .puerta[data-puerta="dv"] { grid-area: dv; }
 .foto { grid-area: foto; }

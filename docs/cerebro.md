@@ -149,3 +149,4 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 - 2026-12-22 · Idiomas de la portada: estrella con bandera (`images/idiomas/`) y nombre completo; la activa brilla. Las subpáginas siguen con ES/EN/EU (preguntar a Julen).
 - 2026-12-22 · La portada se queda sin selector de idioma (a Julen no le gustaba ahí); las estrellas con bandera van en la cabecera de las demás páginas. El nombre de portada ya no se puede partir (`nowrap`).
 - 2026-12-22 · Euskera: «Nor naiz (eta kontaktua)» en lugar de «Niri buruz». El código del portátil de la portada ya no se borra: al llenarse sube como un scroll.
+- 2026-12-22 · Código del portátil a menos de la mitad de velocidad. La portada ya no se sale por los lados en pantallas apaisadas estrechas (constelaciones más pequeñas).

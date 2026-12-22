@@ -119,7 +119,7 @@
   /* La pantalla escribe sin fin: al llenarse, el texto sube como al hacer scroll. Sin animación (ms = 0), llena y quieta */
   function codigo(g, ms, alfa) {
     var total = LINEAS.reduce(function (s, l) { return s + l[2]; }, 0);
-    var escrito = ms ? ms * total / 3600 : total - 0.01, n = Math.floor(escrito / total) * LINEAS.length, resto = escrito % total;
+    var escrito = ms ? ms * total / 9000 : total - 0.01, n = Math.floor(escrito / total) * LINEAS.length, resto = escrito % total;
     while (resto >= LINEAS[n % LINEAS.length][2]) resto -= LINEAS[n++ % LINEAS.length][2];
     var sube = n < LINEAS.length ? 0 : n - LINEAS.length + suave(Math.min(1, resto / 10));
     g.save(); g.beginPath(); g.rect(42, 49, 76, 45); g.clip(); g.globalAlpha = alfa * 0.6;
