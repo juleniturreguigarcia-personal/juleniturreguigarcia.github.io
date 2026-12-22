@@ -70,21 +70,4 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
     pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(e.detail === 0); });
   }
-
-  // 4) Estrellas: parallax suave con el ratón
-  if (!reducido && window.matchMedia('(pointer: fine)').matches) {
-    var raiz = document.body, x = 0, y = 0, pendiente = false;
-    window.addEventListener('pointermove', function (e) {
-      x = (e.clientX / window.innerWidth - 0.5) * -14;
-      y = (e.clientY / window.innerHeight - 0.5) * -14;
-      if (!pendiente) {
-        pendiente = true;
-        requestAnimationFrame(function () {
-          raiz.style.setProperty('--px', x.toFixed(1) + 'px');
-          raiz.style.setProperty('--py', y.toFixed(1) + 'px');
-          pendiente = false;
-        });
-      }
-    }, { passive: true });
-  }
 })();

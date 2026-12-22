@@ -9,3 +9,4 @@ exclude:
   - docs/superpowers
   - docs/capturas
   - taste
+  - tests
