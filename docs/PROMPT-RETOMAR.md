@@ -1,5 +1,14 @@
 # Cómo retomar el trabajo con Claude
 
+## Rediseño v2 (rama `rediseno-v2`): prompt rápido
+```
+Seguimos con el rediseño v2 de mi web, en la rama rediseno-v2 (no crees otra, no fusiones ni subas nada). Lee CLAUDE.md, el punto 0 de la sección 9 de docs/cerebro.md y las últimas líneas de la sección 10.
+Cómo trabajamos: respóndeme en español y corto. Suelo estar en el móvil: para elegir diseño, hazme varios prototipos en una imagen y mándamela; no quiero florituras ni dibujos que se vean muy vectoriales. Aplica solo lo que elija.
+Después de cada cambio: cambia es, en/ y eu/, pasa node --test "tests/*.test.js" y scripts/versionar-assets.ps1, haz commit local y actualiza la vista previa privada https://claude.ai/artifact/XZiP8hNw1wEvYSCg3DtP4h (copia de index.html, css, js, images, fonts, tiempo-libre, desarrollo, sobre-mi, en y eu; sin PDFs; el index.html de esa copia lleva una meta claude:search).
+Dime en 3 líneas en qué punto estamos y pregúntame qué toca.
+```
+La vista previa es privada y solo la abre tu cuenta.
+
 ## Misma carpeta, mismo ordenador
 Abre Claude Code en la carpeta del repo, comprueba la rama (`git branch --show-current`; debería ser `main`) y pega el prompt de abajo.
 
