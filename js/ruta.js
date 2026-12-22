@@ -27,6 +27,7 @@
     var a = avance(puntos(tops, innerHeight * 0.45, document.documentElement.scrollHeight - innerHeight), scrollY + 2);
     enlaces.forEach(function (e, k) {
       e.style.setProperty('--lleno', a.lleno[k]);
+      e.classList.toggle('pasada', k <= a.actual);
       if (k === a.actual) e.setAttribute('aria-current', 'true'); else e.removeAttribute('aria-current');
     });
   }

@@ -2,10 +2,10 @@
 
 ## Rediseño v2 (rama `rediseno-v2`): prompt rápido
 ```
-Seguimos con el rediseño v2 de mi web, en la rama rediseno-v2 (no crees otra, no fusiones ni subas nada). Lee CLAUDE.md, el punto 0 de la sección 9 de docs/cerebro.md (incluida mi lista en curso) y las últimas líneas de la sección 10.
-Cómo trabajamos: te he dado una lista de cosas; hacemos una, me la enseñas, si no me gusta la mejoramos y pasamos a la siguiente, sin pararnos demasiado. Respóndeme en español y corto. Suelo dictar, así que si una palabra no cuadra, dedúcela o pregúntame. Para elegir diseño, hazme varios prototipos en una imagen y mándamela; aplica solo lo que elija. Dibujos al nivel del monte y el portátil de la portada, nunca líneas vectoriales sueltas.
-Después de cada cambio, sin que te lo pida: cámbialo en es, en/ y eu/, pasa node --test "tests/*.test.js" y scripts/versionar-assets.ps1, haz commit local y actualiza la vista previa privada https://claude.ai/artifact/XZiP8hNw1wEvYSCg3DtP4h (la tengo abierta en ordenador y móvil; copia de index.html, css, js, images, fonts, tiempo-libre, desarrollo, sobre-mi, en y eu; sin PDFs; el index.html de esa copia lleva una meta claude:search). Antes de decirme que está, míralo en móvil y ordenador.
-Dime en 3 líneas en qué punto estamos y sigue con lo siguiente de la lista.
+Seguimos con el rediseño v2 de mi web, en la rama rediseno-v2 (no crees otra, no fusiones ni subas nada). Lee CLAUDE.md, el punto «Lista de Julen» de la sección 9 de docs/cerebro.md y las últimas líneas de la sección 10.
+Cómo trabajamos: hacemos una cosa de la lista, me la enseñas, si no me gusta la mejoramos y pasamos a la siguiente. Respóndeme en español y corto. Suelo dictar: si una palabra no cuadra, dedúcela o pregúntame. Para elegir diseño, varios prototipos en una imagen y aplica solo lo que elija.
+Después de cada cambio, sin que te lo pida: cámbialo en es, en/ y eu/, pasa node --test "tests/*.test.js" y scripts/versionar-assets.ps1, míralo en móvil y ordenador, haz commit local y actualiza la vista previa privada https://claude.ai/artifact/XZiP8hNw1wEvYSCg3DtP4h (copia de index.html, css, js, images, fonts, tiempo-libre, desarrollo, sobre-mi, en y eu; sin PDFs; el index.html de esa copia lleva una meta claude:search). Termina siempre la respuesta con ese enlace.
+Dime en 3 líneas en qué punto estamos y sigue con «Trabajo con IA» centrado en móvil y las flechas más grandes en ordenador.
 ```
 La vista previa es privada y solo la abre tu cuenta.
 

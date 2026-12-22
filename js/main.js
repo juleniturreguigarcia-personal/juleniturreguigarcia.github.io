@@ -67,6 +67,43 @@
     pildora.addEventListener('focusout', function (e) { if (!pildora.contains(e.relatedTarget)) ocultar(); });
   }
 
+  // 2 bis) El código del portátil se escribe solo: cada letra ya ocupa su sitio, oculta, y se va enseñando
+  var codigo = document.querySelector('.cfg pre');
+  if (codigo && animado() && 'IntersectionObserver' in window) {
+    var nodos = [], paso = document.createTreeWalker(codigo, NodeFilter.SHOW_TEXT), letras = [], n = 0, reloj = 0;
+    while (paso.nextNode()) nodos.push(paso.currentNode);
+    nodos.forEach(function (nodo) {
+      var trozo = document.createDocumentFragment();
+      nodo.textContent.split('').forEach(function (c) {
+        var s = document.createElement('span');
+        s.textContent = c; s.className = 'letra'; letras.push(s); trozo.appendChild(s);
+      });
+      nodo.parentNode.replaceChild(trozo, nodo);
+    });
+    var cursor = function (s) {
+      var antes = codigo.querySelector('.cursor');
+      if (antes) antes.classList.remove('cursor');
+      if (s) s.classList.add('cursor');
+    };
+    var escribir = function () {
+      // los espacios de la sangría salen de golpe
+      do { letras[n].classList.add('puesta'); n++; } while (n < letras.length && letras[n].textContent === ' ' && letras[n - 1].textContent === ' ');
+      cursor(letras[n - 1]);
+      if (n < letras.length) reloj = setTimeout(escribir, letras[n - 1].textContent === '\n' ? 220 : 32);
+    };
+    var ver = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      ver.disconnect();
+      reloj = setTimeout(escribir, 900);
+    }, { threshold: 0.4 });
+    ver.observe(codigo);
+    window.addEventListener('animacion', function () { // al quitar la animación, entero y quieto
+      if (animado()) return;
+      ver.disconnect(); clearTimeout(reloj); cursor(null);
+      letras.forEach(function (s) { s.classList.add('puesta'); });
+    });
+  }
+
   // 3) Menú de móvil (pantalla completa)
   var boton = document.querySelector('.menu-boton');
   if (boton) {

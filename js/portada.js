@@ -83,6 +83,7 @@
 
   function entrar(url) {
     paneles[abierto].hidden = true;
+    cuerpo.classList.add('entrando');
     entrada = { de: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), t: 0, url: url };
     setTimeout(irse, 1800); // por si el navegador deja de pintar a medias
     repintar();
@@ -241,7 +242,7 @@
     if (!e.persisted) return;
     viaje = null; abierto = null; origen = null; entrada = null;
     for (var k in paneles) paneles[k].hidden = true;
-    cuerpo.classList.remove('lejos');
+    cuerpo.classList.remove('lejos', 'entrando');
     repintar();
   });
 
