@@ -50,7 +50,7 @@ test('sobre mí: con el contacto dentro, sin formulario', () => {
   assert.deepStrictEqual(ids(html), ['inicio', 'gustos', 'datos', 'contacto']);
   assert.match(html, /mailto:juleniturreguigarcia@gmail\.com/);
   assert.match(html, /<button[^>]*data-copiar="juleniturreguigarcia@gmail\.com"/);
-  assert.match(html, /Me gusta el monte, el deporte y llevar una vida saludable\./);
+  assert.match(html, /Ya que has llegado hasta aquí, quédate un rato\./);
   assert.doesNotMatch(html, /<form|2028|2027/);
   comprobarMedios(html);
 });

@@ -19,13 +19,16 @@ test('portada: Sobre mí se abre directa; las paradas solo presentan, entran o v
   assert.doesNotMatch(leer('js/portada.js'), /alPulsar\(e, 'yo'\)/);
 });
 
-test('Sobre mí: cumbre de noche en lugar del planeta', () => {
+test('Sobre mí: monte con aurora y constelación detrás de la cara, con una invitación', () => {
   for (const l of ['', 'en/', 'eu/']) {
     const html = leer(l + 'sobre-mi/index.html');
-    assert.match(html, /<svg class="cumbre"[^>]*aria-hidden="true"/, l);
-    assert.doesNotMatch(html, /class="anillo"/, l);
+    const svg = html.match(/<svg class="cumbre"[\s\S]*?<\/svg>/)[0];
+    for (const capa of ['aurora', 'monte', 'constelacion']) assert.match(svg, new RegExp(`class="${capa}`), l + capa);
+    assert.doesNotMatch(svg, /corredor|bandera|sendero/, l);
+    assert.doesNotMatch(html, /class="anillo"|class="lead">Me gusta el monte/, l);
   }
-  assert.doesNotMatch(leer('css/estilo.css'), /\.hero-foto(\.\w+)?::(before|after)/);
+  assert.match(leer('sobre-mi/index.html'), /<h1>Soy <em>Julen,<\/em> conóceme\.<\/h1>/);
+  assert.doesNotMatch(leer('css/estilo.css'), /\.hero-foto(\.\w+)?::(before|after)|corredor|sendero/);
 });
 
 test('destino: acerca sin pasarse y deja la puerta en la mitad de arriba', () => {
