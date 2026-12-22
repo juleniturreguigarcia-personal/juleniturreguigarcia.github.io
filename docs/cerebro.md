@@ -99,8 +99,8 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 
 1. **[Julen] Privacidad** (P): gestión pendiente con GitHub (detalle fuera del repo).
 2. **[Julen] Vídeo de la galería** (P): confirmar permisos.
-3. ~~La página tarda en aparecer~~ hecho el 2026-12-22 (fundido de 0,4 s sin espera y sin segundo fundido en la cabecera), pendiente de su visto bueno.
-4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), pendiente de su visto bueno.
+3. ~~La página tarda en aparecer~~ hecho y aprobado el 2026-12-22.
+4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), aprobado.
 5. **Primer toque en monte/portátil** (P): vuelo fijo de 1,9 s que ignora toques, con tirón de ~110-140 ms que el cambio del punto 4 no quita. Acortarlo e investigar el tirón (hipótesis sin probar: medir el panel en cada fotograma).
 6. **Ignorar `.claude/`** (P): no está en `.gitignore` y el hook pide `git add -A`.
 7. **Peso de Tiempo libre** (P): ~2 MB en móvil (3 MB con vídeos). `tl-2` a WebP y versiones pequeñas de las fotos para móvil.
@@ -118,6 +118,8 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 19. **Pendientes de diseño** (P): foto de portada de 700 px (blanda en 4K); la pastilla del menú anima `width` en vez de `transform`; ancho del botón «CV desarrollo»; filete ámbar en la cordillera (opcional).
 
 Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al publicarlo, quitar `CV_desarrollo_*.pdf` de `.gitignore` y activar el botón.
+
+**Diseño (pedido el 2026-12-22):** botones «entrada» con el resguardo izquierdo más oscuro; en «Sobre mí», colores por tema (beige contacto, ámbar CV tiempo libre, cian GitHub, cian apagado CV desarrollo). Antes, prototipos en una imagen.
 
 ## 10. Registro de cambios
 - 2026-12-22 · Diseño completo del rediseño v2 en `docs/superpowers/specs/2026-12-22-rediseno-v2-design.md` (funciones extra elegidas: estrellas fugaces y tres idiomas). Pendiente de aprobación; la web real no se ha tocado. Sin commit.
@@ -199,3 +201,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Móvil: fuera el resaltado azul al tocar (Android); en la portada la cara y los textos aparecen fundidos con las constelaciones. En local, pendiente de subir.
 - 2026-12-22 · Auditoría de la web publicada y del código (sin cambios de código). Lista priorizada en §9; esperando que Julen elija.
 - 2026-12-22 · Entrada desde la portada: zoom sin tirones y la página aparece antes. Commit local, sin subir.
+- 2026-12-22 · Euskera: frases corregidas con Julen y CV en euskera primero en `eu/`. Commit local, sin subir.

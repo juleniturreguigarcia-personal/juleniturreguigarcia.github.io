@@ -34,3 +34,11 @@ test('las traducciones no dejan frases en castellano', () => {
 test('sitemap con las doce direcciones', () => {
   assert.strictEqual(contar(leer('sitemap.xml'), /<loc>/g), 12);
 });
+
+test('en euskera, el CV en euskera va antes que el de castellano', () => {
+  for (const p of ['eu/tiempo-libre/index.html', 'eu/sobre-mi/index.html']) {
+    const cvs = [...leer(p).matchAll(/CV_tiempo-libre_(es|eu)\.pdf/g)].map(m => m[1]);
+    assert.ok(cvs.length >= 2, p);
+    cvs.forEach((l, i) => assert.strictEqual(l, i % 2 ? 'es' : 'eu', p));
+  }
+});
