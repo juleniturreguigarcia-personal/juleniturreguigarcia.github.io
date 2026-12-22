@@ -76,7 +76,7 @@
 .pg-portada .foto, .pg-portada .quien, .puerta[data-puerta="tl"] b, .puerta[data-puerta="dv"] b { animation: asomar 2.2s .2s backwards; }
 
 /* Al volar, lo que no es cielo se queda atrás */
-.escena > * { transition: opacity .7s, visibility .7s, transform 1.9s cubic-bezier(.6,0,.3,1); }
+.escena > * { transition: opacity .7s, visibility .7s, transform 1.2s cubic-bezier(.6,0,.3,1); }
 .lejos .escena > * { opacity: 0; visibility: hidden; }
 .lejos .escena > .foto { transform: scale(1.35); }
 .pg-portada .cabecera { transition: opacity .35s, visibility .35s; }

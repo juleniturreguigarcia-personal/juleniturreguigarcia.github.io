@@ -101,13 +101,13 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 2. **[Julen] Vídeo de la galería** (P): confirmar permisos.
 3. ~~La página tarda en aparecer~~ hecho y aprobado el 2026-12-22.
 4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), aprobado.
-5. **Primer toque en monte/portátil** (P): vuelo fijo de 1,9 s que ignora toques, con tirón de ~110-140 ms que el cambio del punto 4 no quita. Acortarlo e investigar el tirón (hipótesis sin probar: medir el panel en cada fotograma).
+5. ~~Primer toque en monte/portátil~~ hecho el 2026-12-23 (el tirón venía del color del resguardo de los botones; vuelo de 1,2 s y un segundo toque lo termina), pendiente de su visto bueno.
 6. **Ignorar `.claude/`** (P): no está en `.gitignore` y el hook pide `git add -A`.
-7. **Peso de Tiempo libre** (P): ~2 MB en móvil (3 MB con vídeos). `tl-2` a WebP y versiones pequeñas de las fotos para móvil.
+7. ~~Peso de Tiempo libre~~ hecho el 2026-12-23 (versiones `-m.webp` para móvil), pendiente de su visto bueno. Al cambiar una foto hay que regenerar su `-m.webp`.
 8. **[Julen] Notas internas en repo público** (G): sacarlas del repositorio o hacerlo privado (Pages privado requiere GitHub Pro).
 9. **Texto alternativo de `tl-1`** (P): igualar el castellano con `en/eu`.
 10. **Batería** (P): el cielo se repinta sin parar; bajar a 30 fps en reposo.
-11. **[Julen] Sobre mí** (P): mejores textos, con qué hace en su tiempo libre y qué le gusta de cada faceta.
+11. ~~Sobre mí~~: Julen lo da por bueno como está (2026-12-23).
 12. **[Julen] Textos** (P): revisar el euskera (web y CV) y los de la galería de Tiempo libre.
 13. **[Julen] Probar en su móvil** la entrada y la ruta de estrellas; decir qué modelo es.
 14. **[Julen] Cloudflare** (P): cabeceras de seguridad y caché larga para los ficheros con `?v=` (GitHub Pages no deja).
@@ -203,3 +203,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Euskera aprobado. Logo: «Iturregui» centrado ópticamente con las minúsculas (top -.09em, casi en la misma línea base que «JULEN»). Commit local, sin subir.
 - 2026-12-22 · Botones «entrada»: resguardo más oscuro (opción A), colores por tema en «Sobre mí» (Tiempo libre se deja con un CV naranja y otro beige) y correo en una línea en móvil. Commit local, sin subir.
 - 2026-12-22 · Cian suavizado: de #3fd4e0 a #66b5be (opción B, elegida por Julen). Sustituye al valor de §4. Commit local, sin subir.
+- 2026-12-23 · Primer toque sin parón y fotos ligeras en móvil. Commit local, sin subir.

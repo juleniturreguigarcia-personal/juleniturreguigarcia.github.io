@@ -81,3 +81,10 @@ test('llegada: el fundido es corto y sin espera, y la cabecera no hace un segund
   assert.match(css, /html\.llegando \.ruta \{ animation: llegar \.4s backwards/);
   assert.match(css, /html\.llegando #inicio \.rev \{ opacity: 1; transform: none; transition: none; \}/);
 });
+
+test('primer toque: vuelo corto y un segundo toque lo termina', () => {
+  const js = leer('js/portada.js');
+  assert.match(js, /dur: 1200/);
+  assert.match(js, /if \(viaje && abierto\) viaje\.dur = 1;/);
+  assert.match(leer('css/portada.css'), /transform 1\.2s/);
+});

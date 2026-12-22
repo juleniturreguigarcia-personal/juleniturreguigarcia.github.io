@@ -122,7 +122,7 @@
 
   function volar(id) {
     for (var k in paneles) paneles[k].hidden = true;
-    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), dur: 1900 };
+    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), dur: 1200 };
     abierto = id;
     cuerpo.classList.add('lejos');
     repintar();
@@ -248,6 +248,8 @@
     origen = puertas[id].a;
     volar(id);
   }
+  // un toque mientras vuela no se pierde: llega de golpe
+  document.addEventListener('click', function () { if (viaje && abierto) viaje.dur = 1; }, true);
   ['tl', 'dv'].forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
   document.querySelectorAll('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { volar(null); }); });
   document.querySelectorAll('.panel a.boton').forEach(function (a) {
