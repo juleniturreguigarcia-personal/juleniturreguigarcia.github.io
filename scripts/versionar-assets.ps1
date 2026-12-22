@@ -23,7 +23,7 @@ $raiz = Split-Path -Parent $PSScriptRoot
 
 # (-Include se ignora junto a -LiteralPath en Windows PowerShell 5.1: se filtra por nombre)
 $paginas = Get-ChildItem -LiteralPath $raiz -Recurse -File |
-  Where-Object { $_.Name -in 'index.html','404.html' -and $_.FullName -notmatch '[\\/](\.git|\.superpowers|cv|node_modules)[\\/]' }
+  Where-Object { $_.Name -in 'index.html','404.html' -and $_.FullName -notmatch '[\\/](\.git|\.superpowers|taste|\.claude|cv|node_modules)[\\/]' }
 
 # Coincide con href="..." y src="..." que apunten a css/, js/, docs/ o images/
 # (con o sin ../ delante), tenga o no ya un ?v=...

@@ -61,3 +61,8 @@
 .panel p { color: var(--suave); max-width: 38ch; }
 .panel .botones { justify-content: center; margin-top: .6rem; }
 .panel button { cursor: pointer; }
+
+/* Pantallas bajas: el panel queda sobre la constelación, necesita fondo */
+@media (max-height: 43.75em) {
+  .panel { bottom: 3svh; padding: .9rem 1rem; border-radius: 18px; background: rgba(4,5,10,.86); }
+}

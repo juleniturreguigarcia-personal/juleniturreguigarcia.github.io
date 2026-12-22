@@ -18,7 +18,10 @@
     return { x: puerta.x - vista.w / 2, y: puerta.y - vista.h / 2 + vista.h * 0.14 / z, z: z };
   }
 
-  if (typeof module !== 'undefined') module.exports = { destino: destino };
+  /* Cuánto lleva el vuelo, de 0 a 1; sin animación ya ha llegado (si no, el bucle parado lo dejaría a medias) */
+  function avance(ms, dur, anima) { return anima ? Math.min(ms / dur, 1) : 1; }
+
+  if (typeof module !== 'undefined') module.exports = { destino: destino, avance: avance };
   if (typeof document === 'undefined' || !window.Cielo) return;
 
   var raiz = document.documentElement, cuerpo = document.body, casa = { x: 0, y: 0, z: 1 };
@@ -45,7 +48,7 @@
 
   function camara() {
     if (viaje) {
-      var t = Math.min((performance.now() - viaje.t0) / viaje.dur, 1), k = suave(t), a = viaje.a, b = meta(abierto);
+      var t = avance(performance.now() - viaje.t0, viaje.dur, Cielo.animacion()), k = suave(t), a = viaje.a, b = meta(abierto);
       cam.x = a.x + (b.x - a.x) * k; cam.y = a.y + (b.y - a.y) * k;
       // de una constelación a otra: alejarse a mitad de camino para ver el salto
       cam.z = Math.max(0.6, a.z + (b.z - a.z) * k - (viaje.salto ? Math.sin(Math.PI * k) * 1.2 : 0));
@@ -59,7 +62,7 @@
   function volar(id) {
     var salto = !!(abierto && id);
     for (var k in paneles) paneles[k].hidden = true;
-    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), salto: salto, dur: !Cielo.animacion() ? 1 : salto ? 2600 : 1900 };
+    viaje = { a: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), salto: salto, dur: salto ? 2600 : 1900 };
     abierto = id;
     cuerpo.classList.add('lejos');
     repintar();

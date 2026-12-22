@@ -396,3 +396,8 @@ main { overflow-x: clip; }
 .idiomas { white-space: nowrap; }
 /* En móvil estrecho el selector baja a una segunda línea */
 @media (max-width: 30em) { .idiomas { grid-row: 2; grid-column: 1 / -1; justify-self: end; } .cabecera { padding-bottom: .6rem; } .cabecera .contenedor { grid-template-columns: 1fr auto; } .logo { font-size: 1.35rem; } }
+
+/* El menú, siempre en la última columna de la cabecera (la 404 no lleva selector) */
+@media (min-width: 64em) { .cabecera .pildora { grid-column: -2 / -1; } }
+/* El pie no queda debajo de la ruta ni del botón de animación */
+@media (max-width: 63.99em) { body:has(.ruta) .pie { padding-bottom: 7rem; } }
