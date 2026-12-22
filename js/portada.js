@@ -3,13 +3,21 @@
 (function () {
   'use strict';
 
+  /* Coordenadas respecto al centro de cada dibujo (que mide 160 x 160, como su SVG en images/atlas/) */
   var PUERTAS = {
-    tl: { color: '--ambar', giro: 1, // un monte
-      trazos: [[[-100, 55], [-35, -55], [5, 5], [40, -30], [105, 55], [-100, 55]]] },
-    dv: { color: '--cian', giro: -1, // </>
-      trazos: [[[-45, -50], [-100, 0], [-45, 50]], [[45, -50], [100, 0], [45, 50]], [[20, -70], [-20, 70]]] },
-    yo: { color: '--texto', giro: 0, trazos: [] } // una sola estrella
+    tl: { color: '--ambar', trazos: [ // la silueta del monte y los dos troncos de la hoguera
+      [[-68, 42], [-32, -34], [-12, 2], [6, -18], [36, 42]], [[47, 59], [69, 66]], [[69, 59], [47, 66]]] },
+    dv: { color: '--cian', trazos: [ // pantalla, teclado y </>
+      [[-44, 22], [-44, -40], [44, -40], [44, 22], [-44, 22]], [[-44, 22], [-60, 40], [60, 40], [44, 22]],
+      [[-14, -20], [-26, -9], [-14, 2]], [[14, -20], [26, -9], [14, 2]], [[6, -24], [-6, 6]]] },
+    yo: { color: '--texto', trazos: [] } // una sola estrella
   };
+
+  /* Revelado al entrar: estrellas, después líneas y al final la ilustración (de 0 a 1 cada una) */
+  function fases(ms) {
+    var t = function (desde, dura) { return Math.max(0, Math.min(1, (ms - desde) / dura)); };
+    return { estrellas: t(0, 600), lineas: t(500, 1300), imagen: t(1600, 1400) };
+  }
 
   /* Dónde poner la cámara para acercarse a una puerta {x, y, radio} (en pantalla) */
   function destino(puerta, vista) {
@@ -21,7 +29,7 @@
   /* Cuánto lleva el vuelo, de 0 a 1; sin animación ya ha llegado (si no, el bucle parado lo dejaría a medias) */
   function avance(ms, dur, anima) { return anima ? Math.min(ms / dur, 1) : 1; }
 
-  if (typeof module !== 'undefined') module.exports = { destino: destino, avance: avance };
+  if (typeof module !== 'undefined') module.exports = { destino: destino, avance: avance, PUERTAS: PUERTAS, fases: fases };
   if (typeof document === 'undefined' || !window.Cielo) return;
 
   var raiz = document.documentElement, cuerpo = document.body, casa = { x: 0, y: 0, z: 1 };
@@ -32,7 +40,7 @@
   document.querySelectorAll('a.puerta').forEach(function (a) {
     var id = a.dataset.puerta, p = PUERTAS[id];
     puertas[id] = { a: a, disco: a.querySelector('.disco'), grabado: a.querySelector('img'), brillo: 0, presencia: 1,
-      color: estilo.getPropertyValue(p.color).trim(), trazos: p.trazos, giro: p.giro };
+      color: estilo.getPropertyValue(p.color).trim(), trazos: p.trazos };
     if (puertas[id].grabado) puertas[id].grabado.addEventListener('load', repintar);
     ['pointerenter', 'pointerleave', 'focus', 'blur'].forEach(function (e) { a.addEventListener(e, repintar); });
   });
@@ -87,7 +95,46 @@
     g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
 
+  /* La hoguera y el código, en las coordenadas del SVG (0 a 160). Sin animación (ms = 0) quedan quietos y completos */
+  var LLAMA = [new Path2D('M138,112C128,124 128,134 138,140C149,134 147,122 142,118C142,125 139,126 138,112Z'),
+    new Path2D('M138,124C133,130 134,136 138,139C143,136 143,130 138,124Z')];
+  var CHISPA = new Path2D('M0,-2Q.3,-.3 2,0Q.3,.3 0,2Q-.3,.3 -2,0Q-.3,-.3 0,-2Z');
+
+  function hoguera(g, ms, alfa) {
+    var a = ms * 0.0017;
+    g.globalAlpha = alfa * (0.16 + 0.06 * Math.sin(a * 5)); g.fillStyle = '#f0a64a';
+    g.beginPath(); g.arc(138, 130, 18 + 2.5 * Math.sin(a * 3), 0, 7); g.fill();
+    [['#e8772e', 140, 1 + 0.09 * Math.sin(a * 3) + 0.05 * Math.sin(a * 7), 0.08 * Math.sin(a * 4)],
+      ['#ffd27a', 139, 1 + 0.14 * Math.sin(a * 5 + 1), -0.11 * Math.sin(a * 4)]].forEach(function (l, i) {
+      g.save(); g.translate(138, l[1]); g.transform(2 - l[2], 0, l[3], l[2], 0, 0); g.translate(-138, -l[1]);
+      g.globalAlpha = alfa; g.fillStyle = l[0]; g.fill(LLAMA[i]); g.restore();
+    });
+    if (!ms) return;
+    for (var i = 0; i < 5; i++) { // chispas que suben convertidas en estrellas
+      var k = (ms / 3600 + i / 5) % 1;
+      g.save(); g.translate(138 + Math.sin(k * 7 + i * 2) * 7, 116 - k * 62); g.scale(0.5 + 2 * k * (1 - k), 0.5 + 2 * k * (1 - k));
+      g.globalAlpha = alfa * (1 - k); g.fillStyle = '#ffd27a'; g.fill(CHISPA); g.restore();
+    }
+  }
+
+  var LINEAS = [[48, 52, 22], [54, 59, 34], [54, 66, 26], [60, 73, 40], [54, 80, 18], [48, 87, 30]];
+  function codigo(g, ms, alfa) {
+    var quedan = ms ? Math.min(1, (ms % 4800) / 3600) * 170 : 170, x = 48, y = 52;
+    g.globalAlpha = alfa * 0.6;
+    LINEAS.forEach(function (l, i) {
+      var ancho = Math.max(0, Math.min(l[2], quedan));
+      quedan -= l[2];
+      if (!ancho) return;
+      g.fillStyle = i % 2 ? '#3fd4e0' : '#f1ede4'; g.fillRect(l[0], l[1], ancho, 2);
+      x = l[0] + ancho + 1; y = l[1];
+    });
+    if (ms && ms % 700 < 400) { g.globalAlpha = alfa; g.fillStyle = '#fff8ea'; g.fillRect(x, y - 1.5, 2, 5); }
+  }
+
+  var inicio = null;
   function dibujar(g, v) {
+    if (v.ahora && inicio === null) inicio = v.ahora;
+    var f = v.ahora ? fases(v.ahora - inicio) : fases(1e9);
     Object.keys(puertas).forEach(function (id) {
       var p = puertas[id], m = medidas(id), z = v.cam.z;
       var ox = v.w / 2 + (m.x - v.w / 2 - v.cam.x) * z - v.raton.x * 14;
@@ -97,40 +144,36 @@
       // mientras estás en una, las demás se apagan para no estorbar al panel
       var ve = abierto && abierto !== id ? 0 : 1;
       p.presencia = v.ahora ? p.presencia + (ve - p.presencia) * 0.05 : ve;
-      var q = p.presencia, R = m.radio * z, e = R / 125, tinta = 0.4 + 0.6 * p.brillo, raiz = Math.sqrt(z);
+      var q = p.presencia, R = m.radio * z, e = R / 76, raiz = Math.sqrt(z);
       if (!p.trazos.length) { estrella(g, ox, oy, (2 + p.brillo) * raiz, p.color, q * (0.8 + 0.2 * p.brillo)); return; }
 
-      // grabado: en modo «screen» su negro desaparece sobre el cielo
-      if (p.grabado.complete && p.grabado.naturalWidth) {
-        g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = q * (0.55 + 0.4 * p.brillo);
-        g.beginPath(); g.arc(ox, oy, R, 0, 7); g.clip();
-        g.drawImage(p.grabado, ox - R, oy - R, R * 2, R * 2); g.restore();
-      }
-      // círculos graduados del atlas
-      g.strokeStyle = p.color; g.lineWidth = 0.7; g.globalAlpha = q * 0.45 * tinta;
-      [1.06, 1.13].forEach(function (k) { g.beginPath(); g.arc(ox, oy, R * k, 0, 7); g.stroke(); });
-      g.beginPath();
-      for (var a = 0; a < 72; a++) {
-        var an = a * Math.PI / 36 + v.ahora * 0.00002 * p.giro, r2 = R * (a % 6 ? 1.09 : 1.13);
-        g.moveTo(ox + Math.cos(an) * R * 1.06, oy + Math.sin(an) * R * 1.06); g.lineTo(ox + Math.cos(an) * r2, oy + Math.sin(an) * r2);
-      }
-      g.stroke();
+      // detrás: la ilustración y lo que se mueve dentro de ella
+      var alfa = q * f.imagen * (0.82 + 0.18 * p.brillo);
+      g.save(); g.translate(ox - 80 * e, oy - 80 * e); g.scale(e, e);
+      if (p.grabado.complete && p.grabado.naturalWidth) { g.globalAlpha = alfa; g.drawImage(p.grabado, 0, 0, 160, 160); }
+      (id === 'tl' ? hoguera : codigo)(g, v.ahora, alfa);
+      g.restore();
 
-      var n = 0;
+      // delante: la constelación
+      var n = 0, vistas = {};
       p.trazos.forEach(function (t) {
         // líneas finas que no llegan a tocar las estrellas
-        g.strokeStyle = p.color; g.lineWidth = 0.9; g.globalAlpha = q * (0.3 + 0.6 * p.brillo);
+        g.strokeStyle = p.color; g.lineWidth = 1.1; g.globalAlpha = q * (0.7 + 0.3 * p.brillo);
         for (var k = 1; k < t.length; k++) {
+          var avanzado = f.lineas * (t.length - 1) - (k - 1);
+          if (avanzado <= 0) break;
           var x1 = ox + t[k - 1][0] * e, y1 = oy + t[k - 1][1] * e, x2 = ox + t[k][0] * e, y2 = oy + t[k][1] * e;
-          var h = Math.min(9 * e / Math.hypot(x2 - x1, y2 - y1), 0.3);
-          g.beginPath(); g.moveTo(x1 + (x2 - x1) * h, y1 + (y2 - y1) * h); g.lineTo(x2 - (x2 - x1) * h, y2 - (y2 - y1) * h); g.stroke();
+          var h = Math.min(3 * e / Math.hypot(x2 - x1, y2 - y1), 0.3), fin = Math.min(1 - h, Math.max(h, avanzado));
+          g.beginPath(); g.moveTo(x1 + (x2 - x1) * h, y1 + (y2 - y1) * h); g.lineTo(x1 + (x2 - x1) * fin, y1 + (y2 - y1) * fin); g.stroke();
         }
         t.forEach(function (punto) {
-          var x = ox + punto[0] * e, y = oy + punto[1] * e;
-          var tam = [2.6, 1.5, 2, 1.2, 3, 1.7][n % 6] * raiz * Math.min(1, e * 1.3);
-          estrella(g, x, y, tam, p.color, q * (0.75 + 0.25 * p.brillo) * (0.8 + 0.2 * Math.sin(v.ahora * 0.002 + n * 1.7)));
-          g.globalAlpha = q * 0.7 * tinta; g.fillStyle = p.color; g.font = 'italic ' + 11 * raiz + 'px "Bodoni Moda", serif';
-          g.fillText('αβγδεζηθικ'[n % 10], x + 8 * z, y - 8 * z); n++;
+          if (vistas[punto]) return;
+          vistas[punto] = true;
+          // las de la madera, más pequeñas para que se vean los troncos
+          var tam = e * (n % 3 ? 0.62 : 0.95) * (id === 'tl' && punto[1] > 50 ? 0.6 : 1) * (1 + 0.2 * p.brillo);
+          estrella(g, ox + punto[0] * e, oy + punto[1] * e, tam, p.color,
+            q * f.estrellas * (0.85 + 0.15 * Math.sin(v.ahora * 0.002 + n * 1.7)));
+          n++;
         });
       });
     });
