@@ -53,3 +53,10 @@ test('el botón manda también sobre las animaciones CSS', () => {
   const media = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
   assert.doesNotMatch(media.slice(0, media.indexOf('\n}')), /^\s*\*/m);
 });
+
+test('en reposo el cielo se pinta a 30 imágenes por segundo; con movimiento, a todas', () => {
+  const C = moduloNuevo();
+  assert.strictEqual(C.toca(1016, 1000, false), false);
+  assert.strictEqual(C.toca(1033, 1000, false), true);
+  assert.strictEqual(C.toca(1016, 1000, true), true);
+});

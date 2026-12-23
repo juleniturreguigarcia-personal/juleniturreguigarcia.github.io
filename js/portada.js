@@ -282,5 +282,5 @@
   });
 
   raiz.classList.add('con-atlas'); // oculta las imágenes sueltas: las pinta el canvas
-  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { camara: camara, capa: dibujar, rafaga: function () { return entrada ? entrada.t : 0; } });
+  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { camara: camara, capa: dibujar, ocupado: function () { return !!(viaje || entrada); }, rafaga: function () { return entrada ? entrada.t : 0; } });
 })();

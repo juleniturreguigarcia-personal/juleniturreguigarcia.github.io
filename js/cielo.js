@@ -53,12 +53,16 @@
     }
   }
 
+  /* En reposo basta con 30 imágenes por segundo (ahorra batería) */
+  function toca(ahora, ultimo, activo) { return activo || ahora - ultimo >= 30; }
+
   /* Pinta el cielo en un canvas. camara(): {x, y, z} · capa(g, vista): dibuja encima */
   function montar(canvas, opciones) {
     opciones = opciones || {};
     var g = canvas.getContext('2d'), estrellas = crearEstrellas(700, SEMILLA);
     var W = 0, H = 0, raton = { x: 0, y: 0 }, estela = [], fugaz = null, proxima = 4000, pedido = 0;
     var antes = { x: 0, y: 0, z: 1 }, llegada = null;
+    var ultimo = 0, despierto = 0, activo = true; // despierto: hasta cuándo pintar a toda velocidad
 
     function medir() {
       var d = window.devicePixelRatio || 1;
@@ -69,6 +73,8 @@
 
     function pintar(ahora) {
       pedido = 0;
+      if (activa() && !toca(ahora, ultimo, activo || ahora < despierto)) { pedir(); return; }
+      ultimo = ahora;
       var mueve = activa(), t = mueve ? ahora : 0;
       var cam = opciones.camara ? opciones.camara() : { x: 0, y: 0, z: 1 };
       var viajando = mueve && (Math.abs(cam.z - antes.z) + Math.abs(cam.x - antes.x) / 100 > 0.005);
@@ -104,6 +110,7 @@
       g.globalAlpha = 1;
       if (opciones.capa) opciones.capa(g, { w: W, h: H, ahora: t, cam: cam, raton: { x: rx, y: ry } });
       g.globalAlpha = 1;
+      activo = !!(viajando || fuerza || fugaz || estela.length || (opciones.ocupado && opciones.ocupado()));
       if (mueve && !document.hidden) pedir();
     }
 
@@ -134,17 +141,20 @@
     }
 
     function pedir() { if (!pedido) pedido = requestAnimationFrame(pintar); }
+    // Cualquier aviso de fuera (ratón, desplazamiento, toque) da medio segundo a toda velocidad
+    function despertar() { despierto = performance.now() + 500; pedir(); }
 
-    window.addEventListener('resize', function () { medir(); pedir(); });
-    window.addEventListener('animacion', pedir);
-    document.addEventListener('visibilitychange', pedir);
+    window.addEventListener('resize', function () { medir(); despertar(); });
+    window.addEventListener('animacion', despertar);
+    document.addEventListener('visibilitychange', despertar);
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
+      despierto = performance.now() + 500;
       raton = { x: e.clientX / W - 0.5, y: e.clientY / H - 0.5 };
       if (activa()) estela.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     }, { passive: true });
     medir(); pedir();
-    return { pintar: pedir };
+    return { pintar: despertar };
   }
 
   /* Botón para poner o quitar la animación */
@@ -165,7 +175,7 @@
     (document.getElementById('menu') || document.body).appendChild(b);
   }
 
-  var Cielo = { azar: azar, crearEstrellas: crearEstrellas, animacion: activa, fijarAnimacion: fijarAnimacion, montar: montar };
+  var Cielo = { azar: azar, crearEstrellas: crearEstrellas, animacion: activa, fijarAnimacion: fijarAnimacion, toca: toca, montar: montar };
   if (typeof module !== 'undefined') module.exports = Cielo;
   if (typeof window === 'undefined') return;
   window.Cielo = Cielo;
