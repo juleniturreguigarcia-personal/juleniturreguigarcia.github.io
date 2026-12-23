@@ -97,8 +97,8 @@ Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefij
 
 Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G = grande; **[Julen]** = necesita que decida o haga algo.) Julen aún no ha mandado su lista propia: integrarla aquí cuando llegue.
 
-1. **[Julen] Privacidad** (P): gestión pendiente con GitHub (detalle fuera del repo).
-2. ~~Vídeo de la galería~~ hecho el 2026-12-23 (dibujo estilo manga), sin subir a la web.
+1. ~~Privacidad del historial~~: cerrado por decisión de Julen (2026-12-23); no volver a proponerlo.
+2. ~~Vídeo de la galería~~ hecho y publicado el 2026-12-23 (dibujo estilo manga).
 3. ~~La página tarda en aparecer~~ hecho y aprobado el 2026-12-22.
 4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), aprobado.
 5. ~~Primer toque en monte/portátil~~ hecho el 2026-12-23 (el tirón venía del color del resguardo de los botones; vuelo de 1,2 s y un segundo toque lo termina), pendiente de su visto bueno.
