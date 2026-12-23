@@ -105,7 +105,7 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 6. ~~Ignorar `.claude/`~~ hecho el 2026-12-23.
 7. ~~Peso de Tiempo libre~~ hecho el 2026-12-23 (versiones `-m.webp` para móvil), pendiente de su visto bueno. Al cambiar una foto hay que regenerar su `-m.webp`.
 8. **[Julen] Notas internas en repo público** (G): sacarlas del repositorio o hacerlo privado (Pages privado requiere GitHub Pro).
-9. **Texto alternativo de `tl-1`** (P): igualar el castellano con `en/eu`.
+9. ~~Texto alternativo de `tl-1`~~ hecho el 2026-12-23, sin subir a la web.
 10. **Batería** (P): el cielo se repinta sin parar; bajar a 30 fps en reposo.
 11. ~~Sobre mí~~: Julen lo da por bueno como está (2026-12-23).
 12. **[Julen] Textos** (P): revisar el euskera (web y CV) y los de la galería de Tiempo libre.
