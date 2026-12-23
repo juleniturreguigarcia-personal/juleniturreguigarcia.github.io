@@ -102,7 +102,7 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 3. ~~La página tarda en aparecer~~ hecho y aprobado el 2026-12-22.
 4. ~~Atasco al «Entrar»~~ hecho el 2026-12-22 (copia del dibujo para el zoom; en móvil simulado el peor tirón bajó de ~190 a ~30 ms), aprobado.
 5. ~~Primer toque en monte/portátil~~ hecho el 2026-12-23 (el tirón venía del color del resguardo de los botones; vuelo de 1,2 s y un segundo toque lo termina), pendiente de su visto bueno.
-6. **Ignorar `.claude/`** (P): no está en `.gitignore` y el hook pide `git add -A`.
+6. ~~Ignorar `.claude/`~~ hecho el 2026-12-23.
 7. ~~Peso de Tiempo libre~~ hecho el 2026-12-23 (versiones `-m.webp` para móvil), pendiente de su visto bueno. Al cambiar una foto hay que regenerar su `-m.webp`.
 8. **[Julen] Notas internas en repo público** (G): sacarlas del repositorio o hacerlo privado (Pages privado requiere GitHub Pro).
 9. **Texto alternativo de `tl-1`** (P): igualar el castellano con `en/eu`.
