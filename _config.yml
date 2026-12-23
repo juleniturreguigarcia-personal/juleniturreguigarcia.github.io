@@ -10,3 +10,12 @@ exclude:
   - docs/capturas
   - taste
   - tests
+  # originales de las fotos: la web usa sus versiones .webp
+  - images/CaraJulen2026.png
+  - images/fotos/fotoMoni.jpg
+  - images/fotos/tl-1.jpg
+  - images/fotos/tl-2.jpg
+  - images/fotos/tl-4.jpg
+  - images/fotos/tl-5.jpg
+  - images/fotos/tl-6.jpg
+  - images/fotos/tl-7.jpg

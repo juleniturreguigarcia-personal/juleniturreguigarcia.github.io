@@ -1,7 +1,7 @@
 # Cerebro del proyecto — web personal de Julen
 
 > Léelo ENTERO antes de tocar nada: sustituye a releer la conversación. Al terminar cada tarea, actualiza §7 (decisiones), §9 (pendiente) y §10 (registro).
-> Última actualización: 2026-12-18 · rama de trabajo: `rediseno-revista` (rediseño desde `main`; `web-multipagina` solo está en GitHub y queda como versión anterior "Dos cielos").
+> Última actualización: 2026-12-23 · rama de trabajo: `main` (publicada). `develop`, `rediseno-revista`, `rediseno-v2` y `web-multipagina` son versiones anteriores.
 
 ## 1. Qué es y para qué
 Web personal tipo CV/presentación de **Julen Iturregui García** (Bilbao). Dominio: https://juleniturreguigarcia.dpdns.org (CNAME → GitHub Pages, repo `juleniturreguigarcia-personal/juleniturreguigarcia.github.io`).
@@ -11,7 +11,7 @@ Web personal tipo CV/presentación de **Julen Iturregui García** (Bilbao). Domi
 - Quiere que NO parezca hecha con IA: nada de tarjetas rectangulares con esquinas redondas, ni tipografía "típica de Claude" (Inter/Bricolage/Space Grotesk/Poppins en la web), ni una sola página. Referencia vista (cristianduarte.com): le gusta la paleta coherente; no le gusta lo anterior.
 
 ## 2. Verdad sobre su situación (NO exagerar en ningún texto)
-- **DAW:** estudia en **Zabalburu Ikastetxea (Bilbao)**; **acaba en 2028**. Aún NO es titulado → fórmula pública: "Técnico Superior en DAW · titulación 2028". Al titular, basta cambiar esa línea (ver §9). Quiso "asumir titulado" para dejar la web preparada, pero sin afirmar un título que no tiene.
+- **DAW:** Zabalburu Ikastetxea (Bilbao). Desde el 2026-12-22 la web se escribe como **ya titulado** (decisión de Julen); el README aún dice «titulación 2028» (ver §9).
 - **Sin experiencia laboral como desarrollador todavía.** Prácticas (FCT) de 1 mes en una empresa local en **mayo 2027**; **Erasmus 2028** con 3 meses en una empresa del extranjero.
 - **Tiempo libre (hechos reales):**
   - Voluntario Itaka Escolapios Bilbao **2020-2024**: grupo de 20-30 chavales con 5-6 monitores (1 h entre semana por grupo + 2 h conjuntas), salida al monte cada trimestre, 2 campamentos/año (3-4 días Navidad/Semana Santa; 15 días verano). En verano ~100 personas (se juntaban con otro grupo): **no era el responsable general pero acabó liderando su grupo de monitores**.
@@ -26,27 +26,23 @@ Web personal tipo CV/presentación de **Julen Iturregui García** (Bilbao). Domi
 ## 3. Estructura de la web (multipágina, HTML/CSS/JS vanilla, sin build)
 | Ruta | Página | Notas |
 |---|---|---|
-| `/` | Portada | Hero con foto y 2 órbitas animadas (ámbar/cian), 2 "puertas" a las facetas, trayectoria como constelación que se dibuja |
-| `/tiempo-libre/` | Tiempo libre | Atmósfera ámbar (brasas), serif. Qué hago, trayectoria, experiencia detallada, huecos de fotos, titulaciones, CV ES/EU, CTA |
-| `/desarrollo/` | Desarrollo | Atmósfera cian (rejilla), monoespaciada. Bloque de código, camino 2026→2028 con rombos, tecnologías, proyectos (ventanas), formación. CV desarrollo = "próximamente" (botón desactivado) |
-| `/sobre-mi/` | Sobre mí | Neutra (blanco). Texto basado en su bio real, hueco de foto, "cómo trabajo", datos |
-| `/contacto/` | Contacto | Neutra. Correo, ubicación, LinkedIn, GitHub, CV |
+| `/` | Portada | Cielo en canvas, foto, nombre y dos constelaciones (tiempo libre y desarrollo) a las que se vuela; estrella «Sobre mí» |
+| `/tiempo-libre/` | Tiempo libre | Cualidades con fotos y vídeos, CV |
+| `/desarrollo/` | Desarrollo | Bloque de código, tecnologías, proyecto. CV de desarrollo «próximamente» |
+| `/sobre-mi/` | Sobre mí y contacto | Foto, frase, datos, correo, LinkedIn, GitHub y CV |
 
-Cada página es un `index.html` en su carpeta (rutas relativas: raíz sin prefijo, subcarpetas `../`). Cabecera/pie repetidos a mano (son pocas páginas).
+`/contacto/` solo redirige. Cada página existe en castellano (raíz), `en/` y `eu/`. Cabecera y pie repetidos a mano. `404.html` es única y se traduce según la dirección.
 
 ## 4. Sistema visual ("Revista espacial", rediseño 2026-12-18; sustituye a "Dos cielos")
-- Julen dijo que "Dos cielos" se notaba un diseño estándar de IA. Se rehízo desde cero (diseño en `docs/superpowers/specs/2026-12-18-rediseno-web-design.md`, plan en `docs/superpowers/plans/`). Contenido y datos NO cambian.
-- Dirección: **revista editorial** sobre cielo estrellado `#04050a`, lema **"Monte y teclado."** ("Monte" ámbar `#f0a64a`, "teclado." cian cursiva `#3fd4e0`), blanco hueso `#f1ede4`. Acentos por página (`.pg-tl` ámbar, `.pg-dv` cian, resto hueso).
-- Tipografías autoalojadas: **Bodoni Moda** (titulares, OFL, `fonts/bodoni-moda-*`), **IBM Plex Sans** (texto), **IBM Plex Mono** (solo Desarrollo), **Unbounded** (solo menú). Las etiquetas de sección van sin numeración (se quitó la romana, 2026-12-18).
-- **Menú: píldora** (rectángulo con semicircunferencias, `.pildora`); una pastilla (`.sel`, JS) se desliza hasta la página señalada y se rellena con su color. En <1024 px es una pantalla completa (botón Menú). Esto sustituye a la regla antigua "sin esquinas redondeadas" solo para menú y botones.
-- Escritorio ≥1024 px (rejilla 12 columnas, contenedor hasta 1320 px) y móvil se componen por separado. Foto: `images/CaraJulen2026.png` (recorte sin fondo; la primera versión se hizo en local con Pillow y **Julen la ha reemplazado a mano** por una versión retocada, 2026-12-18 17:48; no sobrescribirla). El original `.jpg` se conserva para OG/JSON-LD. Los retoques automáticos que se probaron (rellenar reflejos de las gafas, quitar el pendiente) se descartaron. En portada el cuerpo se apoya en la línea de la sección, con un planeta degradado y un anillo orbital detrás; en subpáginas se funde por abajo.
-- Componentes: `.sumario` (línea de tiempo como índice de revista, filetes que se dibujan), `.dos-caras`, `.tres`, `.datos`, `.titulos`, `.ventana`/`.codigo`/`.proy` (Desarrollo), `.hueco` (plantilla de foto, con proporción y nombre de fichero), `.boton`.
-- Animaciones: aparición al scroll (`.rev`), filetes del sumario, parpadeo de estrellas y parallax; respetan `prefers-reduced-motion`. Sin JS la página se ve completa.
-- Código: `css/estilo.css` (hoja única), `js/main.js`.
-- Fotos: `/tiempo-libre/` ya usa `images/fotos/fotoMoni.jpg` (campamento, caras de los demás pixeladas solo en la zona de piel (no el pelo), con cuadrados pequeños, hecho con Pillow; Julen es el monitor de la izquierda del centro). El original sin tapar está en `cv/privado/fotoMoni-original-sin-pixelar.jpg` (ignorado por git): **nunca** publicar fotos con caras de menores sin tapar. La galería de `/tiempo-libre/` está completa (8 elementos, ver registro).
+- Cielo estrellado `#04050a`, hueso `#f1ede4`, ámbar `#f0a64a` (tiempo libre) y cian `#66b5be` (desarrollo).
+- Tipografías autoalojadas: Bodoni Moda (titulares), IBM Plex Sans (texto), IBM Plex Mono (código), Unbounded (menú).
+- Menú en píldora en ordenador (pendiente de replantear) y hoja desde abajo en móvil. Botones «entrada» con resguardo más oscuro.
+- Subpáginas con ruta de estrellas lateral. Animaciones con botón para quitarlas; no se mira «reducir movimiento» del sistema (decisión de Julen).
+- Foto: `images/CaraJulen2026.png` (retocada a mano por Julen, **no sobrescribir**); la web usa su `.webp`.
+- Fotos de la galería: **nunca** publicar caras de menores sin tapar (excepción decidida por Julen en §7). Originales en `cv/privado/`.
 
 ## 5. Archivos del repo
-`index.html` + `tiempo-libre|desarrollo|sobre-mi|contacto/index.html` · `css/estilo.css` · `js/main.js` · `fonts/` · `images/` (foto `CaraJulen2026.jpg`, `og-julen.jpg`, favicon, iconos SVG antiguos sin usar, `fotos/`, `ilustraciones/`) · `docs/` (PDF de CV, `capturas/`, este cerebro) · `cv/` (fuente de los CV, ver §8) · `scripts/` (hook y versionado) · `sitemap.xml`, `robots.txt`, `CNAME`.
+Páginas (arriba) · `css/estilo.css` y `css/portada.css` · `js/cielo.js`, `portada.js`, `main.js`, `ruta.js` · `fonts/` · `images/` · `docs/` (PDF de CV y estas notas) · `cv/` (fuente de los CV, §8) · `scripts/` · `tests/` (`node --test "tests/*.test.js"`) · `_config.yml` (lo que no se publica) · `sitemap.xml`, `robots.txt`, `CNAME`.
 
 ## 6. Reglas técnicas que NO se deben romper
 - **GitHub Pages = estático.** Sin build. Librerías, solo vendorizadas (sin CDN). Fuentes autoalojadas.
@@ -106,15 +102,15 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 7. ~~Peso de Tiempo libre~~ hecho el 2026-12-23 (versiones `-m.webp` para móvil), pendiente de su visto bueno. Al cambiar una foto hay que regenerar su `-m.webp`.
 8. **[Julen] Notas internas en repo público** (G): sacarlas del repositorio o hacerlo privado (Pages privado requiere GitHub Pro).
 9. ~~Texto alternativo de `tl-1`~~ hecho el 2026-12-23, sin subir a la web.
-10. **Batería** (P): el cielo se repinta sin parar; bajar a 30 fps en reposo.
+10. ~~Batería~~ hecho el 2026-12-23 (30 fps en reposo), sin subir a la web.
 11. ~~Sobre mí~~: Julen lo da por bueno como está (2026-12-23).
 12. **[Julen] Textos** (P): revisar el euskera (web y CV) y los de la galería de Tiempo libre.
 13. **[Julen] Probar en su móvil** la entrada y la ruta de estrellas; decir qué modelo es.
 14. **[Julen] Cloudflare** (P): cabeceras de seguridad y caché larga para los ficheros con `?v=` (GitHub Pages no deja).
-15. **Detalles móviles** (P): letra del código a 10 px en 320 px; enlace del logo de 21 px de alto; en móvil apaisado «Sobre mí» queda bajo el borde.
-16. **404 solo en castellano** (P) y datos estructurados: «Attention to diversity» (en) y «Web garapeneko» (eu).
+15. ~~Detalles móviles~~ hecho el 2026-12-23, sin subir a la web.
+16. ~~404 en tres idiomas y datos estructurados~~ hecho el 2026-12-23, sin subir a la web.
 17. **[Julen] README** (P): dice «estudiante, titulación 2028» y la web dice «titulado». Alinear.
-18. **Limpieza** (P): ficheros sin usar que se publican (`CaraJulen2026.png`, JPG duplicados), captura vieja, ramas antiguas, §1-§6 de estas notas desfasados, prueba `taste/`.
+18. ~~Limpieza~~ hecha el 2026-12-23 (los originales ya no se publican; notas al día), sin subir. **[Julen]** decidir si se borran las ramas antiguas y la prueba `taste/`.
 19. **Pendientes de diseño** (P): foto de portada de 700 px (blanda en 4K); la pastilla del menú anima `width` en vez de `transform`; ancho del botón «CV desarrollo»; filete ámbar en la cordillera (opcional).
 20. **Inmersión también en la cara y «Sobre mí»** (pedido por Julen, 2026-12-23): desde la portada, el mismo zoom hacia dentro que el monte y el portátil.
 21. **Menú de ordenador nuevo** (pedido por Julen, 2026-12-23) (G): replantearlo con algo original; enseñar antes varios prototipos en una imagen.
