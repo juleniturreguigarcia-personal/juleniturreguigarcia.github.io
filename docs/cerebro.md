@@ -111,7 +111,7 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 16. ~~404 en tres idiomas y datos estructurados~~ hecho el 2026-12-23, sin subir a la web.
 17. **[Julen] README** (P): dice «estudiante, titulación 2028» y la web dice «titulado». Alinear.
 18. ~~Limpieza~~ hecha el 2026-12-23 (los originales ya no se publican; notas al día), sin subir. **[Julen]** decidir si se borran las ramas antiguas y la prueba `taste/`.
-19. **Pendientes de diseño** (P): foto de portada de 700 px (blanda en 4K); la pastilla del menú anima `width` en vez de `transform`; ancho del botón «CV desarrollo»; filete ámbar en la cordillera (opcional).
+19. **Pendientes de diseño** (P): **[Julen]** foto de portada de 700 px (blanda en 4K), hace falta el original en grande; filete ámbar en la cordillera (opcional, elegir). La pastilla del menú se resuelve con el menú nuevo (21). El botón «CV desarrollo» se revisó el 2026-12-23 y se ve bien.
 20. **Inmersión también en la cara y «Sobre mí»** (pedido por Julen, 2026-12-23): desde la portada, el mismo zoom hacia dentro que el monte y el portátil.
 21. **Menú de ordenador nuevo** (pedido por Julen, 2026-12-23) (G): replantearlo con algo original; enseñar antes varios prototipos en una imagen.
 
