@@ -116,6 +116,8 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 17. **[Julen] README** (P): dice «estudiante, titulación 2028» y la web dice «titulado». Alinear.
 18. **Limpieza** (P): ficheros sin usar que se publican (`CaraJulen2026.png`, JPG duplicados), captura vieja, ramas antiguas, §1-§6 de estas notas desfasados, prueba `taste/`.
 19. **Pendientes de diseño** (P): foto de portada de 700 px (blanda en 4K); la pastilla del menú anima `width` en vez de `transform`; ancho del botón «CV desarrollo»; filete ámbar en la cordillera (opcional).
+20. **Inmersión también en la cara y «Sobre mí»** (pedido por Julen, 2026-12-23): desde la portada, el mismo zoom hacia dentro que el monte y el portátil.
+21. **Menú de ordenador nuevo** (pedido por Julen, 2026-12-23) (G): replantearlo con algo original; enseñar antes varios prototipos en una imagen.
 
 Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al publicarlo, quitar `CV_desarrollo_*.pdf` de `.gitignore` y activar el botón.
 
