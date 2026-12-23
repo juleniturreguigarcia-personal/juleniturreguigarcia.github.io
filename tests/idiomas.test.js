@@ -42,3 +42,15 @@ test('en euskera, el CV en euskera va antes que el de castellano', () => {
     cvs.forEach((l, i) => assert.strictEqual(l, i % 2 ? 'es' : 'eu', p));
   }
 });
+
+test('la 404 habla el idioma de la dirección pedida (en y eu)', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '404.html'), 'utf8');
+  const codigo = html.match(/<script id="idioma-404">([\s\S]*?)<\/script>/)[1];
+  for (const [ruta, lang, boton] of [['/en/nada', 'en', 'Back to home'], ['/eu/x/y', 'eu', 'Itzuli hasierara'], ['/nada', 'es', null]]) {
+    const nodos = {}, nodo = s => (nodos[s] ||= { lastChild: {}, setAttribute(k, v) { this[k] = v; } });
+    const document = { documentElement: { lang: 'es' }, querySelector: nodo, querySelectorAll: s => [0, 1, 2, 3].map(i => nodo(s + i)) };
+    new Function('document', 'location', codigo)(document, { pathname: ruta });
+    assert.strictEqual(document.documentElement.lang, lang);
+    assert.strictEqual(nodos['.botones a'] ? nodos['.botones a'].lastChild.textContent : null, boton);
+  }
+});

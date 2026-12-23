@@ -12,7 +12,7 @@
   <!-- Las versiones (?v=...) las añade automáticamente el hook pre-commit -->
   <link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/bodoni-moda-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" type="text/css" href="/css/estilo.css?v=d3e15501" />
+  <link rel="stylesheet" type="text/css" href="/css/estilo.css?v=b694703a" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
@@ -55,6 +55,30 @@
     </div>
   </footer>
 
+  <!-- GitHub Pages solo tiene una 404: se traduce según la dirección pedida -->
+  <script id="idioma-404">
+    (function () {
+      var l = (location.pathname.match(/^\/(en|eu)\//) || [])[1];
+      if (!l) return;
+      var t = {
+        en: ['Page not found — Julen Iturregui García', 'Skip to content', ['Home', 'Youth work', 'Development', 'About me'], 'Menu', 'Trail with <em>no way out.</em>', 'This page doesn’t exist or has moved. Head back home and we’ll pick up the trail.', 'Back to home'],
+        eu: ['Orria ez da aurkitu — Julen Iturregui García', 'Joan edukira', ['Hasiera', 'Aisialdia', 'Webgintza', 'Nor naiz'], 'Menua', 'Irteerarik gabeko <em>bidea.</em>', 'Orri hau ez dago edo lekuz aldatu da. Itzuli hasierara eta jarrai dezagun bidea.', 'Itzuli hasierara']
+      }[l], q = function (s) { return document.querySelector(s); };
+      document.documentElement.lang = l;
+      document.title = t[0];
+      q('.salto').textContent = t[1];
+      Array.prototype.forEach.call(document.querySelectorAll('#menu a'), function (a, i) {
+        a.lastChild.textContent = t[2][i];
+        a.setAttribute('href', '/' + l + ['/', '/tiempo-libre/', '/desarrollo/', '/sobre-mi/'][i] + 'index.html');
+      });
+      q('.menu-boton').textContent = t[3];
+      q('h1').innerHTML = t[4];
+      q('.lead').textContent = t[5];
+      q('.botones a').lastChild.textContent = t[6];
+      q('.botones a').setAttribute('href', '/' + l + '/index.html');
+      q('.logo').setAttribute('href', '/' + l + '/index.html');
+    })();
+  </script>
   <script src="/js/cielo.js?v=fc1893a4" defer></script>
   <script src="/js/main.js?v=db95aed2" defer></script>
 </body>

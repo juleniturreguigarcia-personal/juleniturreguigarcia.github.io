@@ -119,3 +119,11 @@
   .panel .botones { margin-top: .35rem; }
   .panel .boton { min-height: 3.4rem; padding-block: .5rem; font-size: 1.05rem; }
 }
+
+/* Móvil apaisado: foto y textos algo menores para que «Sobre mí» no quede bajo el borde */
+@media (orientation: landscape) and (max-height: 30em) {
+  .escena { --cara: 40svh; padding-bottom: .5rem; }
+  .quien { gap: .25rem; }
+  .quien p { font-size: .9rem; line-height: 1.35; }
+  .puerta[data-puerta="yo"] { margin-top: 0; }
+}

@@ -227,7 +227,7 @@ em { font-style: italic; }
 @keyframes cfg-cursor { 50% { opacity: 0; } }
 @keyframes cfg-luz { from { opacity: 0; } }
 @keyframes cfg-brillo { 50% { opacity: .4; } }
-.codigo { font: 400 clamp(.64rem, 3.15vw, .92rem)/1.85 var(--mono); }
+.codigo { font: 400 clamp(.72rem, 3.15vw, .92rem)/1.85 var(--mono); }
 .codigo pre { margin: 0; padding: clamp(.6rem, 2vw, 1.4rem); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .codigo .c { color: var(--suave); } .codigo .k { color: var(--cian); } .codigo .s { color: var(--ambar); }
 
@@ -539,3 +539,5 @@ html:not(.js) .proy { grid-area: auto; }
 .proy .stack { margin-top: 1.4rem; font: 400 .85rem/1.5 var(--mono); color: var(--cian); }
 .cuello { width: 3.2rem; height: 2.2rem; margin-inline: auto; background: linear-gradient(#1d5560, #0c2a31); }
 .base { width: 11rem; height: .7rem; margin-inline: auto; border-radius: .5rem .5rem 2px 2px; background: linear-gradient(#236a77, #0c2a31); }
+/* El logo mide poco para el dedo: crece la zona que se toca, no el dibujo */
+.cabecera .logo { padding-block: .75rem; margin-block: -.75rem; }
