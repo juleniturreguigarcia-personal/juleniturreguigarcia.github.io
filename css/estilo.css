@@ -332,6 +332,10 @@ html.llegando main, html.llegando .cabecera, html.llegando .ruta { animation: ll
 html.llegando #inicio .rev { opacity: 1; transform: none; transition: none; }
 html.llegando main { transform-origin: 50% 40vh; --llega: .82; }
 @keyframes llegar { from { opacity: 0; scale: var(--llega, 1); } }
+/* Al volver a la portada, lo contrario: la página se va al fondo */
+html.saliendo main, html.saliendo .cabecera, html.saliendo .ruta, html.saliendo .pie { animation: irse .6s forwards cubic-bezier(.6,0,.8,.4); }
+html.saliendo main { transform-origin: 50% var(--centro, 40vh); }
+@keyframes irse { to { opacity: 0; scale: .6; } }
 
 /* ---------- Ruta de estrellas (lateral) ---------- */
 .ruta { position: fixed; z-index: 40; left: .5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }

@@ -41,12 +41,13 @@
   }
   function activa() { return elegida === null ? animacion() : elegida; }
 
-  /* Ráfaga de viaje: las estrellas pasan de largo desde el centro. fuerza de 0 a 1 */
+  /* Ráfaga de viaje: las estrellas pasan de largo desde el centro. fuerza de 0 a 1.
+     Con t negativo van al revés, hacia dentro: es el viaje de vuelta */
   function rafaga(g, estrellas, W, H, fuerza, t) {
     var lejos = Math.hypot(W, H) / 2;
     g.strokeStyle = '#fff8ea';
     for (var i = 0; i < 220; i++) {
-      var s = estrellas[i], ang = Math.atan2(s.y, s.x), k = (s.f / 6 + t * 0.0009 * (0.5 + s.d)) % 1;
+      var s = estrellas[i], ang = Math.atan2(s.y, s.x), k = (((s.f / 6 + t * 0.0009 * (0.5 + s.d)) % 1) + 1) % 1;
       var r = 30 + k * k * lejos, cola = r * (1 - 0.6 * fuerza * s.d), c = Math.cos(ang), n = Math.sin(ang);
       g.globalAlpha = fuerza * Math.min(1, k * 3); g.lineWidth = s.r;
       g.beginPath(); g.moveTo(W / 2 + c * cola, H / 2 + n * cola); g.lineTo(W / 2 + c * r, H / 2 + n * r); g.stroke();
@@ -116,7 +117,8 @@
         fuerza = Math.max(0, 1 - (ahora - llegaEn) / 900);
       }
       if (salida !== null) fuerza = Math.min(1, (ahora - salida) / 450); // de vuelta a la portada
-      if (mueve && fuerza) rafaga(g, estrellas, W, H, fuerza, ahora);
+      var atras = salida !== null || !!(opciones.atras && opciones.atras());
+      if (mueve && fuerza) rafaga(g, estrellas, W, H, fuerza, atras ? -ahora : ahora);
 
       if (mueve) { fugaces(ahora); rastro(ahora); }
       g.globalAlpha = 1;
@@ -196,16 +198,21 @@
   var lienzo = document.querySelector('canvas.cielo:not([data-manual])');
   if (lienzo) {
     var cielo = montar(lienzo, { llegando: llegada() }), logo = document.querySelector('a.logo'), yendo = 0;
-    // Vuelta a la portada (logo o «Inicio»): la misma ráfaga que al entrar
+    // Vuelta a la portada (logo o «Inicio»): lo contrario de entrar. La página se aleja y las estrellas van hacia dentro
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a');
       if (!logo || !a || a.href !== logo.href || !activa() || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       if (yendo) return;
-      try { sessionStorage.setItem('rafaga', '1'); } catch (err) { /* llega sin ráfaga */ }
+      // de dónde venimos, para que la portada salga de ese dibujo (o de la cara)
+      var de = { 'pg-tl': 'tl', 'pg-dv': 'dv', 'pg-neutro': 'yo' }[document.body.className.split(' ')[0]];
+      try { if (de) sessionStorage.setItem('vuelta', de); } catch (err) { /* llega sin viaje */ }
+      var raiz = document.documentElement;
+      raiz.style.setProperty('--centro', (window.scrollY + window.innerHeight * 0.4) + 'px'); // se aleja hacia el centro de lo que se ve
+      raiz.classList.add('saliendo');
       cielo.salir();
-      yendo = setTimeout(function () { location.href = a.href; }, 450);
+      yendo = setTimeout(function () { location.href = a.href; }, 600);
     });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { yendo = 0; cielo.quieto(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { yendo = 0; document.documentElement.classList.remove('saliendo'); cielo.quieto(); } });
   }
 })();

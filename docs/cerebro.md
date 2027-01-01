@@ -207,3 +207,5 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-23 · Primer toque sin parón y fotos ligeras en móvil. Commit local, sin subir.
 - 2026-12-23 · Camiseta difuminada en la foto del campamento. Vídeo de la galería: hecha una prueba en `.superpowers/` (sin publicar), pendiente de que Julen decida. Commit local, sin subir.
 - 2027-01-01 · Cielo a 2x como mucho, medidas de la portada guardadas, apariciones un poco antes, menú de móvil con el fondo inerte, vuelta a la portada con ráfaga, zoom en la cara y pruebas automáticas en GitHub (`.github/workflows/pruebas.yml`). Publicado el 2027-01-01.
+- 2027-01-01 · Arreglado: al volver a la portada los dibujos y la estrella de «Sobre mí» salían descentrados (se guardaban medidas durante la llegada con zoom). Publicado. Vuelta rehecha como la contraria de entrar (elegido por Julen: la página se aleja, estrellas hacia dentro, se sale del monte, el portátil o la cara; ~2 s). Publicado el 2027-01-01.
+- 2027-01-01 · Vuelta: primero llegan la foto y los dibujos, las letras (y la estrella de «Sobre mí») salen las últimas. Aprobado y publicado el 2027-01-01.

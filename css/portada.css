@@ -80,6 +80,13 @@
 .lejos .escena > * { opacity: 0; visibility: hidden; }
 .lejos .escena > .foto { transform: scale(1.35); }
 .lejos.de-yo .escena > .foto { transform: scale(2.6); transform-origin: 50% 40%; }
+.escena > .foto { transform-origin: 50% 40%; }
+/* Volviendo de una página: se empieza ya dentro, sin la aparición de la primera visita */
+html.volviendo .pg-portada .foto, html.volviendo .pg-portada .quien, html.volviendo .puerta b { animation: none; }
+.sin-trans .escena > *, .sin-trans .cabecera { transition: none; }
+html.volviendo .quien, html.volviendo .puerta b, html.volviendo .cabecera { transition: opacity .5s; }
+.sin-letras .escena > .quien, .sin-letras .puerta b, .pg-portada.sin-letras .cabecera { opacity: 0; }
+.sin-letras.lejos:not(.de-yo) .escena > .foto { transform: none; } /* vuelve fundiéndose en su sitio, sin pisar el dibujo */
 .pg-portada .cabecera { transition: opacity .35s, visibility .35s; }
 .pg-portada.entrando .cabecera { opacity: 0; visibility: hidden; }
 .lejos { overflow: hidden; cursor: pointer; } /* el cursor también hace que Safari avise del toque en el cielo */

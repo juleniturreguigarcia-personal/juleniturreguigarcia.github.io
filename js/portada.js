@@ -78,8 +78,12 @@
   function medidas(id) {
     if (guardadas[id]) return guardadas[id];
     var r = puertas[id].disco.getBoundingClientRect();
-    return (guardadas[id] = { x: r.left + r.width / 2, y: r.top + r.height / 2, radio: r.width / 2 / 1.13 });
+    var m = { x: r.left + r.width / 2, y: r.top + r.height / 2, radio: r.width / 2 / 1.13 };
+    if (!llegando()) guardadas[id] = m;
+    return m;
   }
+  // Mientras la portada llega con zoom, las posiciones aún se mueven: no se guardan
+  function llegando() { var m = document.querySelector('main'); return !!(m.getAnimations && m.getAnimations().length); }
   function remedir() { guardadas = {}; repintar(); }
   function meta(id) {
     if (!id) return casa;
@@ -87,7 +91,8 @@
     if (techo === undefined) {
       var panel = paneles[id], oculto = panel.hidden; // se mide aunque aún no se vea
       panel.hidden = false;
-      techo = guardadas['techo-' + id] = panel.getBoundingClientRect().top;
+      techo = panel.getBoundingClientRect().top;
+      if (!llegando()) guardadas['techo-' + id] = techo;
       panel.hidden = oculto;
     }
     return destino(medidas(id), { w: innerWidth, h: innerHeight, techo: techo });
@@ -97,9 +102,12 @@
 
   function camara() {
     if (entrada) {
-      entrada.t = avance(performance.now() - entrada.t0, 1300, Cielo.animacion());
-      cam = dentro(entrada.punto, entrada.radio, { w: innerWidth, h: innerHeight }, entrada.de, entrada.t);
-      if (entrada.t === 1) irse();
+      var hecho = avance(performance.now() - entrada.t0, 1300, Cielo.animacion());
+      entrada.t = entrada.atras ? 1 - hecho : hecho;
+      entrada.hecho = hecho;
+      var p = entrada.atras ? sitio(abierto) : entrada; // al volver se mide en cada paso: la página aún está cargando
+      cam = dentro(p.punto, p.radio, { w: innerWidth, h: innerHeight }, entrada.de, entrada.t);
+      if (hecho === 1) { if (entrada.atras) terminarVuelta(); else irse(); }
     } else if (viaje) {
       var t = avance(performance.now() - viaje.t0, viaje.dur, Cielo.animacion()), k = suave(t), a = viaje.a, b = meta(abierto);
       cam.x = a.x + (b.x - a.x) * k; cam.y = a.y + (b.y - a.y) * k;
@@ -112,17 +120,47 @@
   }
 
   function entrar(url) {
-    var m = medidas(abierto), u = m.radio / 76, c = CENTRO[abierto];
+    var s = sitio(abierto);
     paneles[abierto].hidden = true;
     cuerpo.classList.add('entrando');
-    lanzar({ x: m.x + c[0] * u, y: m.y + c[1] * u }, m.radio, url);
+    lanzar(s.punto, s.radio, url);
+  }
+  /* Dónde se mete la cámara (o de dónde sale): el centro del dibujo, o la cara */
+  function sitio(id) {
+    if (id === 'yo') return caraEn;
+    var m = medidas(id), u = m.radio / 76, c = CENTRO[id];
+    return { punto: { x: m.x + c[0] * u, y: m.y + c[1] * u }, radio: m.radio };
+  }
+  var caraEn = null; // se mide antes de agrandar la foto
+  function medirCara() {
+    var r = cara.querySelector('img').getBoundingClientRect();
+    caraEn = { punto: { x: r.left + r.width / 2, y: r.top + r.height * 0.4 }, radio: r.width / 2 };
+  }
+
+  /* La vuelta desde una página: el viaje de entrar, al revés */
+  function volverDe(id) {
+    medirCara();
+    abierto = id;
+    entrada = { de: casa, t0: performance.now(), t: 1, atras: true };
+    raiz.classList.add('volviendo');
+    cuerpo.classList.add('sin-trans', 'sin-letras', 'lejos', 'entrando'); // las letras, lo último
+    if (id === 'yo') cuerpo.classList.add('de-yo');
+    void cuerpo.offsetWidth; // aplica el punto de partida sin transición
+    cuerpo.classList.remove('sin-trans');
+    // la cara se aleja desde el principio si vienes de «Sobre mí»; si no, aparece cuando el dibujo ya es pequeño
+    setTimeout(function () { cuerpo.classList.remove('lejos', 'entrando', 'de-yo'); }, id === 'yo' ? 100 : 900);
+    Object.keys(puertas).forEach(function (k) { if (k !== id || k === 'yo') puertas[k].presencia = 0; });
+  }
+  function terminarVuelta() {
+    entrada = null; abierto = null; cam = { x: 0, y: 0, z: 1 };
+    setTimeout(function () { cuerpo.classList.remove('sin-letras'); }, 250); // con los dibujos ya en su sitio
   }
   /* La cara y «Sobre mí»: el mismo viaje hacia dentro, directo y sin parada */
   function entrarEnMi(url) {
-    var r = cara.querySelector('img').getBoundingClientRect();
+    medirCara();
     abierto = 'yo';
     cuerpo.classList.add('lejos', 'entrando', 'de-yo');
-    lanzar({ x: r.left + r.width / 2, y: r.top + r.height * 0.4 }, r.width / 2, url);
+    lanzar(caraEn.punto, caraEn.radio, url);
   }
   function lanzar(punto, radio, url) {
     entrada = { de: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), t: 0, url: url, punto: punto, radio: radio };
@@ -206,7 +244,7 @@
   var inicio = null;
   function dibujar(g, v) {
     if (v.ahora && inicio === null) inicio = v.ahora;
-    var f = v.ahora ? fases(v.ahora - inicio) : fases(1e9);
+    var f = v.ahora && !raiz.classList.contains('volviendo') ? fases(v.ahora - inicio) : fases(1e9); // al volver, ya dibujadas
     Object.keys(puertas).forEach(function (id) {
       var p = puertas[id], m = medidas(id), z = v.cam.z;
       var ox = v.w / 2 + (m.x - v.w / 2 - v.cam.x) * z - v.raton.x * 14;
@@ -215,6 +253,8 @@
       p.brillo = v.ahora ? p.brillo + (activo - p.brillo) * 0.06 : activo;
       // mientras estás en una, las demás se apagan para no estorbar al panel
       var ve = abierto && abierto !== id ? 0 : 1;
+      if (entrada && entrada.atras && entrada.hecho > 0.7) ve = 1; // los otros dibujos llegan antes que las letras
+      if (id === 'yo' && cuerpo.classList.contains('sin-letras')) ve = 0; // la estrella acompaña a su texto
       p.presencia = v.ahora ? p.presencia + (ve - p.presencia) * 0.05 : ve;
       var q = p.presencia, R = m.radio * z, e = R / 76, raiz = Math.sqrt(z);
       if (!p.trazos.length) { estrella(g, ox, oy, (2 + 2.2 * p.brillo) * raiz, p.color, q * (0.8 + 0.2 * p.brillo)); return; }
@@ -301,11 +341,15 @@
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     viaje = null; abierto = null; origen = null; entrada = null;
+    cam = { x: 0, y: 0, z: 1 };
     for (var k in paneles) paneles[k].hidden = true;
-    cuerpo.classList.remove('lejos', 'entrando', 'de-yo');
+    cuerpo.classList.remove('lejos', 'entrando', 'de-yo', 'sin-letras');
     remedir();
   });
 
   raiz.classList.add('con-atlas'); // oculta las imágenes sueltas: las pinta el canvas
-  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { llegando: Cielo.llegada(), camara: camara, capa: dibujar, ocupado: function () { return !!(viaje || entrada); }, rafaga: function () { return entrada ? entrada.t : 0; } });
+  var de = null;
+  try { de = sessionStorage.getItem('vuelta'); sessionStorage.removeItem('vuelta'); } catch (e) { /* sin almacenamiento, sin viaje */ }
+  if (puertas[de] && Cielo.animacion()) volverDe(de);
+  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { atras: function () { return !!(entrada && entrada.atras); }, llegando: Cielo.llegada(), camara: camara, capa: dibujar, ocupado: function () { return !!(viaje || entrada); }, rafaga: function () { return entrada ? entrada.t : 0; } });
 })();
