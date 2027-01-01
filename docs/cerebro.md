@@ -81,6 +81,7 @@ Páginas (arriba) · `css/estilo.css` y `css/portada.css` · `js/cielo.js`, `por
 - 2026-12-22: la web crece con la pantalla (desde 1440 px de ancho) y las rayas separadoras van de lado a lado. El botón de animación, solo icono (Julen descartó el texto al lado).
 - 2026-12-22: Julen pide publicar el rediseño v2 (fusionado en `main`). Recyclon se nombra con su permiso.
 - 2026-12-22: la web arranca animada aunque el sistema pida «reducir movimiento» (decisión de Julen: no veía las animaciones); se quitan con el botón.
+- 2027-01-01 · Desde la portada, la cara y «Sobre mí» tienen el mismo zoom que el monte y el portátil (sin parada). Volver a la portada (logo o «Inicio») hace la ráfaga de estrellas.
 
 ## 8. Sistema de CV
 - Fuente: `cv/tiempo-libre.html` (ES), `cv/tiempo-libre.eu.html` (euskera, traducción de Claude **pendiente de revisar por Julen**, sobre todo nombres de títulos), `cv/desarrollo.html` (ES), `cv/desarrollo.en.html`; estilos `cv/cv.css`; assets en `cv/assets/` (cabeceras y fotos recortadas extraídas de sus PDF), `cv/fuentes/` (Poppins), `cv/qr-web.svg`.
@@ -114,6 +115,7 @@ Lista de la auditoría del 2026-12-22, por importancia. (P = cambio pequeño, G 
 19. **Pendientes de diseño** (P): **[Julen]** foto de portada de 700 px (blanda en 4K), hace falta el original en grande; filete ámbar en la cordillera (opcional, elegir). La pastilla del menú se resuelve con el menú nuevo (21). El botón «CV desarrollo» se revisó el 2026-12-23 y se ve bien.
 20. **Inmersión también en la cara y «Sobre mí»** (pedido por Julen, 2026-12-23): desde la portada, el mismo zoom hacia dentro que el monte y el portátil.
 21. **Menú de ordenador nuevo** (pedido por Julen, 2026-12-23) (G): replantearlo con algo original; enseñar antes varios prototipos en una imagen.
+22. **[Julen] Probar en Safari (iPhone)**: Firefox probado el 2027-01-01 (Playwright, sin fallos). WebKit no arranca en este equipo: Windows bloquea sus librerías sin firma. El punto 20 está hecho, pendiente de su visto bueno.
 
 Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al publicarlo, quitar `CV_desarrollo_*.pdf` de `.gitignore` y activar el botón.
 
@@ -204,3 +206,4 @@ Para más adelante: `/desarrollo/` y su CV con las prácticas (mayo 2027); al pu
 - 2026-12-22 · Cian suavizado: de #3fd4e0 a #66b5be (opción B, elegida por Julen). Sustituye al valor de §4. Commit local, sin subir.
 - 2026-12-23 · Primer toque sin parón y fotos ligeras en móvil. Commit local, sin subir.
 - 2026-12-23 · Camiseta difuminada en la foto del campamento. Vídeo de la galería: hecha una prueba en `.superpowers/` (sin publicar), pendiente de que Julen decida. Commit local, sin subir.
+- 2027-01-01 · Cielo a 2x como mucho, medidas de la portada guardadas, apariciones un poco antes, menú de móvil con el fondo inerte, vuelta a la portada con ráfaga, zoom en la cara y pruebas automáticas en GitHub (`.github/workflows/pruebas.yml`). Publicado el 2027-01-01.

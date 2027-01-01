@@ -56,16 +56,27 @@
   /* En reposo basta con 30 imágenes por segundo (ahorra batería) */
   function toca(ahora, ultimo, activo) { return activo || ahora - ultimo >= 30; }
 
+  /* Tope de 2: en móviles de pantalla triple se pintaban 9 píxeles por punto sin notarse */
+  function densidad(dpr) { return Math.min(dpr || 1, 2); }
+
+  /* ¿Venimos de un viaje («Entrar» o la vuelta a la portada)? Se mira una vez y se olvida */
+  function llegada() {
+    var llegando = false;
+    try { llegando = !!sessionStorage.getItem('rafaga'); sessionStorage.removeItem('rafaga'); } catch (e) { /* sin almacenamiento, sin ráfaga */ }
+    if (llegando && activa()) document.documentElement.classList.add('llegando');
+    return llegando;
+  }
+
   /* Pinta el cielo en un canvas. camara(): {x, y, z} · capa(g, vista): dibuja encima */
   function montar(canvas, opciones) {
     opciones = opciones || {};
     var g = canvas.getContext('2d'), estrellas = crearEstrellas(700, SEMILLA);
     var W = 0, H = 0, raton = { x: 0, y: 0 }, estela = [], fugaz = null, proxima = 4000, pedido = 0;
-    var antes = { x: 0, y: 0, z: 1 }, llegada = null;
+    var antes = { x: 0, y: 0, z: 1 }, llegaEn = null, salida = null;
     var ultimo = 0, despierto = 0, activo = true; // despierto: hasta cuándo pintar a toda velocidad
 
     function medir() {
-      var d = window.devicePixelRatio || 1;
+      var d = densidad(window.devicePixelRatio);
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W * d; canvas.height = H * d;
       g.setTransform(d, 0, 0, d, 0, 0);
@@ -101,9 +112,10 @@
 
       var fuerza = opciones.rafaga ? opciones.rafaga() : 0;
       if (mueve && opciones.llegando) { // venimos de «Entrar»: la ráfaga se va frenando
-        if (llegada === null) llegada = ahora;
-        fuerza = Math.max(0, 1 - (ahora - llegada) / 900);
+        if (llegaEn === null) llegaEn = ahora;
+        fuerza = Math.max(0, 1 - (ahora - llegaEn) / 900);
       }
+      if (salida !== null) fuerza = Math.min(1, (ahora - salida) / 450); // de vuelta a la portada
       if (mueve && fuerza) rafaga(g, estrellas, W, H, fuerza, ahora);
 
       if (mueve) { fugaces(ahora); rastro(ahora); }
@@ -154,7 +166,7 @@
       if (activa()) estela.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     }, { passive: true });
     medir(); pedir();
-    return { pintar: despertar };
+    return { pintar: despertar, salir: function () { salida = performance.now(); despertar(); }, quieto: function () { salida = null; despertar(); } };
   }
 
   /* Botón para poner o quitar la animación */
@@ -175,7 +187,7 @@
     (document.getElementById('menu') || document.body).appendChild(b);
   }
 
-  var Cielo = { azar: azar, crearEstrellas: crearEstrellas, animacion: activa, fijarAnimacion: fijarAnimacion, toca: toca, montar: montar };
+  var Cielo = { azar: azar, crearEstrellas: crearEstrellas, animacion: activa, fijarAnimacion: fijarAnimacion, toca: toca, densidad: densidad, llegada: llegada, montar: montar };
   if (typeof module !== 'undefined') module.exports = Cielo;
   if (typeof window === 'undefined') return;
   window.Cielo = Cielo;
@@ -183,9 +195,17 @@
   // La portada monta su propio cielo (con cámara y constelaciones)
   var lienzo = document.querySelector('canvas.cielo:not([data-manual])');
   if (lienzo) {
-    var llegando = false;
-    try { llegando = !!sessionStorage.getItem('rafaga'); sessionStorage.removeItem('rafaga'); } catch (e) { /* sin almacenamiento, sin ráfaga */ }
-    if (llegando && activa()) document.documentElement.classList.add('llegando');
-    montar(lienzo, { llegando: llegando });
+    var cielo = montar(lienzo, { llegando: llegada() }), logo = document.querySelector('a.logo'), yendo = 0;
+    // Vuelta a la portada (logo o «Inicio»): la misma ráfaga que al entrar
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!logo || !a || a.href !== logo.href || !activa() || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (yendo) return;
+      try { sessionStorage.setItem('rafaga', '1'); } catch (err) { /* llega sin ráfaga */ }
+      cielo.salir();
+      yendo = setTimeout(function () { location.href = a.href; }, 450);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { yendo = 0; cielo.quieto(); } });
   }
 })();

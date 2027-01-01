@@ -41,7 +41,7 @@
       entradas.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
       });
-    }, { threshold: 0.15 });
+    }, { rootMargin: '0px 0px 10% 0px' }); // empieza un poco antes de asomar: sin huecos al bajar rápido
     objetivos.forEach(function (el, i) { el.style.setProperty('--d', ((i % 5) * 0.08) + 's'); obs.observe(el); });
   }
 
@@ -127,15 +127,21 @@
   var boton = document.querySelector('.menu-boton');
   if (boton) {
     // El foco solo se mueve con teclado: al tocar, dejaba un marco naranja alrededor
-    var cerrar = function (teclado) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.textContent = TX.menu; if (teclado) boton.focus(); };
+    // Con el menú abierto, lo de detrás no recibe ni teclado ni lector de pantalla
+    var detras = function (si) { document.querySelectorAll('main, footer, .ruta, .salto, .logo').forEach(function (el) { el.inert = si; }); };
+    var cerrar = function (teclado) { if (!document.body.classList.contains('menu-abierto')) return; document.body.classList.remove('menu-abierto'); detras(false); boton.setAttribute('aria-expanded', 'false'); boton.textContent = TX.menu; if (teclado) boton.focus(); };
     boton.addEventListener('click', function (e) {
       var abierto = document.body.classList.toggle('menu-abierto');
       boton.setAttribute('aria-expanded', abierto);
       boton.textContent = abierto ? TX.cerrar : TX.menu;
+      detras(abierto);
       if (abierto && e.detail === 0) pildora.querySelector(':scope > a').focus(); // detail 0 = Intro o espacio
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
     pildora.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(e.detail === 0); });
+    // Al pasar a pantalla ancha el menú deja de ser una hoja: se cierra
+    var ancha = window.matchMedia('(min-width: 64em)');
+    if (ancha.addEventListener) ancha.addEventListener('change', function () { cerrar(false); });
     // También se cierra tocando fuera (el velo es de la cabecera) o deslizando la hoja hacia abajo
     var cabecera = boton.closest('.cabecera'), desde = null;
     cabecera.addEventListener('click', function (e) { if (e.target === cabecera) cerrar(false); });

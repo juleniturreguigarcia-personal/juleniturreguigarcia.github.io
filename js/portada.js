@@ -51,6 +51,7 @@
   var raiz = document.documentElement, cuerpo = document.body, casa = { x: 0, y: 0, z: 1 };
   var cam = { x: 0, y: 0, z: 1 }, viaje = null, abierto = null, origen = null, entrada = null, cielo;
   var CENTRO = { tl: [0, 8], dv: [0, -9] }; // la pantalla del portátil y el corazón del monte
+  var guardadas = {}; // medidas en pantalla: solo cambian al redimensionar, desplazar o cargar
   var puertas = {}, paneles = {};
   var estilo = getComputedStyle(raiz);
 
@@ -75,15 +76,20 @@
   }
 
   function medidas(id) {
+    if (guardadas[id]) return guardadas[id];
     var r = puertas[id].disco.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2, radio: r.width / 2 / 1.13 };
+    return (guardadas[id] = { x: r.left + r.width / 2, y: r.top + r.height / 2, radio: r.width / 2 / 1.13 });
   }
+  function remedir() { guardadas = {}; repintar(); }
   function meta(id) {
     if (!id) return casa;
-    var panel = paneles[id], oculto = panel.hidden; // se mide aunque aún no se vea
-    panel.hidden = false;
-    var techo = panel.getBoundingClientRect().top;
-    panel.hidden = oculto;
+    var techo = guardadas['techo-' + id];
+    if (techo === undefined) {
+      var panel = paneles[id], oculto = panel.hidden; // se mide aunque aún no se vea
+      panel.hidden = false;
+      techo = guardadas['techo-' + id] = panel.getBoundingClientRect().top;
+      panel.hidden = oculto;
+    }
     return destino(medidas(id), { w: innerWidth, h: innerHeight, techo: techo });
   }
   function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
@@ -92,8 +98,7 @@
   function camara() {
     if (entrada) {
       entrada.t = avance(performance.now() - entrada.t0, 1300, Cielo.animacion());
-      var m0 = medidas(abierto), u = m0.radio / 76, c = CENTRO[abierto];
-      cam = dentro({ x: m0.x + c[0] * u, y: m0.y + c[1] * u }, m0.radio, { w: innerWidth, h: innerHeight }, entrada.de, entrada.t);
+      cam = dentro(entrada.punto, entrada.radio, { w: innerWidth, h: innerHeight }, entrada.de, entrada.t);
       if (entrada.t === 1) irse();
     } else if (viaje) {
       var t = avance(performance.now() - viaje.t0, viaje.dur, Cielo.animacion()), k = suave(t), a = viaje.a, b = meta(abierto);
@@ -107,9 +112,20 @@
   }
 
   function entrar(url) {
+    var m = medidas(abierto), u = m.radio / 76, c = CENTRO[abierto];
     paneles[abierto].hidden = true;
     cuerpo.classList.add('entrando');
-    entrada = { de: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), t: 0, url: url };
+    lanzar({ x: m.x + c[0] * u, y: m.y + c[1] * u }, m.radio, url);
+  }
+  /* La cara y «Sobre mí»: el mismo viaje hacia dentro, directo y sin parada */
+  function entrarEnMi(url) {
+    var r = cara.querySelector('img').getBoundingClientRect();
+    abierto = 'yo';
+    cuerpo.classList.add('lejos', 'entrando', 'de-yo');
+    lanzar({ x: r.left + r.width / 2, y: r.top + r.height * 0.4 }, r.width / 2, url);
+  }
+  function lanzar(punto, radio, url) {
+    entrada = { de: { x: cam.x, y: cam.y, z: cam.z }, t0: performance.now(), t: 0, url: url, punto: punto, radio: radio };
     setTimeout(irse, 1800); // por si el navegador deja de pintar a medias
     repintar();
   }
@@ -251,6 +267,13 @@
   // un toque mientras vuela no se pierde: llega de golpe
   document.addEventListener('click', function () { if (viaje && abierto) viaje.dur = 1; }, true);
   ['tl', 'dv'].forEach(function (id) { puertas[id].a.addEventListener('click', function (e) { alPulsar(e, id); }); });
+  [cara, puertas.yo.a].forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !Cielo.animacion()) return;
+      e.preventDefault();
+      if (!viaje && !abierto && !entrada) entrarEnMi(a.href);
+    });
+  });
   document.querySelectorAll('[data-volver]').forEach(function (b) { b.addEventListener('click', function () { volar(null); }); });
   document.querySelectorAll('.panel a.boton').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -270,17 +293,19 @@
     else if (Cielo.animacion()) entrar(puertas[abierto].a.href);
     else location.href = puertas[abierto].a.href;
   });
-  addEventListener('scroll', repintar, { passive: true });
-  addEventListener('load', repintar);
+  addEventListener('scroll', remedir, { passive: true });
+  addEventListener('resize', remedir);
+  addEventListener('load', remedir);
+  if (document.fonts) document.fonts.ready.then(remedir);
   // Al volver con «atrás»: la portada limpia, sin acercamiento ni panel
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
     viaje = null; abierto = null; origen = null; entrada = null;
     for (var k in paneles) paneles[k].hidden = true;
-    cuerpo.classList.remove('lejos', 'entrando');
-    repintar();
+    cuerpo.classList.remove('lejos', 'entrando', 'de-yo');
+    remedir();
   });
 
   raiz.classList.add('con-atlas'); // oculta las imágenes sueltas: las pinta el canvas
-  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { camara: camara, capa: dibujar, ocupado: function () { return !!(viaje || entrada); }, rafaga: function () { return entrada ? entrada.t : 0; } });
+  cielo = Cielo.montar(document.querySelector('canvas.cielo'), { llegando: Cielo.llegada(), camara: camara, capa: dibujar, ocupado: function () { return !!(viaje || entrada); }, rafaga: function () { return entrada ? entrada.t : 0; } });
 })();

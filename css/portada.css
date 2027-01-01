@@ -79,6 +79,7 @@
 .escena > * { transition: opacity .7s, visibility .7s, transform 1.2s cubic-bezier(.6,0,.3,1); }
 .lejos .escena > * { opacity: 0; visibility: hidden; }
 .lejos .escena > .foto { transform: scale(1.35); }
+.lejos.de-yo .escena > .foto { transform: scale(2.6); transform-origin: 50% 40%; }
 .pg-portada .cabecera { transition: opacity .35s, visibility .35s; }
 .pg-portada.entrando .cabecera { opacity: 0; visibility: hidden; }
 .lejos { overflow: hidden; cursor: pointer; } /* el cursor también hace que Safari avise del toque en el cielo */
